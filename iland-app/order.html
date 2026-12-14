@@ -762,6 +762,7 @@
 
   <script>
     const STORAGE_KEY = 'iland_price_list_v2';
+    const DEFAULT_CLOUD_DB_URL = 'https://iland-store-default-rtdb.firebaseio.com';
     const CART_STORAGE_KEY = 'iland_customer_cart_v1';
     let catalogData = null;
     let selectedPageId = 'ALL';
@@ -873,7 +874,7 @@
 
     async function loadCatalog() {
       const params = new URLSearchParams(location.search);
-      const dbUrl = (params.get('db') || '').trim().replace(/\/+$/, '');
+      const dbUrl = (params.get('db') || DEFAULT_CLOUD_DB_URL).trim().replace(/\/+$/, '');
 
       if (dbUrl) {
         try {
