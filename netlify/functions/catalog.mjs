@@ -1,9 +1,11 @@
 import { getStore } from "@netlify/blobs";
 
+const ADMIN_KEY = process.env.ADMIN_KEY || "Mm3621Nn";
+
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, PUT, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Allow-Headers": "Content-Type, X-Admin-Key",
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store, no-cache, must-revalidate"
 };
@@ -14,15 +16,19 @@ export default async (req) => {
   }
 
   try {
-    const store = getStore("iland-catalog-store");
+    const store = getStore("island-catalog-store");
 
     if (req.method === "GET") {
-      const data = await store.get("latest", { type: "json" });
+      let data = await store.get("latest", { type: "json" });
       if (!data) {
         return new Response(JSON.stringify({ empty: true }), {
           status: 404,
           headers: CORS_HEADERS
         });
+      }
+      // Never expose admin password in public GET response
+      if (data.shop && data.shop.adminPin) {
+        data = { ...data, shop: { ...data.shop, adminPin: "" } };
       }
       return new Response(JSON.stringify(data), {
         status: 200,
@@ -31,12 +37,23 @@ export default async (req) => {
     }
 
     if (req.method === "PUT" || req.method === "POST") {
+      const providedKey = (req.headers.get("x-admin-key") || "").trim();
+      if (!providedKey || providedKey !== ADMIN_KEY) {
+        return new Response(JSON.stringify({ error: "Unauthorized: Invalid admin password" }), {
+          status: 401,
+          headers: CORS_HEADERS
+        });
+      }
+
       const body = await req.json();
       if (!body || !Array.isArray(body.pages)) {
         return new Response(JSON.stringify({ error: "Invalid catalog payload" }), {
           status: 400,
           headers: CORS_HEADERS
         });
+      }
+      if (body.shop) {
+        body.shop = { ...body.shop, adminPin: "" };
       }
       body._updatedAt = new Date().toISOString();
       await store.setJSON("latest", body);

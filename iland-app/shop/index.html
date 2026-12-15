@@ -716,6 +716,16 @@
     </div>
   </header>
 
+  <div id="installBannerWrap" style="max-width:740px; margin:10px auto 0; padding:0 14px;">
+    <div style="background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(14,165,233,0.16)); border:1.5px solid rgba(16,185,129,0.55); border-radius:14px; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+      <div style="font-size:12px; line-height:1.5; color:#ecfdf5; font-weight:700;">
+        📲 <strong style="color:#6ee7b7;">اپلیکیشن آیلند را نصب کنید</strong><br />
+        <span style="font-size:11px; color:#cbd5e1;">تا دفعه بعد از خانه یا مغازه بدون نیاز به بارکد سفارش دهید</span>
+      </div>
+      <button class="install-cust-btn" style="padding:8px 13px; font-size:12px;" onclick="installCustomerPWA()">نصب روی گوشی</button>
+    </div>
+  </div>
+
   <div class="status-banner">
     <span id="syncStatus">✨ اجناس موردنظر را انتخاب کنید و پیش‌فاکتور بگیرید</span>
     <span id="currencyNote">قیمت‌ها به تومان</span>
@@ -790,7 +800,7 @@
         </div>
 
         <div class="inv-payment-notice" id="invPaymentNotice">
-          💳 تسویه حضوری (کارت‌خوان مغازه) هنگام تحویل کالا • اعتبار قیمت‌ها فقط برای امروز
+          💳 این سند پیش‌فاکتور است؛ قیمت نهایی هنگام تحویل با لیست روز مغازه تطبیق داده می‌شود • تسویه حضوری (کارت‌خوان مغازه) • آماده‌سازی سفارش غیرحضوری پس از تأیید فروشگاه
         </div>
       </div>
 
@@ -818,10 +828,10 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'iland_price_list_v2';
-    const CACHED_CATALOG_KEY = 'iland_customer_cached_catalog_v1';
-    const CART_STORAGE_KEY = 'iland_customer_cart_v1';
-    const PROFILE_STORAGE_KEY = 'iland_customer_profile_v1';
+    const STORAGE_KEY = 'island_price_list_v3';
+    const CACHED_CATALOG_KEY = 'island_customer_cached_catalog_v1';
+    const CART_STORAGE_KEY = 'island_customer_cart_v1';
+    const PROFILE_STORAGE_KEY = 'island_customer_profile_v1';
     let catalogData = null;
     let selectedPageId = 'ALL';
     let selectedCat = 'ALL';
@@ -889,8 +899,12 @@
         shop: {
           name: 'پخش عمده آیلند',
           address: 'نازی‌آباد، خیابان گودرزی، جنب کوچه لعل رحمتی',
-          phone1: '0912-000-0000',
-          telegram: '@iland_store'
+          phone1: '',
+          phone2: '',
+          phone3: '',
+          telegram: '',
+          rubika: 'dokhaniat_island',
+          instagram: ''
         },
         options: { currencyLabel: 'قیمت‌ها به تومان (باکسی / عمده)' },
         pages: [
@@ -1003,10 +1017,15 @@
         document.getElementById('invLogo').src = shop.customLogo;
       }
 
-      // Footer contact & map chips (supports 3 phones + Telegram + Rubika + Map)
+      // Footer contact & map chips (3 labeled phones + Telegram + Rubika + Instagram + Map)
       const links = [];
-      [shop.phone1, shop.phone2, shop.phone3].forEach(ph => {
-        if (ph?.trim()) links.push(`<a class="footer-chip" href="tel:${escapeHTML(ph.replace(/[^\d+]/g, ''))}">📞 ${escapeHTML(ph.trim())}</a>`);
+      const phoneMeta = [
+        [shop.phone1, '☎️ مغازه'],
+        [shop.phone2, '📱 مغازه‌دار'],
+        [shop.phone3, '📱 همکار']
+      ];
+      phoneMeta.forEach(([ph, lbl]) => {
+        if (ph?.trim()) links.push(`<a class="footer-chip" href="tel:${escapeHTML(ph.replace(/[^\d+]/g, ''))}">${lbl}: ${escapeHTML(ph.trim())}</a>`);
       });
       if (shop.telegram?.trim()) {
         const tgClean = shop.telegram.replace(/^@/, '').trim();
@@ -1016,9 +1035,22 @@
         const rbClean = shop.rubika.replace(/^@/, '').trim();
         links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rbClean)}" target="_blank">🟣 روبیکا</a>`);
       }
+      if (shop.instagram?.trim()) {
+        const igClean = shop.instagram.replace(/^@/, '').trim();
+        links.push(`<a class="footer-chip" href="https://instagram.com/${escapeHTML(igClean)}" target="_blank">📷 اینستاگرام</a>`);
+      }
       const mapQuery = encodeURIComponent(shop.address || 'نازی آباد خیابان گودرزی');
       links.push(`<a class="footer-chip" href="${shop.mapUrl?.trim() || 'https://maps.google.com/?q=' + mapQuery}" target="_blank">🗺️ مسیریابی</a>`);
       document.getElementById('footerLinks').innerHTML = links.join('');
+
+      // Hide install banner if already running as installed standalone app
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+      if (isStandalone) {
+        const bw = document.getElementById('installBannerWrap');
+        if (bw) bw.style.display = 'none';
+        const btn = document.getElementById('btnInstallCust');
+        if (btn) btn.style.display = 'none';
+      }
 
       restoreCustomerProfile();
       restoreCartFromStorage();
