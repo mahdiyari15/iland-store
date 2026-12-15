@@ -1,0 +1,28 @@
+{
+  "id": "/shop/",
+  "name": "سفارش آنلاین فروشگاه آیلند",
+  "short_name": "سفارش آیلند",
+  "description": "اپلیکیشن اختصاصی مشتریان فروشگاه آیلند — مشاهده قیمت روز و ثبت پیش‌فاکتور",
+  "start_url": "/shop/",
+  "scope": "/shop/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080f20",
+  "theme_color": "#0b132b",
+  "dir": "rtl",
+  "lang": "fa",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

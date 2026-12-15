@@ -1545,7 +1545,7 @@
               <button class="btn btn-primary btn-sm" onclick="openQrPosterModal()">🖼️ پوستر QR (۳ تایی)</button>
               <button class="btn btn-telegram btn-sm" onclick="copyCustomerAppLink()">🔗 کپی لینک اپ مشتری</button>
             </div>
-            <a href="./order.html" target="_blank" class="btn btn-outline btn-sm" style="width:100%; text-decoration:none;">👁️ تست صفحه سفارش مشتری</a>
+            <a href="./shop/" target="_blank" class="btn btn-outline btn-sm" style="width:100%; text-decoration:none;">👁️ تست اپلیکیشن سفارش مشتری</a>
           </div>
 
           <div class="section-box">
@@ -1771,7 +1771,7 @@
       <p style="margin:0 0 14px; font-size:12.5px; color:#94a3b8;">برای ورود به بخش ویرایش قیمت‌ها رمز مدیریت را وارد کنید:</p>
       <input type="password" inputmode="numeric" id="pinInput" class="input input-price" placeholder="رمز عبور" style="margin-bottom:10px; font-size:18px !important;" onkeydown="if(event.key==='Enter') checkPinUnlock()" />
       <button class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="checkPinUnlock()">🔓 ورود به پنل مدیریت</button>
-      <a href="./order.html" class="btn btn-outline" style="width:100%; text-decoration:none; font-size:12.5px;">🛒 مشتری هستید؟ مشاهده لیست قیمت روز</a>
+      <a href="./shop/" class="btn btn-outline" style="width:100%; text-decoration:none; font-size:12.5px;">🛒 مشتری هستید؟ مشاهده لیست قیمت روز</a>
     </div>
   </div>
 
@@ -3018,9 +3018,9 @@
 
     function getDefaultCustomerOrderUrl() {
       if (location.protocol.startsWith('http')) {
-        return new URL('./order.html', location.href).href;
+        return new URL('./shop/', location.href).href;
       }
-      return 'https://iland-store.netlify.app/order.html';
+      return 'https://iland-store.netlify.app/shop/';
     }
 
     function openQrPosterModal() {
