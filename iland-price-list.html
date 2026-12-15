@@ -1375,7 +1375,7 @@
     </div>
 
     <div class="topbar-actions">
-      <button class="btn btn-success btn-sm" id="btnCloudPublishTop" style="display:none;" onclick="publishToCloud()">☁️ انتشار QR</button>
+      <button class="btn btn-success btn-sm" id="btnCloudPublishTop" onclick="publishToCloud()">☁️ انتشار آنلاین</button>
       <button class="btn btn-success btn-sm" id="btnInstallTop" style="display:none;" onclick="installPWA()">📲 نصب اپ</button>
       <button class="btn btn-telegram btn-sm" onclick="shareOrDownloadCurrentPage()">📤 عکس تلگرام</button>
       <button class="btn btn-primary btn-sm desktop-only" onclick="exportAllPagesPNG()">🖼️ همه برگه‌ها</button>
@@ -1495,8 +1495,16 @@
                 <input type="tel" class="input input-price" id="shopPhone2" placeholder="021-55000000" oninput="updateShop('phone2', this.value)" />
               </div>
               <div class="form-group">
+                <label>شماره تماس ۳</label>
+                <input type="tel" class="input input-price" id="shopPhone3" placeholder="0912-111-1111" oninput="updateShop('phone3', this.value)" />
+              </div>
+              <div class="form-group">
                 <label>آیدی کانال تلگرام</label>
                 <input type="text" class="input input-price" id="shopTelegram" placeholder="@iland_store" oninput="updateShop('telegram', this.value)" />
+              </div>
+              <div class="form-group">
+                <label>آیدی کانال روبیکا</label>
+                <input type="text" class="input input-price" id="shopRubika" placeholder="@iland_store" oninput="updateShop('rubika', this.value)" />
               </div>
               <div class="form-group">
                 <label>آیدی اینستاگرام (اختیاری)</label>
@@ -1527,17 +1535,15 @@
           </div>
 
           <div class="section-box">
-            <h3>📱 QR Code درِ مغازه (سفارش سریع مشتری)</h3>
+            <h3>📱 QR Code درِ مغازه و اپ مشتری (بدون فیلترشکن!)</h3>
             <p style="font-size:12px; color:var(--ui-muted); margin:0 0 10px;">
-              مشتری با اسکن QR Code، لیست قیمت روز شما را می‌بیند، اجناسش را انتخاب می‌کند و فاکتور می‌گیرد:
+              قیمت‌ها مستقیم روی سرور بدون فیلتر آیلند ذخیره می‌شوند؛ QR Code و لینک مشتری همیشه ثابت است:
             </p>
-            <div class="form-group">
-              <label>لینک دیتابیس ابری Firebase (برای آپدیت آنلاین قیمت در گوشی مشتری)</label>
-              <input type="url" class="input input-price" id="cloudDbUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" oninput="updateCloudDbUrl(this.value)" />
-            </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-              <button class="btn btn-success btn-sm" onclick="publishToCloud()">☁️ انتشار قیمت‌ها روی QR</button>
-              <button class="btn btn-primary btn-sm" onclick="openQrPosterModal()">🖼️ پوستر QR درِ مغازه</button>
+              <button class="btn btn-success btn-sm" onclick="publishToCloud()">☁️ انتشار قیمت‌های امروز</button>
+              <button class="btn btn-outline btn-sm" onclick="pullFromCloud()">⬇️ دریافت از سرور</button>
+              <button class="btn btn-primary btn-sm" onclick="openQrPosterModal()">🖼️ پوستر QR (۳ تایی)</button>
+              <button class="btn btn-telegram btn-sm" onclick="copyCustomerAppLink()">🔗 کپی لینک اپ مشتری</button>
             </div>
             <a href="./order.html" target="_blank" class="btn btn-outline btn-sm" style="width:100%; text-decoration:none;">👁️ تست صفحه سفارش مشتری</a>
           </div>
@@ -1689,44 +1695,56 @@
     </div>
   </div>
 
-  <!-- MODAL: QR CODE DOOR POSTER (DUAL: ORDER + TELEGRAM CHANNEL) -->
+  <!-- MODAL: QR CODE DOOR POSTER (TRIPLE: ORDER + TELEGRAM + RUBIKA) -->
   <div class="modal-backdrop" id="qrPosterModal" onclick="if(event.target===this) closeModal('qrPosterModal')">
-    <div class="modal-box" style="max-width:600px;">
+    <div class="modal-box" style="max-width:680px;">
       <div class="modal-header">
-        <h3>📱 پوستر QR Code درِ مغازه (دوتایی)</h3>
+        <h3>📱 پوستر QR Code درِ مغازه (سفارش + تلگرام + روبیکا)</h3>
         <button class="btn btn-sm btn-outline" onclick="closeModal('qrPosterModal')">بستن ✕</button>
       </div>
       <div class="form-grid">
-        <div class="form-group">
-          <label>لینک سفارش آنلاین مشتری (QR اول)</label>
+        <div class="form-group full">
+          <label>لینک ثابت سفارش و اپ مشتری (QR اول — هرگز تغییر نمی‌کند)</label>
           <input type="url" class="input input-price" id="qrTargetUrl" oninput="renderQrCodeVisual()" />
         </div>
         <div class="form-group">
-          <label>لینک کانال تلگرام (QR دوم — خالی = تک‌بارکد)</label>
+          <label>لینک کانال تلگرام (QR دوم — خالی = مخفی)</label>
           <input type="url" class="input input-price" id="qrTelegramUrl" placeholder="https://t.me/iland_store" oninput="renderQrCodeVisual()" />
+        </div>
+        <div class="form-group">
+          <label>لینک کانال روبیکا (QR سوم — خالی = مخفی)</label>
+          <input type="url" class="input input-price" id="qrRubikaUrl" placeholder="https://rubika.ir/iland_store" oninput="renderQrCodeVisual()" />
         </div>
       </div>
 
-      <div id="qrPosterCard" style="background:linear-gradient(145deg,#091026,#152447); border:4px solid #d4af37; border-radius:22px; padding:24px 18px; text-align:center; color:#f8fafc; margin:10px 0;">
-        <img id="qrPosterLogo" alt="آیلند" style="width:74px; height:74px; border-radius:50%; border:2.5px solid #fde68a; object-fit:cover; margin-bottom:8px;" />
-        <div id="qrPosterShopName" style="font-size:24px; font-weight:900; color:#fde68a; margin-bottom:4px;">پخش عمده آیلند</div>
-        <div style="font-size:13.5px; font-weight:800; color:#e2e8f0; margin-bottom:16px;">اسکن کنید • قیمت روز را ببینید • پیش‌فاکتور بگیرید</div>
+      <div id="qrPosterCard" style="background:linear-gradient(145deg,#091026,#152447); border:4px solid #d4af37; border-radius:22px; padding:22px 16px; text-align:center; color:#f8fafc; margin:10px 0;">
+        <img id="qrPosterLogo" alt="آیلند" style="width:70px; height:70px; border-radius:50%; border:2.5px solid #fde68a; object-fit:cover; margin-bottom:6px;" />
+        <div id="qrPosterShopName" style="font-size:23px; font-weight:900; color:#fde68a; margin-bottom:4px;">پخش عمده آیلند</div>
+        <div style="font-size:13px; font-weight:800; color:#e2e8f0; margin-bottom:14px;">اسکن کنید • قیمت روز را ببینید • پیش‌فاکتور بگیرید</div>
 
-        <div id="qrGridWrap" style="display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:stretch;">
-          <div style="background:rgba(255,255,255,0.06); border:1.5px solid rgba(212,175,55,0.45); border-radius:16px; padding:12px;">
-            <div style="font-size:13px; font-weight:900; color:#fde68a; margin-bottom:8px;">🛒 لیست قیمت روز و سفارش</div>
-            <div style="background:#ffffff; display:inline-block; padding:10px; border-radius:13px; border:2.5px solid #d4af37;">
+        <div id="qrGridWrap" style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; align-items:stretch;">
+          <div style="background:rgba(255,255,255,0.06); border:1.5px solid rgba(212,175,55,0.48); border-radius:15px; padding:10px;">
+            <div style="font-size:12px; font-weight:900; color:#fde68a; margin-bottom:7px;">🛒 قیمت روز و سفارش</div>
+            <div style="background:#ffffff; display:inline-block; padding:8px; border-radius:12px; border:2px solid #d4af37;">
               <div id="qrCodeMount"></div>
             </div>
-            <div style="font-size:11px; color:#cbd5e1; margin-top:7px; font-weight:700;">انتخاب کالا و دریافت پیش‌فاکتور</div>
+            <div style="font-size:10.5px; color:#cbd5e1; margin-top:6px; font-weight:700;">انتخاب کالا و پیش‌فاکتور</div>
           </div>
 
-          <div id="qrTelegramBox" style="background:rgba(14,165,233,0.1); border:1.5px solid rgba(56,189,248,0.48); border-radius:16px; padding:12px;">
-            <div style="font-size:13px; font-weight:900; color:#7dd3fc; margin-bottom:8px;">✈️ کانال تلگرام آیلند</div>
-            <div style="background:#ffffff; display:inline-block; padding:10px; border-radius:13px; border:2.5px solid #38bdf8;">
+          <div id="qrTelegramBox" style="background:rgba(14,165,233,0.1); border:1.5px solid rgba(56,189,248,0.48); border-radius:15px; padding:10px;">
+            <div style="font-size:12px; font-weight:900; color:#7dd3fc; margin-bottom:7px;">✈️ کانال تلگرام</div>
+            <div style="background:#ffffff; display:inline-block; padding:8px; border-radius:12px; border:2px solid #38bdf8;">
               <div id="qrCodeTgMount"></div>
             </div>
-            <div style="font-size:11px; color:#bae6fd; margin-top:7px; font-weight:700;">عضویت برای قیمت‌های روزانه</div>
+            <div style="font-size:10.5px; color:#bae6fd; margin-top:6px; font-weight:700;">عکس قیمت‌های روزانه</div>
+          </div>
+
+          <div id="qrRubikaBox" style="background:rgba(147,51,234,0.14); border:1.5px solid rgba(192,132,252,0.52); border-radius:15px; padding:10px;">
+            <div style="font-size:12px; font-weight:900; color:#e9d5ff; margin-bottom:7px;">🟣 کانال روبیکا</div>
+            <div style="background:#ffffff; display:inline-block; padding:8px; border-radius:12px; border:2px solid #c084fc;">
+              <div id="qrCodeRbMount"></div>
+            </div>
+            <div style="font-size:10.5px; color:#f3e8ff; margin-top:6px; font-weight:700;">بدون نیاز به فیلترشکن</div>
           </div>
         </div>
 
@@ -1735,7 +1753,7 @@
           <div style="background:rgba(255,255,255,0.08); padding:7px 5px; border-radius:10px;">۲. اجناس را انتخاب کنید</div>
           <div style="background:rgba(255,255,255,0.08); padding:7px 5px; border-radius:10px;">۳. پیش‌فاکتور را نشان دهید</div>
         </div>
-        <div id="qrPosterAddress" style="margin-top:12px; font-size:12px; color:#cbd5e1; font-weight:700;"></div>
+        <div id="qrPosterAddress" style="margin-top:11px; font-size:12px; color:#cbd5e1; font-weight:700;"></div>
       </div>
 
       <div style="display:flex; gap:8px;">
@@ -1876,10 +1894,11 @@
           note: 'قیمت‌ها به صورت روزانه در کانال به‌روزرسانی می‌شود • آماده همکاری با همکاران',
           phone1: '0912-000-0000',
           phone2: '021-55000000',
+          phone3: '',
           telegram: '@iland_store',
+          rubika: '@iland_store',
           instagram: '',
-          customDate: '',
-          cloudDbUrl: DEFAULT_CLOUD_DB_URL
+          customDate: ''
         },
         options: {
           theme: 'royal',
@@ -2210,7 +2229,9 @@
       const contacts = [];
       if (state.shop.phone1?.trim()) contacts.push(`<span class="contact-chip">📞 ${escapeHTML(state.shop.phone1.trim())}</span>`);
       if (state.shop.phone2?.trim()) contacts.push(`<span class="contact-chip">☎️ ${escapeHTML(state.shop.phone2.trim())}</span>`);
+      if (state.shop.phone3?.trim()) contacts.push(`<span class="contact-chip">📱 ${escapeHTML(state.shop.phone3.trim())}</span>`);
       if (state.shop.telegram?.trim()) contacts.push(`<span class="contact-chip">✈️ ${escapeHTML(state.shop.telegram.trim())}</span>`);
+      if (state.shop.rubika?.trim()) contacts.push(`<span class="contact-chip">🟣 روبیکا: ${escapeHTML(state.shop.rubika.trim())}</span>`);
       if (state.shop.instagram?.trim()) contacts.push(`<span class="contact-chip">📷 ${escapeHTML(state.shop.instagram.trim())}</span>`);
 
       return `
@@ -2395,16 +2416,16 @@
       document.getElementById('shopNote').value = state.shop.note || '';
       document.getElementById('shopPhone1').value = state.shop.phone1 || '';
       document.getElementById('shopPhone2').value = state.shop.phone2 || '';
+      const ph3 = document.getElementById('shopPhone3');
+      if (ph3) ph3.value = state.shop.phone3 || '';
       document.getElementById('shopTelegram').value = state.shop.telegram || '';
+      const rbEl = document.getElementById('shopRubika');
+      if (rbEl) rbEl.value = state.shop.rubika || '';
       document.getElementById('shopInstagram').value = state.shop.instagram || '';
       const pinEl = document.getElementById('shopAdminPin');
       if (pinEl) pinEl.value = state.shop.adminPin || '';
       const mapEl = document.getElementById('shopMapUrl');
       if (mapEl) mapEl.value = state.shop.mapUrl || '';
-      const dbEl = document.getElementById('cloudDbUrl');
-      if (dbEl) dbEl.value = state.shop.cloudDbUrl || '';
-      const pubBtn = document.getElementById('btnCloudPublishTop');
-      if (pubBtn) pubBtn.style.display = state.shop.cloudDbUrl?.trim() ? 'inline-flex' : 'none';
 
       document.getElementById('templateList').innerHTML = CATEGORY_TEMPLATES.map((tpl, i) => `
         <button class="template-btn" onclick="applyTemplate(${i})">
@@ -2946,31 +2967,52 @@
       if (topImg) topImg.src = getLogoSrc();
     }
 
-    /* ================= CLOUD SYNC & QR POSTER ================= */
-    function updateCloudDbUrl(val) {
-      state.shop.cloudDbUrl = val.trim();
-      saveState();
-      const pubBtn = document.getElementById('btnCloudPublishTop');
-      if (pubBtn) pubBtn.style.display = state.shop.cloudDbUrl ? 'inline-flex' : 'none';
-    }
-
+    /* ================= UNBLOCKED NETLIFY BLOBS SYNC & 3-QR POSTER ================= */
     async function publishToCloud() {
-      const base = (state.shop.cloudDbUrl || '').trim().replace(/\/+$/, '');
-      if (!base) {
-        alert('ابتدا لینک دیتابیس ابری Firebase را در بخش «⚙️ تنظیمات» وارد کنید.\n(برای ساخت رایگانش راهنما را ببینید)');
+      if (!location.protocol.startsWith('http')) {
+        alert('برای انتشار آنلاین باید از لینک سایت (iland-store.netlify.app) وارد شوید.');
         return;
       }
-      showToast('در حال انتشار قیمت‌های روز روی QR Code...');
+      showToast('در حال انتشار قیمت‌های امروز روی سرور...');
       try {
-        const res = await fetch(`${base}/iland_catalog.json`, {
+        const res = await fetch('./api/catalog', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(state)
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        showToast('قیمت‌های امروز روی QR Code منتشر شد ✓');
+        showToast('قیمت‌های امروز برای همه مشتری‌ها منتشر شد ✓');
       } catch (e) {
-        alert('خطا در ارسال به دیتابیس ابری. مطمئن شوید لینک Firebase درست است و دسترسی خواندن/نوشتن آن فعال است.');
+        alert('خطا در ارسال به سرور. اینترنت خود را بررسی کنید و دوباره تلاش کنید.');
+      }
+    }
+
+    async function pullFromCloud() {
+      if (!location.protocol.startsWith('http')) return;
+      showToast('در حال دریافت آخرین لیست از سرور...');
+      try {
+        const res = await fetch(`./api/catalog?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('empty');
+        const data = await res.json();
+        if (data && Array.isArray(data.pages) && data.pages.length) {
+          state = data;
+          if (!state.activePageId) state.activePageId = state.pages[0].id;
+          saveState();
+          renderAll();
+          showToast('آخرین لیست از سرور دریافت شد ✓');
+        }
+      } catch (e) {
+        showToast('هنوز لیستی روی سرور منتشر نشده است');
+      }
+    }
+
+    async function copyCustomerAppLink() {
+      const url = getDefaultCustomerOrderUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('لینک اپ مشتری کپی شد ✓ برای مشتری بفرستید');
+      } catch (e) {
+        prompt('لینک اپ مشتری را کپی کنید:', url);
       }
     }
 
@@ -2988,6 +3030,8 @@
       document.getElementById('qrTargetUrl').value = getDefaultCustomerOrderUrl();
       const tgClean = (state.shop.telegram || '').replace(/^@/, '').trim();
       document.getElementById('qrTelegramUrl').value = tgClean ? `https://t.me/${tgClean}` : '';
+      const rbClean = (state.shop.rubika || '').replace(/^@/, '').trim();
+      document.getElementById('qrRubikaUrl').value = rbClean ? `https://rubika.ir/${rbClean}` : '';
       openModal('qrPosterModal');
       renderQrCodeVisual();
     }
@@ -2995,41 +3039,33 @@
     function renderQrCodeVisual() {
       const mount = document.getElementById('qrCodeMount');
       const tgMount = document.getElementById('qrCodeTgMount');
+      const rbMount = document.getElementById('qrCodeRbMount');
       const tgBox = document.getElementById('qrTelegramBox');
+      const rbBox = document.getElementById('qrRubikaBox');
       const gridWrap = document.getElementById('qrGridWrap');
+
       const orderUrl = (document.getElementById('qrTargetUrl').value || '').trim() || 'https://iland-store.netlify.app/order.html';
       const tgUrl = (document.getElementById('qrTelegramUrl').value || '').trim();
+      const rbUrl = (document.getElementById('qrRubikaUrl').value || '').trim();
 
       mount.innerHTML = '';
       tgMount.innerHTML = '';
+      rbMount.innerHTML = '';
 
-      if (tgUrl) {
-        tgBox.style.display = 'block';
-        gridWrap.style.gridTemplateColumns = '1fr 1fr';
-      } else {
-        tgBox.style.display = 'none';
-        gridWrap.style.gridTemplateColumns = '1fr';
-      }
+      tgBox.style.display = tgUrl ? 'block' : 'none';
+      rbBox.style.display = rbUrl ? 'block' : 'none';
+
+      const activeCount = 1 + (tgUrl ? 1 : 0) + (rbUrl ? 1 : 0);
+      gridWrap.style.gridTemplateColumns = `repeat(${activeCount}, 1fr)`;
+      const qrSize = activeCount === 3 ? 132 : (activeCount === 2 ? 158 : 210);
 
       if (typeof QRCode !== 'undefined') {
-        const qrSize = tgUrl ? 155 : 210;
-        new QRCode(mount, {
-          text: orderUrl,
-          width: qrSize,
-          height: qrSize,
-          colorDark: '#091026',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
-        });
+        new QRCode(mount, { text: orderUrl, width: qrSize, height: qrSize, colorDark: '#091026', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
         if (tgUrl) {
-          new QRCode(tgMount, {
-            text: tgUrl,
-            width: qrSize,
-            height: qrSize,
-            colorDark: '#0c4a6e',
-            colorLight: '#ffffff',
-            correctLevel: QRCode.CorrectLevel.M
-          });
+          new QRCode(tgMount, { text: tgUrl, width: qrSize, height: qrSize, colorDark: '#0c4a6e', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+        }
+        if (rbUrl) {
+          new QRCode(rbMount, { text: rbUrl, width: qrSize, height: qrSize, colorDark: '#581c87', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
         }
       } else {
         mount.innerHTML = '<div style="padding:20px;color:#000;font-size:12px;">برای ساخت QR Code اتصال اینترنت لازم است.</div>';

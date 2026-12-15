@@ -4,8 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b132b" />
-  <title>لیست قیمت روز و سفارش سریع | فروشگاه آیلند</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="آیلند" />
+  <meta name="description" content="مشاهده لیست قیمت روز عمده و خرده سیگار، تنباکو، زغال، آبمیوه و تخمه در فروشگاه آیلند نازی‌آباد و دریافت پیش‌فاکتور آنلاین." />
+  <meta property="og:title" content="لیست قیمت روز و سفارش سریع | فروشگاه آیلند" />
+  <meta property="og:description" content="قیمت‌های به‌روز عمده و خرده فروشگاه آیلند (نازی‌آباد، خیابان گودرزی، جنب کوچه لعل رحمتی)" />
+  <meta property="og:image" content="./icon-512.png" />
+  <link rel="manifest" href="./order-manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
+  <title>لیست قیمت روز و سفارش سریع | فروشگاه آیلند</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -612,8 +621,46 @@
     .inv-btn.full { grid-column: 1 / -1; }
     .inv-btn-img { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b132b; }
     .inv-btn-tg { background: #0284c7; color: #fff; }
+    .inv-btn-rubika { background: #7e22ce; color: #fff; }
     .inv-btn-wa { background: #16a34a; color: #fff; }
     .inv-btn-print { background: #0f172a; color: #fde68a; }
+
+    .install-cust-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .delivery-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin: 10px 0 8px;
+    }
+
+    .delivery-opt {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .delivery-opt.active {
+      background: #0b132b;
+      color: #fde68a;
+      border-color: #d97706;
+    }
     .inv-btn-copy { background: #e2e8f0; color: #0f172a; }
     .inv-btn-clear { background: #fee2e2; color: #b91c1c; }
     .inv-btn-close { background: #f1f5f9; color: #334155; }
@@ -659,7 +706,10 @@
           <p id="shopAddress">نازی‌آباد، خیابان گودرزی، جنب کوچه لعل رحمتی</p>
         </div>
       </div>
-      <div class="date-pill" id="todayPill">📅 امروز</div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px; flex-shrink:0;">
+        <div class="date-pill" id="todayPill">📅 امروز</div>
+        <button class="install-cust-btn" id="btnInstallCust" onclick="installCustomerPWA()">📲 نصب اپ آیلند</button>
+      </div>
     </div>
     <div class="search-wrap">
       <input type="text" class="search-input" id="searchBox" placeholder="🔍 جستجوی سریع کالا (مثلاً وینستون، کنت، زغال، تنباکو)..." oninput="renderCatalog()" />
@@ -739,19 +789,26 @@
           <strong id="invGrandTotal">۰ تومان</strong>
         </div>
 
-        <div class="inv-payment-notice">
+        <div class="inv-payment-notice" id="invPaymentNotice">
           💳 تسویه حضوری (کارت‌خوان مغازه) هنگام تحویل کالا • اعتبار قیمت‌ها فقط برای امروز
         </div>
       </div>
 
-      <input type="text" class="inv-customer-input" id="customerName" placeholder="نام شما یا نام مغازه (اختیاری — روی فاکتور درج می‌شود)" oninput="syncCustomerNameOnInvoice()" />
+      <div class="delivery-toggle">
+        <button class="delivery-opt active" id="delOptShop" onclick="setDeliveryType('shop')">🏪 تحویل حضوری در مغازه</button>
+        <button class="delivery-opt" id="delOptDriver" onclick="setDeliveryType('driver')">🚚 تحویل به راننده / باربری</button>
+      </div>
+
+      <input type="text" class="inv-customer-input" id="customerName" placeholder="نام شما یا نام مغازه (اختیاری — ذخیره می‌ماند)" oninput="saveCustomerProfile()" />
+      <input type="text" class="inv-customer-input" id="driverNote" style="display:none; margin-top:0;" placeholder="نام راننده / ساعت رسیدن کامیون (اختیاری)" oninput="saveCustomerProfile()" />
 
       <div class="inv-actions">
-        <button class="inv-btn inv-btn-img full" onclick="downloadInvoiceImage()">📸 دانلود عکس پیش‌فاکتور (برای ارسال به تلگرام)</button>
-        <button class="inv-btn inv-btn-tg" onclick="sendViaTelegram()">✈️ ارسال متن به تلگرام</button>
+        <button class="inv-btn inv-btn-img full" onclick="downloadInvoiceImage()">📸 دانلود عکس پیش‌فاکتور (برای ارسال)</button>
+        <button class="inv-btn inv-btn-tg" onclick="sendViaTelegram()">✈️ ارسال به تلگرام</button>
+        <button class="inv-btn inv-btn-rubika" onclick="sendViaRubika()">🟣 ارسال به روبیکا</button>
         <button class="inv-btn inv-btn-wa" onclick="sendViaWhatsApp()">💬 ارسال به واتساپ</button>
         <button class="inv-btn inv-btn-print" onclick="window.print()">🖨️ چاپ فاکتور</button>
-        <button class="inv-btn inv-btn-copy" onclick="copyInvoiceText()">📋 کپی متن فاکتور</button>
+        <button class="inv-btn inv-btn-copy full" onclick="copyInvoiceText()">📋 کپی متن پیش‌فاکتور</button>
         <button class="inv-btn inv-btn-clear" onclick="clearCart()">🗑️ خالی کردن سبد</button>
         <button class="inv-btn inv-btn-close" onclick="closeInvoice()">بازگشت به لیست</button>
       </div>
@@ -762,13 +819,16 @@
 
   <script>
     const STORAGE_KEY = 'iland_price_list_v2';
-    const DEFAULT_CLOUD_DB_URL = 'https://iland-store-default-rtdb.firebaseio.com';
+    const CACHED_CATALOG_KEY = 'iland_customer_cached_catalog_v1';
     const CART_STORAGE_KEY = 'iland_customer_cart_v1';
+    const PROFILE_STORAGE_KEY = 'iland_customer_profile_v1';
     let catalogData = null;
     let selectedPageId = 'ALL';
     let selectedCat = 'ALL';
+    let deliveryType = 'shop'; // shop | driver
     const cart = new Map();
     let currentOrderCode = Math.floor(100 + Math.random() * 899);
+    let deferredCustPrompt = null;
 
     function toFa(str) {
       return String(str).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -873,37 +933,38 @@
     }
 
     async function loadCatalog() {
-      const params = new URLSearchParams(location.search);
-      const dbUrl = (params.get('db') || DEFAULT_CLOUD_DB_URL).trim().replace(/\/+$/, '');
-
-      if (dbUrl) {
+      // 1. Try same-domain unblocked Netlify Blobs API (/api/catalog)
+      if (location.protocol.startsWith('http')) {
         try {
-          const res = await fetch(`${dbUrl}/iland_catalog.json?t=${Date.now()}`);
+          const res = await fetch(`./api/catalog?t=${Date.now()}`, { cache: 'no-store' });
           if (res.ok) {
             const json = await res.json();
-            if (json && json.pages) {
+            if (json && Array.isArray(json.pages) && json.pages.length) {
               catalogData = json;
-              document.getElementById('syncStatus').textContent = '🟢 متصل به لیست قیمت زنده امروز';
+              try { localStorage.setItem(CACHED_CATALOG_KEY, JSON.stringify(json)); } catch (e) {}
+              document.getElementById('syncStatus').textContent = '🟢 متصل به لیست قیمت زنده امروز (بدون فیلترشکن)';
               initUI();
               return;
             }
           }
-        } catch (e) {
-          document.getElementById('syncStatus').textContent = '⚠️ نمایش آخرین لیست ذخیره‌شده';
-        }
+        } catch (e) {}
       }
 
-      try {
-        const localRaw = localStorage.getItem(STORAGE_KEY);
-        if (localRaw) {
-          const parsed = JSON.parse(localRaw);
-          if (parsed && parsed.pages) {
-            catalogData = parsed;
-            initUI();
-            return;
+      // 2. Fallback to cached online catalog or local admin storage
+      for (const key of [CACHED_CATALOG_KEY, STORAGE_KEY]) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.pages) && parsed.pages.length) {
+              catalogData = parsed;
+              document.getElementById('syncStatus').textContent = '🟡 نمایش آخرین لیست ذخیره‌شده';
+              initUI();
+              return;
+            }
           }
-        }
-      } catch (e) {}
+        } catch (e) {}
+      }
 
       catalogData = getFallbackData();
       initUI();
@@ -942,17 +1003,24 @@
         document.getElementById('invLogo').src = shop.customLogo;
       }
 
-      // Footer contact & map chips
+      // Footer contact & map chips (supports 3 phones + Telegram + Rubika + Map)
       const links = [];
-      if (shop.phone1?.trim()) links.push(`<a class="footer-chip" href="tel:${escapeHTML(shop.phone1.replace(/[^\d+]/g, ''))}">📞 تماس: ${escapeHTML(shop.phone1)}</a>`);
+      [shop.phone1, shop.phone2, shop.phone3].forEach(ph => {
+        if (ph?.trim()) links.push(`<a class="footer-chip" href="tel:${escapeHTML(ph.replace(/[^\d+]/g, ''))}">📞 ${escapeHTML(ph.trim())}</a>`);
+      });
       if (shop.telegram?.trim()) {
         const tgClean = shop.telegram.replace(/^@/, '').trim();
-        links.push(`<a class="footer-chip" href="https://t.me/${escapeHTML(tgClean)}" target="_blank">✈️ کانال تلگرام</a>`);
+        links.push(`<a class="footer-chip" href="https://t.me/${escapeHTML(tgClean)}" target="_blank">✈️ تلگرام</a>`);
+      }
+      if (shop.rubika?.trim()) {
+        const rbClean = shop.rubika.replace(/^@/, '').trim();
+        links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rbClean)}" target="_blank">🟣 روبیکا</a>`);
       }
       const mapQuery = encodeURIComponent(shop.address || 'نازی آباد خیابان گودرزی');
-      links.push(`<a class="footer-chip" href="${shop.mapUrl?.trim() || 'https://maps.google.com/?q=' + mapQuery}" target="_blank">🗺️ مسیریابی مغازه</a>`);
+      links.push(`<a class="footer-chip" href="${shop.mapUrl?.trim() || 'https://maps.google.com/?q=' + mapQuery}" target="_blank">🗺️ مسیریابی</a>`);
       document.getElementById('footerLinks').innerHTML = links.join('');
 
+      restoreCustomerProfile();
       restoreCartFromStorage();
       updateCartBar();
       renderPageTabs();
@@ -1128,11 +1196,51 @@
       document.getElementById('cartCountText').textContent = `${toFa(cart.size)} نوع کالا (${toFa(totalQty)} عدد)`;
     }
 
+    function saveCustomerProfile() {
+      try {
+        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
+          name: document.getElementById('customerName').value || '',
+          deliveryType,
+          driverNote: document.getElementById('driverNote').value || ''
+        }));
+      } catch (e) {}
+      syncCustomerNameOnInvoice();
+    }
+
+    function restoreCustomerProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.name) document.getElementById('customerName').value = p.name;
+        if (p.driverNote) document.getElementById('driverNote').value = p.driverNote;
+        if (p.deliveryType) setDeliveryType(p.deliveryType, false);
+      } catch (e) {}
+    }
+
+    function setDeliveryType(type, save = true) {
+      deliveryType = type === 'driver' ? 'driver' : 'shop';
+      document.getElementById('delOptShop').classList.toggle('active', deliveryType === 'shop');
+      document.getElementById('delOptDriver').classList.toggle('active', deliveryType === 'driver');
+      document.getElementById('driverNote').style.display = deliveryType === 'driver' ? 'block' : 'none';
+      const notice = document.getElementById('invPaymentNotice');
+      if (notice) {
+        notice.textContent = deliveryType === 'driver'
+          ? '🚚 تحویل به راننده / باربری • تسویه هنگام تحویل بار در مغازه (کارت‌خوان) • اعتبار قیمت فقط امروز'
+          : '💳 تسویه حضوری (کارت‌خوان مغازه) هنگام تحویل کالا • اعتبار قیمت‌ها فقط برای امروز';
+      }
+      if (save) saveCustomerProfile();
+    }
+
     function syncCustomerNameOnInvoice() {
       const val = (document.getElementById('customerName').value || '').trim();
+      const drv = deliveryType === 'driver' ? (document.getElementById('driverNote').value || '').trim() : '';
       const el = document.getElementById('invCustomerLine');
-      if (val) {
-        el.textContent = 'مشتری: ' + val;
+      const parts = [];
+      if (val) parts.push('مشتری: ' + val);
+      if (deliveryType === 'driver') parts.push('🚚 تحویل به راننده' + (drv ? ` (${drv})` : ''));
+      if (parts.length) {
+        el.textContent = parts.join(' • ');
         el.style.display = 'block';
       } else {
         el.style.display = 'none';
@@ -1223,8 +1331,49 @@
       });
       lines.push('------------------------');
       lines.push(`💰 جمع کل: ${fmtMoney(totalPrice)} تومان`);
-      lines.push('💳 تسویه حضوری هنگام تحویل کالا');
+      if (deliveryType === 'driver') {
+        const drv = (document.getElementById('driverNote').value || '').trim();
+        lines.push('🚚 تحویل به راننده / باربری' + (drv ? ` (${drv})` : ''));
+      }
+      lines.push('💳 تسویه هنگام تحویل کالا در مغازه (کارت‌خوان)');
       return lines.join('\n');
+    }
+
+    async function sendViaRubika() {
+      const txt = buildInvoicePlainText();
+      try { await navigator.clipboard.writeText(txt); } catch (e) {}
+      const rb = (catalogData?.shop?.rubika || '').replace(/^@/, '').trim();
+      showToast('متن پیش‌فاکتور کپی شد — در روبیکا Paste و ارسال کنید ✓');
+      if (rb) {
+        window.open(`https://rubika.ir/${rb}`, '_blank');
+      } else {
+        window.open('https://rubika.ir', '_blank');
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredCustPrompt = e;
+    });
+
+    async function installCustomerPWA() {
+      if (deferredCustPrompt) {
+        deferredCustPrompt.prompt();
+        const choice = await deferredCustPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          showToast('اپلیکیشن سفارش آیلند نصب شد ✓');
+          document.getElementById('btnInstallCust').style.display = 'none';
+        }
+        deferredCustPrompt = null;
+      } else {
+        alert('برای نصب اپلیکیشن آیلند روی صفحه گوشی:\n\n🤖 اندروید (کروم): سه نقطه بالای صفحه (⋮) ← «نصب برنامه / Install app»\n🍎 آیفون (سافاری): دکمه اشتراک‌گذاری پایین (⬆️) ← «Add to Home Screen»');
+      }
+    }
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
 
     async function copyInvoiceText() {

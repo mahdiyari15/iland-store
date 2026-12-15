@@ -1,2 +1,8 @@
 [build]
   publish = "iland-app"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/catalog"
+  to = "/.netlify/functions/catalog"
+  status = 200

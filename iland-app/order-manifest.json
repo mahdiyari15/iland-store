@@ -1,0 +1,27 @@
+{
+  "name": "سفارش سریع فروشگاه آیلند",
+  "short_name": "آیلند (سفارش)",
+  "description": "مشاهده لیست قیمت روز و ثبت پیش‌فاکتور آنلاین فروشگاه و پخش عمده آیلند",
+  "start_url": "./order.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080f20",
+  "theme_color": "#0b132b",
+  "dir": "rtl",
+  "lang": "fa",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

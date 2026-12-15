@@ -1,9 +1,10 @@
-const CACHE_NAME = 'iland-app-cache-v6';
+const CACHE_NAME = 'iland-app-cache-v7';
 const ASSETS = [
   './',
   './index.html',
   './order.html',
   './manifest.json',
+  './order-manifest.json',
   './icon-192.png',
   './icon-512.png',
   './logo-iland.png',
@@ -31,6 +32,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/.netlify/')) return;
   const isDoc = event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.json');
 
   if (isDoc) {
