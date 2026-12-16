@@ -11,7 +11,19 @@
   status = 200
 
 [[redirects]]
+  from = "/shop/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/order.html"
-  to = "/shop/"
+  to = "/"
   status = 301
   force = true
