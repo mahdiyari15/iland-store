@@ -1,10 +1,10 @@
 {
-  "id": "/manage-island-3621/",
+  "id": "/iland-store/manage-island-3621/",
   "name": "مدیریت فروشگاه آیلند",
   "short_name": "مدیریت آیلند",
   "description": "پنل مدیریت اختصاصی صاحب مغازه آیلند برای تغییر قیمت روز و ساخت پوستر تلگرام و روبیکا",
-  "start_url": "/manage-island-3621/",
-  "scope": "/manage-island-3621/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#0b1120",
@@ -13,13 +13,13 @@
   "lang": "fa",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "../icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/icon-512.png",
+      "src": "../icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

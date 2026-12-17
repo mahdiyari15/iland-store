@@ -1,0 +1,833 @@
+{
+  "shop": {
+    "name": "پخش عمده آیلند",
+    "subtitle": "پخش عمده و خرده سیگار، تنباکو، زغال، آبمیوه و تخمه",
+    "address": "نازی‌آباد، خیابان گودرزی، جنب کوچه لعل رحمتی",
+    "note": "قیمت‌ها به صورت روزانه در کانال به‌روزرسانی می‌شود • آماده همکاری با همکاران",
+    "phone1": "",
+    "phone2": "",
+    "phone3": "",
+    "telegram": "",
+    "rubika": "dokhaniat_island",
+    "instagram": "",
+    "customDate": ""
+  },
+  "options": {
+    "theme": "royal",
+    "priceMode": "full",
+    "persianDigits": true,
+    "unavailText": "—",
+    "density": "normal",
+    "currencyLabel": "قیمت‌ها به تومان (باکسی / عمده)"
+  },
+  "activePageId": "page_1",
+  "pages": [
+    {
+      "id": "page_1",
+      "title": "لیست قیمت سیگار — بخش اول",
+      "cols": 3,
+      "categories": [
+        {
+          "id": "id_pybqn5d",
+          "title": "وینستون",
+          "badge": "JTI",
+          "items": [
+            {
+              "id": "id_6l2hh77",
+              "name": "وینستون جور",
+              "price": 1585000,
+              "available": true
+            },
+            {
+              "id": "id_6yjzrvq",
+              "name": "وینستون الترا",
+              "price": 1475000,
+              "available": true
+            },
+            {
+              "id": "id_wzo18lt",
+              "name": "وینستون لایت",
+              "price": 1705000,
+              "available": true
+            },
+            {
+              "id": "id_hkaikig",
+              "name": "وینستون اسلیم جور",
+              "price": 1900000,
+              "available": true
+            },
+            {
+              "id": "id_3xqypiz",
+              "name": "وینستون اسلیم الترا",
+              "price": 1960000,
+              "available": true
+            },
+            {
+              "id": "id_8qvfxg1",
+              "name": "وینستون اسلیم لایت",
+              "price": 1850000,
+              "available": true
+            },
+            {
+              "id": "id_phk04oz",
+              "name": "وینستون استایل جور",
+              "price": 1585000,
+              "available": true
+            },
+            {
+              "id": "id_tlpogbk",
+              "name": "وینستون استایل الترا",
+              "price": 1545000,
+              "available": true
+            },
+            {
+              "id": "id_1z7g61d",
+              "name": "وینستون استایل لایت",
+              "price": 1635000,
+              "available": true
+            },
+            {
+              "id": "id_195cylz",
+              "name": "وینستون ایکس‌اس الترا",
+              "price": 1495000,
+              "available": true
+            },
+            {
+              "id": "id_9pvh2o7",
+              "name": "وینستون ایکس‌اس لایت",
+              "price": 1665000,
+              "available": true
+            },
+            {
+              "id": "id_44ityom",
+              "name": "وینستون نوا الترا",
+              "price": 1240000,
+              "available": true
+            },
+            {
+              "id": "id_7gainl5",
+              "name": "وینستون نوا لایت",
+              "price": 1310000,
+              "available": true
+            },
+            {
+              "id": "id_1q6fbfo",
+              "name": "وینستون نوا سفید",
+              "price": 1700000,
+              "available": true
+            },
+            {
+              "id": "id_uefgqfl",
+              "name": "وینستون کامپکت الترا",
+              "price": 1345000,
+              "available": true
+            },
+            {
+              "id": "id_2ziei46",
+              "name": "وینستون کامپکت لایت",
+              "price": 1455000,
+              "available": true
+            },
+            {
+              "id": "id_3an5lew",
+              "name": "وینستون قرمز عقابی",
+              "price": 1560000,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "id_xanbomk",
+          "title": "کمل، اونیکس و جی‌وان",
+          "badge": "JTI",
+          "items": [
+            {
+              "id": "id_nu3rzar",
+              "name": "کمل سفید",
+              "price": 1260000,
+              "available": true
+            },
+            {
+              "id": "id_hgaju6w",
+              "name": "کمل مشکی",
+              "price": 2600000,
+              "available": true
+            },
+            {
+              "id": "id_ebd0uua",
+              "name": "کمل آبی",
+              "price": 820000,
+              "available": true
+            },
+            {
+              "id": "id_qf79q4e",
+              "name": "کمل نقره‌ای",
+              "price": 730000,
+              "available": true
+            },
+            {
+              "id": "id_xd137x1",
+              "name": "کمل کامپکت آبی",
+              "price": 1070000,
+              "available": true
+            },
+            {
+              "id": "id_hbr2zq2",
+              "name": "کمل کامپکت نقره‌ای",
+              "price": 970000,
+              "available": true
+            },
+            {
+              "id": "id_srd9p55",
+              "name": "کمل سنسو طلایی",
+              "price": 860000,
+              "available": true
+            },
+            {
+              "id": "id_vw5nrdz",
+              "name": "کمل سنسو نقره‌ای",
+              "price": 850000,
+              "available": true
+            },
+            {
+              "id": "id_s5owq03",
+              "name": "جی‌وان مشکی",
+              "price": 855000,
+              "available": true
+            },
+            {
+              "id": "id_5r0ezv8",
+              "name": "جی‌وان نقره‌ای",
+              "price": 755000,
+              "available": true
+            },
+            {
+              "id": "id_unmtgiq",
+              "name": "جی‌وان سفید",
+              "price": 720000,
+              "available": true
+            },
+            {
+              "id": "id_3aeb8sq",
+              "name": "مگنا الترا",
+              "price": 805000,
+              "available": true
+            },
+            {
+              "id": "id_cpe73re",
+              "name": "اونیکس بلند طلایی",
+              "price": 690000,
+              "available": true
+            },
+            {
+              "id": "id_cz805yv",
+              "name": "اونیکس بلند نقره‌ای",
+              "price": 700000,
+              "available": true
+            },
+            {
+              "id": "id_81w4skm",
+              "name": "اونیکس کوتاه طلایی",
+              "price": 670000,
+              "available": true
+            },
+            {
+              "id": "id_x4yui8l",
+              "name": "اونیکس کوتاه نقره‌ای",
+              "price": 680000,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "id_f2ut940",
+          "title": "کنت",
+          "badge": "BAT",
+          "items": [
+            {
+              "id": "id_xgfe8c6",
+              "name": "کنت ۴ نقره‌ای",
+              "price": 1030000,
+              "available": true
+            },
+            {
+              "id": "id_aqvua0t",
+              "name": "کنت لایت قرمز",
+              "price": 1000000,
+              "available": true
+            },
+            {
+              "id": "id_xbei9fd",
+              "name": "کنت ۸ آبی",
+              "price": 1180000,
+              "available": true
+            },
+            {
+              "id": "id_3xpfol4",
+              "name": "کنت اچ‌دی ۱",
+              "price": 1130000,
+              "available": true
+            },
+            {
+              "id": "id_nio0uyy",
+              "name": "کنت اچ‌دی ۴",
+              "price": 1220000,
+              "available": true
+            },
+            {
+              "id": "id_t35s5iz",
+              "name": "کنت اچ‌دی ۶",
+              "price": 1290000,
+              "available": true
+            },
+            {
+              "id": "id_1ayvj4a",
+              "name": "کنت سوییچ ۸",
+              "price": 1300000,
+              "available": true
+            },
+            {
+              "id": "id_gwwuex0",
+              "name": "کنت نانو ۱",
+              "price": 1000000,
+              "available": true
+            },
+            {
+              "id": "id_5izkc0h",
+              "name": "کنت نانو ۴",
+              "price": 1080000,
+              "available": true
+            },
+            {
+              "id": "id_cqmhsez",
+              "name": "کنت نانو کلیک",
+              "price": 1080000,
+              "available": true
+            },
+            {
+              "id": "id_4nq8na5",
+              "name": "کنت پاور میکس آروما",
+              "price": 1750000,
+              "available": true
+            },
+            {
+              "id": "id_jkeznit",
+              "name": "کنت پاور میکس فرش",
+              "price": 1550000,
+              "available": true
+            },
+            {
+              "id": "id_1g18sa4",
+              "name": "کنت کریستال ۴",
+              "price": 1010000,
+              "available": true
+            },
+            {
+              "id": "id_hdb7fiy",
+              "name": "کنت کریستال ۶",
+              "price": 1040000,
+              "available": true
+            },
+            {
+              "id": "id_o933dyi",
+              "name": "کنت ویوا ۴",
+              "price": 980000,
+              "available": true
+            },
+            {
+              "id": "id_g9r959a",
+              "name": "کنت ویوا ۶",
+              "price": 960000,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "id_2c1ytrv",
+          "title": "مونتانا، پال‌مال و بلیک",
+          "badge": "BAT",
+          "items": [
+            {
+              "id": "id_7h12prp",
+              "name": "مونتانا طلایی",
+              "price": 815000,
+              "available": true
+            },
+            {
+              "id": "id_3z8zfqn",
+              "name": "مونتانا دمی آبی",
+              "price": 815000,
+              "available": true
+            },
+            {
+              "id": "id_i5nnlmk",
+              "name": "مونتانا دمی نقره‌ای",
+              "price": 815000,
+              "available": true
+            },
+            {
+              "id": "id_8dvjzpj",
+              "name": "مونتانا نانو مشکی",
+              "price": 800000,
+              "available": true
+            },
+            {
+              "id": "id_aagridl",
+              "name": "مونتانا اسلیم طلایی",
+              "price": 850000,
+              "available": true
+            },
+            {
+              "id": "id_sebz4ae",
+              "name": "پال‌مال لایت آبی",
+              "price": 820000,
+              "available": true
+            },
+            {
+              "id": "id_82o3mhv",
+              "name": "پال‌مال جیبی آبی",
+              "price": 760000,
+              "available": true
+            },
+            {
+              "id": "id_8674715",
+              "name": "پال‌مال جیبی نقره‌ای",
+              "price": 720000,
+              "available": true
+            },
+            {
+              "id": "id_qr5aluz",
+              "name": "بلیک کینگ",
+              "price": 710000,
+              "available": true
+            },
+            {
+              "id": "id_wwisc21",
+              "name": "بلیک اسلیم جور",
+              "price": 570000,
+              "available": true
+            },
+            {
+              "id": "id_7uwstbk",
+              "name": "بلیک دمی جور",
+              "price": 630000,
+              "available": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_2",
+      "title": "لیست قیمت سیگار — بخش دوم",
+      "cols": 3,
+      "categories": [
+        {
+          "id": "id_z90jp1n",
+          "title": "بهمن، زیکا و فروردین",
+          "badge": "ITC",
+          "items": [
+            {
+              "id": "id_dhcrxrd",
+              "name": "بهمن کوچک ۲۵ تایی",
+              "price": 1160000,
+              "available": true
+            },
+            {
+              "id": "id_jrpfr5s",
+              "name": "بهمن کوچک ۱۰ تایی",
+              "price": 480000,
+              "available": true
+            },
+            {
+              "id": "id_d3e5ykq",
+              "name": "بهمن لایت",
+              "price": 610000,
+              "available": true
+            },
+            {
+              "id": "id_636akio",
+              "name": "بهمن الترا",
+              "price": 610000,
+              "available": true
+            },
+            {
+              "id": "id_w17xm0z",
+              "name": "بهمن بلند",
+              "price": 585000,
+              "available": true
+            },
+            {
+              "id": "id_xh62246",
+              "name": "بهمن هارد قرمز",
+              "price": 615000,
+              "available": true
+            },
+            {
+              "id": "id_gjjqto4",
+              "name": "بهمن سافت",
+              "price": 585000,
+              "available": true
+            },
+            {
+              "id": "id_3kc93my",
+              "name": "بهمن نانو مشکی",
+              "price": 610000,
+              "available": true
+            },
+            {
+              "id": "id_jtptmw2",
+              "name": "بهمن نانو نقره‌ای",
+              "price": 590000,
+              "available": true
+            },
+            {
+              "id": "id_m8u57rl",
+              "name": "بهمن نانو سفید",
+              "price": 590000,
+              "available": true
+            },
+            {
+              "id": "id_e1no0ss",
+              "name": "بهمن اسلیم آبی",
+              "price": 660000,
+              "available": true
+            },
+            {
+              "id": "id_rwtk0si",
+              "name": "بهمن کتابی قرمز",
+              "price": 740000,
+              "available": true
+            },
+            {
+              "id": "id_lmys30u",
+              "name": "زیکا قرمز",
+              "price": 415000,
+              "available": true
+            },
+            {
+              "id": "id_2ln8cex",
+              "name": "فروردین",
+              "price": 510000,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "id_fad9vbp",
+          "title": "کاوالو",
+          "badge": "GTI",
+          "items": [
+            {
+              "id": "id_7ldi999",
+              "name": "کاوالو سفید",
+              "price": 840000,
+              "available": true
+            },
+            {
+              "id": "id_hjsyk1a",
+              "name": "کاوالو مشکی",
+              "price": 800000,
+              "available": true
+            },
+            {
+              "id": "id_3vysgfk",
+              "name": "کاوالو سبز",
+              "price": 1050000,
+              "available": true
+            },
+            {
+              "id": "id_2w5s583",
+              "name": "کاوالو شکلاتی",
+              "price": 1120000,
+              "available": true
+            },
+            {
+              "id": "id_8i0jy92",
+              "name": "کاوالو بلوبری",
+              "price": 1270000,
+              "available": true
+            },
+            {
+              "id": "id_eb3bzhq",
+              "name": "کاوالو کوکو",
+              "price": 1200000,
+              "available": true
+            },
+            {
+              "id": "id_oiinzul",
+              "name": "کاوالو هندوانه",
+              "price": 1270000,
+              "available": true
+            },
+            {
+              "id": "id_vtfkcd9",
+              "name": "کاوالو انبه",
+              "price": 1240000,
+              "available": true
+            },
+            {
+              "id": "id_a8i21wp",
+              "name": "کاوالو چیلی",
+              "price": 1050000,
+              "available": true
+            },
+            {
+              "id": "id_nrvdurw",
+              "name": "کاوالو پلی سبز",
+              "price": 1160000,
+              "available": true
+            },
+            {
+              "id": "id_9adrwkb",
+              "name": "کاوالو پلی آبی",
+              "price": 1160000,
+              "available": true
+            },
+            {
+              "id": "id_lyrnkxj",
+              "name": "کاوالو سینک آبی",
+              "price": 1380000,
+              "available": true
+            },
+            {
+              "id": "id_q539p7l",
+              "name": "کاوالو نکسوس",
+              "price": 760000,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "id_5jl557c",
+          "title": "موند، بیستون و اسکار",
+          "badge": "GTI / QME",
+          "items": [
+            {
+              "id": "id_i8mquay",
+              "name": "موند آبی",
+              "price": 695000,
+              "available": true
+            },
+            {
+              "id": "id_ps2d6z3",
+              "name": "موند مشکی",
+              "price": 685000,
+              "available": true
+            },
+            {
+              "id": "id_ytma01l",
+              "name": "موند تاچ آبی",
+              "price": 690000,
+              "available": true
+            },
+            {
+              "id": "id_53wqpcu",
+              "name": "موند تاچ سفید",
+              "price": 680000,
+              "available": true
+            },
+            {
+              "id": "id_q9kfufq",
+              "name": "موند تاچ مشکی",
+              "price": 700000,
+              "available": true
+            },
+            {
+              "id": "id_fzv558b",
+              "name": "بیستون قرمز",
+              "price": 785000,
+              "available": true
+            },
+            {
+              "id": "id_3lvjlwe",
+              "name": "بیستون الترا",
+              "price": 785000,
+              "available": true
+            },
+            {
+              "id": "id_bb1l14v",
+              "name": "بیستون اسلیم و نانو",
+              "price": 630000,
+              "available": true
+            },
+            {
+              "id": "id_qzstatj",
+              "name": "اسکار مشکی",
+              "price": 970000,
+              "available": true
+            },
+            {
+              "id": "id_jn8l2h5",
+              "name": "اسکار نقره‌ای",
+              "price": 1030000,
+              "available": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_3",
+      "title": "تنباکو، زغال، آبمیوه و تخمه",
+      "cols": 2,
+      "categories": [
+        {
+          "id": "id_64rn4l9",
+          "title": "تنباکو",
+          "badge": "TOBACCO",
+          "items": [
+            {
+              "id": "id_dksp8m6",
+              "name": "تنباکو ۵۰ گرمی آس پلاس",
+              "price": 750000,
+              "available": true
+            },
+            {
+              "id": "id_xpp4mim",
+              "name": "تنباکو ۲۵۰ گرمی آس پلاس",
+              "price": 0,
+              "available": false
+            },
+            {
+              "id": "id_wjzmm1m",
+              "name": "تنباکو باتیس ۱ کیلویی",
+              "price": 2000000,
+              "available": true
+            },
+            {
+              "id": "id_m571stb",
+              "name": "تنباکو تیارا",
+              "price": 1400000,
+              "available": true
+            },
+            {
+              "id": "id_vtp9f9j",
+              "name": "تنباکو مزایا (طعم‌های مختلف)",
+              "price": 0,
+              "available": false
+            },
+            {
+              "id": "id_js9ibrr",
+              "name": "تنباکو الفاخر (باکس)",
+              "price": 0,
+              "available": false
+            }
+          ]
+        },
+        {
+          "id": "id_7y351s0",
+          "title": "زغال و فندک",
+          "badge": "CHARCOAL",
+          "items": [
+            {
+              "id": "id_e83nx0i",
+              "name": "زغال حبه نارگیل",
+              "price": 3000000,
+              "available": true
+            },
+            {
+              "id": "id_f3qcfil",
+              "name": "زغال سکه لیمو ۱۰ کیلویی",
+              "price": 4600000,
+              "available": true
+            },
+            {
+              "id": "id_hv32i5t",
+              "name": "زغال چینی ۶ کیلویی",
+              "price": 1100000,
+              "available": true
+            },
+            {
+              "id": "id_1xvrrp2",
+              "name": "زغال قلم لیمو ۱۰ کیلویی",
+              "price": 0,
+              "available": false
+            },
+            {
+              "id": "id_32sa7w0",
+              "name": "زغال مجلسی پرتقال",
+              "price": 0,
+              "available": false
+            },
+            {
+              "id": "id_9y3hbax",
+              "name": "فندک شفاف ۵۰ عددی",
+              "price": 1050000,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "id_p2im0do",
+          "title": "آبمیوه و نوشیدنی",
+          "badge": "DRINKS",
+          "items": [
+            {
+              "id": "id_myzvigk",
+              "name": "آبمیوه ساندیس (باکس)",
+              "price": 0,
+              "available": false
+            },
+            {
+              "id": "id_zkcl3xn",
+              "name": "آبمیوه رانی قوطی (باکس)",
+              "price": 0,
+              "available": false
+            },
+            {
+              "id": "id_xgdstjk",
+              "name": "آبمیوه سن‌ایچ ۲۰۰ سی‌سی",
+              "price": 0,
+              "available": false
+            },
+            {
+              "id": "id_ns2ehb7",
+              "name": "آبمیوه تکدانه ۲۰۰ سی‌سی",
+              "price": 0,
+              "available": false
+            },
+            {
+              "id": "id_xhra0ut",
+              "name": "انرژی‌زا (باکس ۲۴ عددی)",
+              "price": 0,
+              "available": false
+            }
+          ]
+        },
+        {
+          "id": "id_3z2r7kt",
+          "title": "تخمه و تنقلات",
+          "badge": "SNACKS",
+          "items": [
+            {
+              "id": "id_pbajx1u",
+              "name": "تخمه آفتابگردان شمشیری",
+              "price": 0,
+              "available": false
+            },
+            {
+              "id": "id_46qih6z",
+              "name": "تخمه آفتابگردان دورسفید",
+              "price": 0,
+              "available": false
+            },
+            {
+              "id": "id_5xivf13",
+              "name": "تخمه ژاپنی اعلا",
+              "price": 0,
+              "available": false
+            },
+            {
+              "id": "id_ig7ougw",
+              "name": "تخمه کدو گوشتی",
+              "price": 0,
+              "available": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_updatedAt": "2026-12-17T19:19:17.765Z"
+}

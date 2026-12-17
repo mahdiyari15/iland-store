@@ -10,13 +10,13 @@
   <meta name="description" content="مشاهده لیست قیمت روز عمده و خرده سیگار، تنباکو، زغال، آبمیوه و تخمه در فروشگاه آیلند نازی‌آباد و دریافت پیش‌فاکتور آنلاین." />
   <meta property="og:title" content="لیست قیمت روز و سفارش سریع | فروشگاه آیلند" />
   <meta property="og:description" content="قیمت‌های به‌روز عمده و خرده فروشگاه آیلند (نازی‌آباد، خیابان گودرزی، جنب کوچه لعل رحمتی)" />
-  <meta property="og:image" content="/icon-512.png" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="apple-touch-icon" href="/icon-192.png" />
-  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <meta property="og:image" content="./icon-512.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
   <title>لیست قیمت روز و سفارش سریع | فروشگاه آیلند</title>
-  <link rel="stylesheet" href="/vendor/vazirmatn.css" />
-  <script src="/vendor/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="./vendor/vazirmatn.css" />
+  <script src="./vendor/html2canvas.min.js"></script>
   <style>
     :root {
       --bg: #080f20;
@@ -698,7 +698,7 @@
   <header class="hero">
     <div class="hero-top">
       <div class="hero-brand">
-        <div class="hero-logo"><img id="shopLogo" src="/icon-192.png" alt="آیلند" /></div>
+        <div class="hero-logo"><img id="shopLogo" src="./icon-192.png" alt="آیلند" /></div>
         <div>
           <h1 id="shopTitle">پخش عمده آیلند</h1>
           <p id="shopAddress">نازی‌آباد، خیابان گودرزی، جنب کوچه لعل رحمتی</p>
@@ -770,7 +770,7 @@
       <div id="invoiceCaptureArea">
         <div class="inv-header">
           <div class="inv-brand">
-            <img id="invLogo" src="/icon-192.png" alt="آیلند" />
+            <img id="invLogo" src="./icon-192.png" alt="آیلند" />
             <div>
               <h3 id="invShopName">پخش عمده آیلند</h3>
               <small id="invDateTime"></small>
@@ -945,16 +945,35 @@
     }
 
     async function loadCatalog() {
-      // 1. Try same-domain unblocked Netlify Blobs API (/api/catalog)
+      // 1. Try instant live GitHub API (updates in 1 second, zero VPN in Iran)
+      const ghApiUrl = `https://api.github.com/repos/mahdiyari15/iland-store/contents/iland-app/catalog.json?t=${Date.now()}`;
+      try {
+        const res = await fetch(ghApiUrl, {
+          headers: { 'Accept': 'application/vnd.github.raw+json' },
+          cache: 'no-store'
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.pages) && json.pages.length) {
+            catalogData = json;
+            try { localStorage.setItem(CACHED_CATALOG_KEY, JSON.stringify(json)); } catch (e) {}
+            document.getElementById('syncStatus').textContent = '🟢 متصل به لیست قیمت زنده امروز (بدون فیلترشکن)';
+            initUI();
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // 2. Fallback to same-origin ./catalog.json on GitHub Pages
       if (location.protocol.startsWith('http')) {
         try {
-          const res = await fetch(`/api/catalog?t=${Date.now()}`, { cache: 'no-store' });
+          const res = await fetch(`./catalog.json?t=${Date.now()}`, { cache: 'no-store' });
           if (res.ok) {
             const json = await res.json();
             if (json && Array.isArray(json.pages) && json.pages.length) {
               catalogData = json;
               try { localStorage.setItem(CACHED_CATALOG_KEY, JSON.stringify(json)); } catch (e) {}
-              document.getElementById('syncStatus').textContent = '🟢 متصل به لیست قیمت زنده امروز (بدون فیلترشکن)';
+              document.getElementById('syncStatus').textContent = '🟢 متصل به لیست قیمت امروز (بدون فیلترشکن)';
               initUI();
               return;
             }
@@ -962,7 +981,7 @@
         } catch (e) {}
       }
 
-      // 2. Fallback to cached online catalog or local admin storage
+      // 3. Offline cache fallback
       for (const key of [CACHED_CATALOG_KEY, STORAGE_KEY]) {
         try {
           const raw = localStorage.getItem(key);
@@ -1402,7 +1421,7 @@
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       });
     }
 

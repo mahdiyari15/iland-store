@@ -8,12 +8,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="آیلند" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="/icon-192.png" />
-  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="../icon-192.png" />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
   <title>لیست قیمت فروشگاه آیلند</title>
-  <link rel="stylesheet" href="/vendor/vazirmatn.css" />
-  <script src="/vendor/html2canvas.min.js"></script>
-  <script src="/vendor/qrcode.min.js"></script>
+  <link rel="stylesheet" href="../vendor/vazirmatn.css" />
+  <script src="../vendor/html2canvas.min.js"></script>
+  <script src="../vendor/qrcode.min.js"></script>
   <style>
     :root {
       --ui-bg: #0b1120;
@@ -1533,17 +1533,21 @@
           </div>
 
           <div class="section-box">
-            <h3>📱 QR Code درِ مغازه و اپ مشتری (بدون فیلترشکن!)</h3>
+            <h3>📱 QR Code درِ مغازه و انتشار آنلاین (گیت‌هاب — بدون فیلترشکن!)</h3>
             <p style="font-size:12px; color:var(--ui-muted); margin:0 0 10px;">
-              قیمت‌ها مستقیم روی سرور بدون فیلتر آیلند ذخیره می‌شوند؛ QR Code و لینک مشتری همیشه ثابت است:
+              قیمت‌ها مستقیم روی گیت‌هاب ذخیره می‌شوند (۱۰۰٪ رایگان و بدون فیلترشکن)؛ QR Code و لینک مشتری همیشه ثابت است:
             </p>
+            <div class="form-group">
+              <label>🔑 کلید انتشار گیت‌هاب (فقط یک بار روی گوشی خودت ذخیره می‌شود)</label>
+              <input type="password" class="input input-price" id="ghTokenInput" placeholder="github_pat_... یا ghp_..." oninput="saveGhToken(this.value)" />
+            </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
               <button class="btn btn-success btn-sm" onclick="publishToCloud()">☁️ انتشار قیمت‌های امروز</button>
               <button class="btn btn-outline btn-sm" onclick="pullFromCloud()">⬇️ دریافت از سرور</button>
               <button class="btn btn-primary btn-sm" onclick="openQrPosterModal()">🖼️ پوستر QR (۳ تایی)</button>
               <button class="btn btn-telegram btn-sm" onclick="copyCustomerAppLink()">🔗 کپی لینک اپ مشتری</button>
             </div>
-            <a href="/" target="_blank" class="btn btn-outline btn-sm" style="width:100%; text-decoration:none;">👁️ تست اپلیکیشن سفارش مشتری</a>
+            <a href="../" target="_blank" class="btn btn-outline btn-sm" style="width:100%; text-decoration:none;">👁️ تست اپلیکیشن سفارش مشتری</a>
           </div>
 
           <div class="section-box">
@@ -1769,7 +1773,7 @@
       <p style="margin:0 0 14px; font-size:12.5px; color:#94a3b8;">برای ورود به بخش ویرایش قیمت‌ها رمز مدیریت را وارد کنید:</p>
       <input type="password" id="pinInput" class="input input-price" placeholder="رمز مدیریت را وارد کنید" style="margin-bottom:10px; font-size:17px !important;" onkeydown="if(event.key==='Enter') checkPinUnlock()" />
       <button class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="checkPinUnlock()">🔓 ورود به پنل مدیریت</button>
-      <a href="/" class="btn btn-outline" style="width:100%; text-decoration:none; font-size:12.5px;">🛒 مشتری هستید؟ مشاهده لیست قیمت روز</a>
+      <a href="../" class="btn btn-outline" style="width:100%; text-decoration:none; font-size:12.5px;">🛒 مشتری هستید؟ مشاهده لیست قیمت روز</a>
     </div>
   </div>
 
@@ -2422,6 +2426,8 @@
       if (pinEl) pinEl.value = state.shop.adminPin || '';
       const mapEl = document.getElementById('shopMapUrl');
       if (mapEl) mapEl.value = state.shop.mapUrl || '';
+      const ghEl = document.getElementById('ghTokenInput');
+      if (ghEl) ghEl.value = getGhToken();
 
       document.getElementById('templateList').innerHTML = CATEGORY_TEMPLATES.map((tpl, i) => `
         <button class="template-btn" onclick="applyTemplate(${i})">
@@ -2963,49 +2969,89 @@
       if (topImg) topImg.src = getLogoSrc();
     }
 
-    /* ================= UNBLOCKED NETLIFY BLOBS SYNC & 3-QR POSTER ================= */
+    /* ================= GITHUB PAGES & GITHUB API SYNC ================= */
+    const GH_OWNER = 'mahdiyari15';
+    const GH_REPO = 'iland-store';
+    const GH_PATH = 'iland-app/catalog.json';
+    const GH_TOKEN_KEY = 'island_gh_token_v1';
+
     function getStoredAdminKey() {
       return localStorage.getItem(ADMIN_AUTH_KEY) || '';
     }
 
+    function saveGhToken(val) {
+      localStorage.setItem(GH_TOKEN_KEY, (val || '').trim());
+    }
+
+    function getGhToken() {
+      return (localStorage.getItem(GH_TOKEN_KEY) || '').trim();
+    }
+
+    function toBase64Utf8(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
     async function publishToCloud() {
-      if (!location.protocol.startsWith('http')) {
-        alert('برای انتشار آنلاین باید از لینک سایت وارد شوید.');
-        return;
+      let token = getGhToken();
+      if (!token) {
+        token = (prompt('لطفاً کلید انتشار گیت‌هاب (Token) را یک بار وارد کنید:') || '').trim();
+        if (!token) return;
+        saveGhToken(token);
+        const inp = document.getElementById('ghTokenInput');
+        if (inp) inp.value = token;
       }
-      let adminKey = getStoredAdminKey();
-      if (!adminKey) {
-        adminKey = prompt('رمز مدیریت را وارد کنید:') || '';
-        if (!adminKey) return;
-      }
-      showToast('در حال انتشار قیمت‌های امروز روی سرور...');
+
+      showToast('در حال انتشار قیمت‌های امروز روی گیت‌هاب...');
+      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}`;
       try {
-        const res = await fetch('/api/catalog', {
+        // 1. Get current file SHA (if it exists)
+        let sha = undefined;
+        const getRes = await fetch(apiUrl + `?t=${Date.now()}`, {
+          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' },
+          cache: 'no-store'
+        });
+        if (getRes.ok) {
+          const meta = await getRes.json();
+          sha = meta.sha;
+        }
+
+        // 2. Prepare clean public payload (never include any secrets)
+        const payload = JSON.parse(JSON.stringify(state));
+        if (payload.shop) delete payload.shop.adminPin;
+        payload._updatedAt = new Date().toISOString();
+
+        const putRes = await fetch(apiUrl, {
           method: 'PUT',
           headers: {
-            'Content-Type': 'application/json',
-            'X-Admin-Key': adminKey
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
           },
-          body: JSON.stringify(state)
+          body: JSON.stringify({
+            message: `Update daily prices (${new Date().toLocaleDateString('fa-IR')})`,
+            content: toBase64Utf8(JSON.stringify(payload, null, 2)),
+            ...(sha ? { sha } : {})
+          })
         });
-        if (res.status === 401) {
-          localStorage.removeItem(ADMIN_AUTH_KEY);
-          initPinLock();
-          alert('رمز مدیریت اشتباه است! لطفاً دوباره وارد شوید.');
+
+        if (putRes.status === 401 || putRes.status === 403) {
+          alert('کلید انتشار گیت‌هاب (Token) نامعتبر است یا دسترسی Contents: Read and write ندارد. در بخش تنظیمات اصلاح کنید.');
           return;
         }
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        showToast('قیمت‌های امروز با امنیت کامل منتشر شد ✓');
+        if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
+        showToast('قیمت‌های امروز منتشر شد ✓ (در ۱ ثانیه برای مشتری‌ها آپدیت می‌شود)');
       } catch (e) {
-        alert('خطا در ارسال به سرور. اینترنت خود را بررسی کنید و دوباره تلاش کنید.');
+        alert('خطا در اتصال به گیت‌هاب. اینترنت را بررسی کنید و دوباره تلاش کنید.');
       }
     }
 
     async function pullFromCloud() {
-      if (!location.protocol.startsWith('http')) return;
-      showToast('در حال دریافت آخرین لیست از سرور...');
+      showToast('در حال دریافت آخرین لیست از گیت‌هاب...');
       try {
-        const res = await fetch(`/api/catalog?t=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}?t=${Date.now()}`, {
+          headers: { 'Accept': 'application/vnd.github.raw+json' },
+          cache: 'no-store'
+        });
         if (!res.ok) throw new Error('empty');
         const data = await res.json();
         if (data && Array.isArray(data.pages) && data.pages.length) {
@@ -3013,10 +3059,10 @@
           if (!state.activePageId) state.activePageId = state.pages[0].id;
           saveState();
           renderAll();
-          showToast('آخرین لیست از سرور دریافت شد ✓');
+          showToast('آخرین لیست از گیت‌هاب دریافت شد ✓');
         }
       } catch (e) {
-        showToast('هنوز لیستی روی سرور منتشر نشده است');
+        showToast('خطا در دریافت لیست از سرور');
       }
     }
 
@@ -3032,9 +3078,9 @@
 
     function getDefaultCustomerOrderUrl() {
       if (location.protocol.startsWith('http')) {
-        return new URL('/', location.href).href;
+        return new URL('../', location.href).href;
       }
-      return 'https://iland-store.netlify.app/';
+      return 'https://mahdiyari15.github.io/iland-store/';
     }
 
     function openQrPosterModal() {
@@ -3158,7 +3204,7 @@
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: '/manage-island-3621/' }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       });
     }
 
