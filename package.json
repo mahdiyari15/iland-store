@@ -1,7 +1,10 @@
 {
-  "name": "iland-store",
-  "version": "2.0.0",
+  "name": "island-store",
+  "version": "2.1.0",
   "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
   "dependencies": {
     "@netlify/blobs": "latest"
   }
