@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="آیلند" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="../icon-192.png" />
-  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
   <title>لیست قیمت فروشگاه آیلند</title>
   <link rel="stylesheet" href="../vendor/vazirmatn.css" />
   <script src="../vendor/html2canvas.min.js"></script>
@@ -1575,7 +1575,7 @@
               <button class="btn btn-primary btn-sm" onclick="openQrPosterModal()">🖼️ پوستر QR (۳ تایی)</button>
               <button class="btn btn-telegram btn-sm" onclick="copyCustomerAppLink()">🔗 کپی لینک اپ مشتری</button>
             </div>
-            <a href="../" target="_blank" class="btn btn-outline btn-sm" style="width:100%; text-decoration:none;">👁️ تست اپلیکیشن سفارش مشتری</a>
+            <a href="../app/" target="_blank" class="btn btn-outline btn-sm" style="width:100%; text-decoration:none;">👁️ تست اپلیکیشن سفارش مشتری</a>
           </div>
 
           <div class="section-box">
@@ -1801,7 +1801,7 @@
       <p style="margin:0 0 14px; font-size:12.5px; color:#94a3b8;">برای ورود به بخش ویرایش قیمت‌ها رمز مدیریت را وارد کنید:</p>
       <input type="password" id="pinInput" class="input input-price" placeholder="رمز مدیریت را وارد کنید" style="margin-bottom:10px; font-size:17px !important;" onkeydown="if(event.key==='Enter') checkPinUnlock()" />
       <button class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="checkPinUnlock()">🔓 ورود به پنل مدیریت</button>
-      <a href="../" class="btn btn-outline" style="width:100%; text-decoration:none; font-size:12.5px;">🛒 مشتری هستید؟ مشاهده لیست قیمت روز</a>
+      <a href="../app/" class="btn btn-outline" style="width:100%; text-decoration:none; font-size:12.5px;">🛒 مشتری هستید؟ مشاهده لیست قیمت روز</a>
     </div>
   </div>
 
@@ -3148,9 +3148,9 @@
 
     function getDefaultCustomerOrderUrl() {
       if (location.protocol.startsWith('http')) {
-        return new URL('../', location.href).href;
+        return new URL('../app/', location.href).href;
       }
-      return 'https://mahdiyari15.github.io/iland-store/';
+      return 'https://mahdiyari15.github.io/iland-store/app/';
     }
 
     function openQrPosterModal() {
