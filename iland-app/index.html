@@ -316,12 +316,64 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 11px 12px;
+      padding: 10px 11px;
       margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+    }
+
+    .item-thumb {
+      width: 50px;
+      height: 54px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #0b132b;
+      border: 1.5px solid rgba(245, 158, 11, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .item-thumb img, .item-thumb svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .zoom-modal-box {
+      background: #0f172a;
+      border: 2px solid #d4af37;
+      border-radius: 20px;
+      padding: 18px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .zoom-visual {
+      width: 190px;
+      height: 210px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(253, 230, 138, 0.55);
+      background: #080f20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-visual img, .zoom-visual svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .item-card.in-cart {
@@ -820,6 +872,19 @@
     </div>
   </div>
 
+  <!-- PRODUCT ZOOM MODAL -->
+  <div class="modal-backdrop" id="zoomModal" style="align-items:center; padding:16px;" onclick="if(event.target===this) closeZoom()">
+    <div class="zoom-modal-box">
+      <div class="zoom-visual" id="zoomVisual"></div>
+      <h3 id="zoomName" style="margin:0 0 6px; font-size:16px; color:#fde68a;"></h3>
+      <div id="zoomPrice" style="font-size:15px; font-weight:900; color:#34d399; margin-bottom:14px;"></div>
+      <div style="display:flex; gap:8px;">
+        <button class="add-btn" id="zoomAddBtn" style="flex:1;" onclick="zoomAddItem()">+ افزودن به سبد خرید</button>
+        <button class="inv-btn inv-btn-close" style="padding:8px 14px;" onclick="closeZoom()">بستن</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1144,6 +1209,95 @@
       }).join('');
     }
 
+    /* ================= SMART BRAND-COLOR PACK SVG GENERATOR ================= */
+    function buildSmartPackSVG(itemName, catTitle) {
+      const text = `${itemName || ''} ${catTitle || ''}`;
+      let bg1 = '#1e3a5f', bg2 = '#0f172a', accent = '#f59e0b', textColor = '#ffffff';
+
+      // Color detection from Persian product name
+      if (/قرمز|عقابی|هارد|پلاس|هندوانه|چیلی/.test(text)) { bg1 = '#b91c1c'; bg2 = '#7f1d1d'; accent = '#fecaca'; }
+      else if (/آبی|لایت|سینک|پلی آبی|دمی آبی/.test(text)) { bg1 = '#1d4ed8'; bg2 = '#1e3a8a'; accent = '#93c5fd'; }
+      else if (/نقره‌ای|نقره|الترا|طوسی|سیلور/.test(text)) { bg1 = '#cbd5e1'; bg2 = '#64748b'; accent = '#0f172a'; textColor = '#0f172a'; }
+      else if (/مشکی|سیاه|بلیک|زغال/.test(text)) { bg1 = '#27272a'; bg2 = '#09090b'; accent = '#fbbf24'; }
+      else if (/سفید/.test(text)) { bg1 = '#f8fafc'; bg2 = '#cbd5e1'; accent = '#1e3a8a'; textColor = '#0f172a'; }
+      else if (/طلایی|گلد|انبه|لیمو|پرتقال/.test(text)) { bg1 = '#d97706'; bg2 = '#92400e'; accent = '#fef08a'; }
+      else if (/سبز|سوییچ|نعنا/.test(text)) { bg1 = '#15803d'; bg2 = '#14532d'; accent = '#86efac'; }
+      else if (/شکلاتی|قهوه|کوکو/.test(text)) { bg1 = '#78350f'; bg2 = '#451a03'; accent = '#fde68a'; }
+      else if (/بلوبری|بنفش|آروما|میکس/.test(text)) { bg1 = '#6d28d9'; bg2 = '#3b0764'; accent = '#e9d5ff'; }
+
+      // Brand / Category detection
+      let brand = 'ILAND', icon = '🚬';
+      if (/وینستون/.test(text)) { brand = 'WINSTON'; icon = '🦅'; }
+      else if (/کنت/.test(text)) { brand = 'KENT'; icon = '◆'; }
+      else if (/کمل/.test(text)) { brand = 'CAMEL'; icon = '🐪'; }
+      else if (/کاوالو/.test(text)) { brand = 'CAVALLO'; icon = '🐎'; }
+      else if (/بهمن/.test(text)) { brand = 'BAHMAN'; icon = '★'; }
+      else if (/موند/.test(text)) { brand = 'MOND'; icon = '❖'; }
+      else if (/مونتانا/.test(text)) { brand = 'MONTANA'; icon = '▲'; }
+      else if (/پال‌مال|پال مال/.test(text)) { brand = 'PALL MALL'; icon = '♛'; }
+      else if (/بلیک|بلک/.test(text)) { brand = 'BLACK'; icon = '♠'; }
+      else if (/اونیکس/.test(text)) { brand = 'ONYX'; icon = '◈'; }
+      else if (/جی‌وان|جی وان/.test(text)) { brand = 'G1'; icon = '✦'; }
+      else if (/مگنا/.test(text)) { brand = 'MAGNA'; icon = '★'; }
+      else if (/بیستون/.test(text)) { brand = 'BISTOON'; icon = '⛰'; }
+      else if (/اسکار/.test(text)) { brand = 'OSCAR'; icon = '🏆'; }
+      else if (/زیکا/.test(text)) { brand = 'ZICA'; icon = '⚡'; }
+      else if (/فروردین/.test(text)) { brand = 'FARVARDIN'; icon = '❀'; }
+      else if (/تنباکو/.test(text)) { brand = 'TOBACCO'; icon = '🌿'; }
+      else if (/زغال/.test(text)) { brand = 'CHARCOAL'; icon = '🔥'; }
+      else if (/فندک/.test(text)) { brand = 'LIGHTER'; icon = '🔥'; }
+      else if (/آبمیوه|ساندیس|رانی|سن‌ایچ|تکدانه|انرژی|نوشیدنی/.test(text)) { brand = 'JUICE'; icon = '🧃'; bg1 = '#ea580c'; bg2 = '#9a3412'; accent = '#fed7aa'; textColor = '#fff'; }
+      else if (/تخمه|تنقلات/.test(text)) { brand = 'SEEDS'; icon = '🌻'; bg1 = '#ca8a04'; bg2 = '#713f12'; accent = '#fef08a'; textColor = '#fff'; }
+
+      return `
+        <svg viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g_${escapeHTML(brand)}_${bg1.slice(1)}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="4" width="88" height="104" rx="11" fill="url(#g_${escapeHTML(brand)}_${bg1.slice(1)})" stroke="${accent}" stroke-width="2.5"/>
+          <path d="M6 34 L94 26" stroke="${accent}" stroke-width="2" opacity="0.65"/>
+          <text x="50" y="25" text-anchor="middle" font-size="18">${icon}</text>
+          <rect x="12" y="48" width="76" height="24" rx="5" fill="rgba(0,0,0,0.28)"/>
+          <text x="50" y="64" text-anchor="middle" fill="${textColor}" font-family="sans-serif" font-weight="900" font-size="${brand.length > 7 ? '10' : '12'}">${brand}</text>
+          <rect x="24" y="84" width="52" height="5" rx="2.5" fill="${accent}" opacity="0.8"/>
+          <rect x="34" y="94" width="32" height="4" rx="2" fill="${accent}" opacity="0.5"/>
+        </svg>
+      `;
+    }
+
+    function getItemThumbHTML(it, catTitle) {
+      if (it.img) return `<img src="${it.img}" alt="${escapeHTML(it.name)}" />`;
+      return buildSmartPackSVG(it.name, catTitle);
+    }
+
+    let currentZoomItemId = null;
+    function openZoom(itemId, catTitle) {
+      const it = findItemById(itemId);
+      if (!it) return;
+      currentZoomItemId = itemId;
+      document.getElementById('zoomVisual').innerHTML = getItemThumbHTML(it, catTitle);
+      document.getElementById('zoomName').textContent = it.name;
+      const isAvail = it.available && Number(it.price) > 0;
+      document.getElementById('zoomPrice').textContent = isAvail ? fmtMoney(it.price) + ' تومان' : 'فعلاً ناموجود';
+      document.getElementById('zoomAddBtn').style.display = isAvail ? 'inline-flex' : 'none';
+      document.getElementById('zoomModal').classList.add('open');
+    }
+
+    function closeZoom() {
+      document.getElementById('zoomModal').classList.remove('open');
+    }
+
+    function zoomAddItem() {
+      if (currentZoomItemId) {
+        changeQty(currentZoomItemId, 1);
+        showToast('به سبد خرید اضافه شد ✓');
+        closeZoom();
+      }
+    }
+
     function renderCatalog() {
       const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
       const cats = q ? getAllCategories() : getVisibleCategories();
@@ -1178,6 +1332,9 @@
 
           return `
             <div class="item-card ${qty > 0 ? 'in-cart' : ''} ${!isAvail ? 'unavail' : ''}">
+              <div class="item-thumb" onclick="openZoom('${it.id}', '${escapeHTML(c.title)}')" title="بزرگ‌نمایی عکس">
+                ${getItemThumbHTML(it, c.title)}
+              </div>
               <div class="item-info">
                 <div class="item-name">
                   <span>${escapeHTML(it.name)}</span>

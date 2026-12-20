@@ -394,13 +394,41 @@
     /* Touch-friendly item row */
     .item-row-edit {
       display: grid;
-      grid-template-columns: 1fr 100px 32px 32px 26px;
-      gap: 5px;
+      grid-template-columns: 1fr 94px 30px 30px 30px 24px;
+      gap: 4px;
       align-items: center;
       background: rgba(30, 41, 59, 0.85);
       padding: 6px;
       border-radius: 10px;
       border: 1px solid rgba(51, 65, 85, 0.8);
+    }
+
+    .photo-btn {
+      width: 30px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--ui-border);
+      background: rgba(15, 23, 42, 0.7);
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .photo-btn.has-img {
+      border-color: #38bdf8;
+      padding: 1px;
+    }
+
+    .photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
     }
 
     .hot-toggle {
@@ -1324,7 +1352,7 @@
       .editor-body { padding: 12px; }
       .preview-panel { padding: 12px; }
       .item-row-edit {
-        grid-template-columns: 1fr 94px 32px 32px 24px;
+        grid-template-columns: 1fr 86px 28px 28px 28px 22px;
       }
     }
 
@@ -1374,7 +1402,7 @@
 
     <div class="topbar-actions">
       <button class="btn btn-success btn-sm" id="btnCloudPublishTop" onclick="publishToCloud()">☁️ انتشار آنلاین</button>
-      <button class="btn btn-success btn-sm" id="btnInstallTop" style="display:none;" onclick="installPWA()">📲 نصب اپ</button>
+      <button class="btn btn-success btn-sm" id="btnInstallTop" onclick="installPWA()">📲 نصب اپ</button>
       <button class="btn btn-telegram btn-sm" onclick="shareOrDownloadCurrentPage()">📤 عکس تلگرام</button>
       <button class="btn btn-primary btn-sm desktop-only" onclick="exportAllPagesPNG()">🖼️ همه برگه‌ها</button>
       <button class="btn btn-outline btn-sm desktop-only" onclick="printCatalog()">🖨️ چاپ</button>
@@ -1787,9 +1815,9 @@
       <div style="font-size:13px; line-height:1.8; color:var(--ui-text);">
         <p style="margin-top:0; color:#fde68a; font-weight:700;">اگر دکمه نصب خودکار باز نشد، با ۲ لمس ساده اپلیکیشن را روی صفحه گوشی نصب کنید:</p>
         <div class="section-box" style="margin-bottom:10px;">
-          <h3>🤖 گوشی اندروید (کروم)</h3>
-          <div>۱. بالا سمت چپ روی <strong>سه نقطه (⋮)</strong> بزنید.</div>
-          <div>۲. گزینه <strong>«نصب برنامه» (Install App / Add to Home Screen)</strong> را انتخاب کنید.</div>
+          <h3>🤖 گوشی اندروید (مرورگر Chrome)</h3>
+          <div>۱. اگر لینک را از داخل تلگرام/روبیکا باز کردید، اول روی <strong>سه نقطه بالا (⋮) ← «باز کردن در کروم / Open in Chrome»</strong> بزنید.</div>
+          <div>۲. داخل کروم روی <strong>سه نقطه (⋮) ← «نصب برنامه / افزودن به صفحه اصلی»</strong> بزنید.</div>
         </div>
         <div class="section-box" style="margin-bottom:0;">
           <h3>🍎 گوشی آیفون (سافاری)</h3>
@@ -2358,6 +2386,8 @@
               oninput="updateItem('${cat.id}','${it.id}','name', this.value)" />
             <input type="number" inputmode="numeric" class="input-price" value="${it.price || ''}" placeholder="قیمت"
               oninput="updateItemPrice('${cat.id}','${it.id}', this.value, this)" />
+            <button class="photo-btn ${it.img ? 'has-img' : ''}" title="${it.img ? 'تغییر یا حذف عکس کالا' : 'افزودن عکس کالا (فشرده‌سازی خودکار)'}"
+              onclick="triggerItemPhoto('${cat.id}','${it.id}')">${it.img ? `<img src="${it.img}" alt="" />` : '📷'}</button>
             <button class="hot-toggle ${it.hot ? 'active' : ''}" title="پیشنهاد ویژه امروز"
               onclick="toggleHot('${cat.id}','${it.id}')">🔥</button>
             <button class="avail-toggle" title="تغییر وضعیت موجودی"
@@ -2620,6 +2650,46 @@
       saveState();
       renderEditor();
       showToast(item.hot ? '🔥 به پیشنهاد ویژه امروز اضافه شد' : 'از پیشنهاد ویژه حذف شد');
+    }
+
+    function triggerItemPhoto(catId, itemId) {
+      const cat = getActivePage().categories.find(c => c.id === catId);
+      const item = cat?.items.find(i => i.id === itemId);
+      if (!item) return;
+      if (item.img && confirm('این کالا عکس دارد. می‌خواهید عکس آن را حذف کنید؟ (Cancel = انتخاب عکس جدید)')) {
+        delete item.img;
+        saveState();
+        renderEditor();
+        showToast('عکس حذف شد (طرح خودکار جایگزین شد)');
+        return;
+      }
+      const inp = document.createElement('input');
+      inp.type = 'file';
+      inp.accept = 'image/*';
+      inp.onchange = e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 180;
+            const ratio = Math.min(maxDim / img.width, maxDim / img.height, 1);
+            const w = Math.round(img.width * ratio);
+            const h = Math.round(img.height * ratio);
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            item.img = c.toDataURL('image/jpeg', 0.72);
+            saveState();
+            renderEditor();
+            showToast('عکس کالا فشرده و ذخیره شد ✓');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
+      inp.click();
     }
 
     function deleteItem(catId, itemId) {
