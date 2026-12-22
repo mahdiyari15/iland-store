@@ -23,7 +23,7 @@
     "density": "normal",
     "currencyLabel": "قیمت‌ها به تومان (باکسی / عمده)"
   },
-  "activePageId": "page_3",
+  "activePageId": "page_1",
   "pages": [
     {
       "id": "page_1",
@@ -39,13 +39,15 @@
               "id": "id_p68aohl",
               "name": "وینستون جور",
               "price": 1585000,
-              "available": true
+              "available": true,
+              "hot": true
             },
             {
               "id": "id_0ycgdvf",
               "name": "وینستون الترا",
               "price": 1475000,
-              "available": true
+              "available": true,
+              "hot": true
             },
             {
               "id": "id_ae1tn2c",
@@ -684,7 +686,8 @@
               "id": "id_wv25a7y",
               "name": "تنباکو ۵۰ گرمی آس پلاس",
               "price": 750000,
-              "available": true
+              "available": true,
+              "hot": true
             },
             {
               "id": "id_ppfawas",
@@ -696,13 +699,15 @@
               "id": "id_fz21xzp",
               "name": "تنباکو باتیس ۱ کیلویی",
               "price": 2000000,
-              "available": true
+              "available": true,
+              "hot": true
             },
             {
               "id": "id_u4bhv3g",
               "name": "تنباکو تیارا",
               "price": 1400000,
-              "available": true
+              "available": true,
+              "hot": true
             },
             {
               "id": "id_o0xgh8q",
@@ -832,5 +837,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-22T17:08:36.947Z"
+  "_updatedAt": "2026-12-22T17:09:51.802Z"
 }
