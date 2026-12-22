@@ -1010,7 +1010,25 @@
     }
 
     async function loadCatalog() {
-      // 1. Try instant live GitHub API (updates in 1 second, zero VPN in Iran)
+      // 0. Instant 0ms render from local cache so the app NEVER feels slow!
+      let renderedCached = false;
+      for (const key of [CACHED_CATALOG_KEY, STORAGE_KEY]) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.pages) && parsed.pages.length) {
+              catalogData = parsed;
+              document.getElementById('syncStatus').textContent = '🔄 در حال بررسی قیمت‌های لحظه‌ای...';
+              initUI();
+              renderedCached = true;
+              break;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 1. Fetch instant live GitHub API in background (updates UI seamlessly)
       const ghApiUrl = `https://api.github.com/repos/mahdiyari15/iland-store/contents/iland-app/catalog.json?t=${Date.now()}`;
       try {
         const res = await fetch(ghApiUrl, {
@@ -1029,7 +1047,7 @@
         }
       } catch (e) {}
 
-      // 2. Fallback to same-origin ./catalog.json on GitHub Pages
+      // 2. Fallback to same-origin ../catalog.json on GitHub Pages
       if (location.protocol.startsWith('http')) {
         try {
           const res = await fetch(`../catalog.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -1046,20 +1064,9 @@
         } catch (e) {}
       }
 
-      // 3. Offline cache fallback
-      for (const key of [CACHED_CATALOG_KEY, STORAGE_KEY]) {
-        try {
-          const raw = localStorage.getItem(key);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.pages) && parsed.pages.length) {
-              catalogData = parsed;
-              document.getElementById('syncStatus').textContent = '🟡 نمایش آخرین لیست ذخیره‌شده';
-              initUI();
-              return;
-            }
-          }
-        } catch (e) {}
+      if (renderedCached) {
+        document.getElementById('syncStatus').textContent = '🟡 نمایش آخرین لیست ذخیره‌شده';
+        return;
       }
 
       catalogData = getFallbackData();
