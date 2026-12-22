@@ -861,11 +861,12 @@
 
       <div class="inv-actions">
         <button class="inv-btn inv-btn-img full" onclick="downloadInvoiceImage()">📸 دانلود عکس پیش‌فاکتور (برای ارسال)</button>
+        <button class="inv-btn inv-btn-rubika" onclick="sendViaRubika('mostafa')">🟣 روبیکا مصطفی</button>
+        <button class="inv-btn inv-btn-rubika" onclick="sendViaRubika('davood')">🟣 روبیکا داود</button>
         <button class="inv-btn inv-btn-tg" onclick="sendViaTelegram()">✈️ ارسال به تلگرام</button>
-        <button class="inv-btn inv-btn-rubika" onclick="sendViaRubika()">🟣 ارسال به روبیکا</button>
         <button class="inv-btn inv-btn-wa" onclick="sendViaWhatsApp()">💬 ارسال به واتساپ</button>
         <button class="inv-btn inv-btn-print" onclick="window.print()">🖨️ چاپ فاکتور</button>
-        <button class="inv-btn inv-btn-copy full" onclick="copyInvoiceText()">📋 کپی متن پیش‌فاکتور</button>
+        <button class="inv-btn inv-btn-copy" onclick="copyInvoiceText()">📋 کپی متن فاکتور</button>
         <button class="inv-btn inv-btn-clear" onclick="clearCart()">🗑️ خالی کردن سبد</button>
         <button class="inv-btn inv-btn-close" onclick="closeInvoice()">بازگشت به لیست</button>
       </div>
@@ -964,6 +965,8 @@
           phone3: '',
           telegram: '',
           rubika: 'dokhaniat_island',
+          rubikaAdmin1: 'island_King',
+          rubikaAdmin2: 'davbhah',
           instagram: ''
         },
         options: { currencyLabel: 'قیمت‌ها به تومان (باکسی / عمده)' },
@@ -1112,8 +1115,12 @@
       }
       if (shop.rubika?.trim()) {
         const rbClean = shop.rubika.replace(/^@/, '').trim();
-        links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rbClean)}" target="_blank">🟣 روبیکا</a>`);
+        links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rbClean)}" target="_blank">🟣 کانال روبیکا</a>`);
       }
+      const rb1 = (shop.rubikaAdmin1 || 'island_King').replace(/^@/, '').trim();
+      const rb2 = (shop.rubikaAdmin2 || 'davbhah').replace(/^@/, '').trim();
+      if (rb1) links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rb1)}" target="_blank">🟣 سفارش به مصطفی</a>`);
+      if (rb2) links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rb2)}" target="_blank">🟣 سفارش به داود</a>`);
       if (shop.instagram?.trim()) {
         const igClean = shop.instagram.replace(/^@/, '').trim();
         links.push(`<a class="footer-chip" href="https://instagram.com/${escapeHTML(igClean)}" target="_blank">📷 اینستاگرام</a>`);
@@ -1542,16 +1549,17 @@
       return lines.join('\n');
     }
 
-    async function sendViaRubika() {
+    async function sendViaRubika(target = 'mostafa') {
       const txt = buildInvoicePlainText();
       try { await navigator.clipboard.writeText(txt); } catch (e) {}
-      const rb = (catalogData?.shop?.rubika || '').replace(/^@/, '').trim();
-      showToast('متن پیش‌فاکتور کپی شد — در روبیکا Paste و ارسال کنید ✓');
-      if (rb) {
-        window.open(`https://rubika.ir/${rb}`, '_blank');
-      } else {
-        window.open('https://rubika.ir', '_blank');
-      }
+      const shop = catalogData?.shop || {};
+      const rawId = target === 'davood'
+        ? (shop.rubikaAdmin2 || 'davbhah')
+        : (shop.rubikaAdmin1 || 'island_King');
+      const rb = rawId.replace(/^@/, '').trim();
+      const label = target === 'davood' ? 'داود' : 'مصطفی';
+      showToast(`متن پیش‌فاکتور کپی شد — در صفحه روبیکای ${label} Paste کنید ✓`);
+      window.open(`https://rubika.ir/${rb}`, '_blank');
     }
 
     window.addEventListener('beforeinstallprompt', e => {

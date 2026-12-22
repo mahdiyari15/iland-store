@@ -10,7 +10,9 @@
     "telegram": "",
     "rubika": "dokhaniat_island",
     "instagram": "",
-    "customDate": ""
+    "customDate": "",
+    "rubikaAdmin1": "island_King",
+    "rubikaAdmin2": "davbhah"
   },
   "options": {
     "theme": "royal",
@@ -829,5 +831,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-17T19:19:17.765Z"
+  "_updatedAt": "2026-12-22T12:17:00.192Z"
 }

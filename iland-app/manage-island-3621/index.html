@@ -1529,8 +1529,16 @@
                 <input type="text" class="input input-price" id="shopTelegram" placeholder="مثلاً dokhaniat_island" oninput="updateShop('telegram', this.value)" />
               </div>
               <div class="form-group">
-                <label>🟣 آیدی روبیکا</label>
+                <label>🟣 آیدی کانال روبیکا</label>
                 <input type="text" class="input input-price" id="shopRubika" placeholder="dokhaniat_island" oninput="updateShop('rubika', this.value)" />
+              </div>
+              <div class="form-group">
+                <label>🟣 روبیکا مصطفی (دریافت سفارش)</label>
+                <input type="text" class="input input-price" id="shopRubikaAdmin1" placeholder="island_King" oninput="updateShop('rubikaAdmin1', this.value)" />
+              </div>
+              <div class="form-group">
+                <label>🟣 روبیکا داود (دریافت سفارش)</label>
+                <input type="text" class="input input-price" id="shopRubikaAdmin2" placeholder="davbhah" oninput="updateShop('rubikaAdmin2', this.value)" />
               </div>
               <div class="form-group">
                 <label>📷 آیدی اینستاگرام</label>
@@ -1928,6 +1936,8 @@
           phone3: '',
           telegram: '',
           rubika: 'dokhaniat_island',
+          rubikaAdmin1: 'island_King',
+          rubikaAdmin2: 'davbhah',
           instagram: '',
           customDate: ''
         },
@@ -2451,6 +2461,10 @@
       document.getElementById('shopTelegram').value = state.shop.telegram || '';
       const rbEl = document.getElementById('shopRubika');
       if (rbEl) rbEl.value = state.shop.rubika || '';
+      const rb1 = document.getElementById('shopRubikaAdmin1');
+      if (rb1) rb1.value = state.shop.rubikaAdmin1 || '';
+      const rb2 = document.getElementById('shopRubikaAdmin2');
+      if (rb2) rb2.value = state.shop.rubikaAdmin2 || '';
       document.getElementById('shopInstagram').value = state.shop.instagram || '';
       const pinEl = document.getElementById('shopAdminPin');
       if (pinEl) pinEl.value = state.shop.adminPin || '';
