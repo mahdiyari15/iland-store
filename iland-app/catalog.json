@@ -1,13 +1,13 @@
 {
   "shop": {
-    "name": "پخش عمده آیلند",
-    "subtitle": "پخش عمده و خرده سیگار، تنباکو، زغال، آبمیوه و تخمه",
-    "address": "نازی‌آباد، خیابان گودرزی، جنب کوچه لعل رحمتی",
-    "note": "قیمت‌ها به صورت روزانه در کانال به‌روزرسانی می‌شود • آماده همکاری با همکاران",
-    "phone1": "09903203747",
-    "phone2": "",
-    "phone3": "",
-    "telegram": "",
+    "name": "دخانیات آیلند",
+    "subtitle": "پخش عمده و خرده سیگار، تنباکو، زغال و انواع نوشیدنی ",
+    "address": "تهران، نازی‌آباد، خیابان گودرزی، روبروی پارک 17 شهریور نبش  کوچه لعل رحمتی پلاک 225",
+    "note": "**قیمت‌ها به صورت روزانه در کانال به‌روزرسانی می‌شود **",
+    "phone1": "02155521975",
+    "phone2": "09903203747",
+    "phone3": "09123834895",
+    "telegram": "Dokhaniat_island",
     "rubika": "dokhaniat_island",
     "rubikaAdmin1": "Island_King",
     "rubikaAdmin2": "davbhah",
@@ -36,59 +36,40 @@
           "badge": "JTI",
           "items": [
             {
-              "id": "id_p68aohl",
-              "name": "وینستون جور",
-              "price": 1585000,
-              "available": true,
-              "hot": true
-            },
-            {
               "id": "id_0ycgdvf",
               "name": "وینستون الترا",
-              "price": 1475000,
+              "price": 1630000,
               "available": true,
-              "hot": true
+              "hot": false
             },
             {
               "id": "id_ae1tn2c",
               "name": "وینستون لایت",
-              "price": 1705000,
-              "available": true
-            },
-            {
-              "id": "id_f4k8xtd",
-              "name": "وینستون اسلیم جور",
-              "price": 1900000,
+              "price": 1630000,
               "available": true
             },
             {
               "id": "id_jgcytrq",
               "name": "وینستون اسلیم الترا",
-              "price": 1960000,
+              "price": 2020000,
               "available": true
             },
             {
               "id": "id_fjp6fhd",
               "name": "وینستون اسلیم لایت",
-              "price": 1850000,
-              "available": true
-            },
-            {
-              "id": "id_fslza81",
-              "name": "وینستون استایل جور",
-              "price": 1585000,
+              "price": 1900000,
               "available": true
             },
             {
               "id": "id_hytofuk",
               "name": "وینستون استایل الترا",
-              "price": 1545000,
+              "price": 1600000,
               "available": true
             },
             {
               "id": "id_evrdvwk",
               "name": "وینستون استایل لایت",
-              "price": 1635000,
+              "price": 1680000,
               "available": true
             },
             {
@@ -837,5 +818,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-22T17:09:51.802Z"
+  "_updatedAt": "2026-12-22T20:16:34.414Z"
 }
