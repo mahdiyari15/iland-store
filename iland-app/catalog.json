@@ -7,7 +7,7 @@
     "phone1": "02155521975",
     "phone2": "09903203747",
     "phone3": "09123834895",
-    "telegram": "Dokhaniat_island",
+    "telegram": "@Island123",
     "rubika": "dokhaniat_island",
     "rubikaAdmin1": "Island_King",
     "rubikaAdmin2": "davbhah",
@@ -16,7 +16,7 @@
     "mapUrl": "https://maps.app.goo.gl/7PMs9q1UAqsBW5i96?g_st=ac"
   },
   "options": {
-    "theme": "royal",
+    "theme": "ruby",
     "priceMode": "full",
     "persianDigits": true,
     "unavailText": "—",
@@ -818,5 +818,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-22T20:16:34.414Z"
+  "_updatedAt": "2026-12-22T21:19:32.041Z"
 }
