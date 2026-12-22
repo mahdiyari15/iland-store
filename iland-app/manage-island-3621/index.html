@@ -1932,8 +1932,8 @@
           address: 'نازی‌آباد، خیابان گودرزی، جنب کوچه لعل رحمتی',
           note: 'قیمت‌ها به صورت روزانه در کانال به‌روزرسانی می‌شود • آماده همکاری با همکاران',
           phone1: '09903203747',
-          phone2: '',
-          phone3: '',
+          phone2: '09125203747',
+          phone3: '09123834895',
           telegram: '',
           rubika: 'dokhaniat_island',
           rubikaAdmin1: 'Island_King',
@@ -2107,6 +2107,7 @@
 
     function saveState() {
       try {
+        state._updatedAt = new Date().toISOString();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         const el = document.getElementById('saveIndicator');
         if (el) {
@@ -3068,7 +3069,7 @@
     const GH_TOKEN_KEY = 'island_gh_token_v1';
 
     function getStoredAdminKey() {
-      return localStorage.getItem(ADMIN_AUTH_KEY) || '';
+      return sessionStorage.getItem(ADMIN_AUTH_KEY) || '';
     }
 
     function saveGhToken(val) {
@@ -3239,7 +3240,7 @@
     function checkPinUnlock() {
       const entered = (document.getElementById('pinInput').value || '').trim();
       if (entered === DEFAULT_ADMIN_PASS) {
-        localStorage.setItem(ADMIN_AUTH_KEY, entered);
+        sessionStorage.setItem(ADMIN_AUTH_KEY, entered);
         document.getElementById('pinOverlay').classList.remove('active');
         document.getElementById('pinInput').value = '';
         showToast('خوش آمدید ✓ پنل مدیریت باز شد');
@@ -3249,9 +3250,41 @@
     }
 
     function lockAdminNow() {
+      sessionStorage.removeItem(ADMIN_AUTH_KEY);
       localStorage.removeItem(ADMIN_AUTH_KEY);
       initPinLock();
       showToast('پنل مدیریت قفل شد 🔒');
+    }
+
+    // Auto-lock Admin App every time the user leaves/minimizes the app
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        sessionStorage.removeItem(ADMIN_AUTH_KEY);
+        localStorage.removeItem(ADMIN_AUTH_KEY);
+        initPinLock();
+      }
+    });
+
+    // Auto-sync from GitHub if server catalog is newer than local device state
+    async function autoSyncFromServerIfNewer() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}?t=${Date.now()}`, {
+          headers: { 'Accept': 'application/vnd.github.raw+json' },
+          cache: 'no-store'
+        });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (!remote || !Array.isArray(remote.pages) || !remote.pages.length) return;
+        const remoteTs = remote._updatedAt ? Date.parse(remote._updatedAt) : 0;
+        const localTs = state._updatedAt ? Date.parse(state._updatedAt) : 0;
+        if (remoteTs > localTs) {
+          state = remote;
+          if (!state.activePageId && state.pages.length) state.activePageId = state.pages[0].id;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+          showToast('آخرین تغییرات از سرور همگام شد ✓');
+        }
+      } catch (e) {}
     }
 
     async function downloadQrPosterPNG() {
@@ -3310,6 +3343,7 @@
     syncLogos();
     initPinLock();
     renderAll();
+    autoSyncFromServerIfNewer();
   </script>
 </body>
 </html>

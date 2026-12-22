@@ -873,6 +873,24 @@
     </div>
   </div>
 
+  <!-- RUBIKA PV HELPER MODAL (AVOIDS EMPTY RUBINO PAGE) -->
+  <div class="modal-backdrop" id="rubikaPvModal" style="align-items:center; padding:16px;" onclick="if(event.target===this) closeRubikaModal()">
+    <div class="zoom-modal-box" style="max-width:370px;">
+      <div style="font-size:34px; margin-bottom:6px;">🟣</div>
+      <h3 id="rbModalTitle" style="margin:0 0 8px; font-size:16px; color:#e9d5ff;">ارسال پیش‌فاکتور به پی‌وی روبیکا</h3>
+      <p style="font-size:12px; color:#cbd5e1; line-height:1.7; margin:0 0 12px;">
+        ✅ متن پیش‌فاکتور کپی شد!<br />
+        چون لینک مستقیم روبیکا وارد «روبینو» می‌شود، آیدی زیر را کپی کرده و در <strong>جستجوی پیام‌رسان روبیکا</strong> بزنید و پی‌وی بفرستید:
+      </p>
+      <div style="background:#080f20; border:2px solid #a855f7; border-radius:12px; padding:10px 14px; font-size:18px; font-weight:900; color:#fde68a; direction:ltr; margin-bottom:12px;" id="rbModalIdText">@Island_King</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="inv-btn inv-btn-rubika" onclick="copyRubikaTargetId()">📋 کپی آیدی</button>
+        <button class="inv-btn inv-btn-img" onclick="window.open('https://web.rubika.ir/','_blank')">💬 باز کردن روبیکا</button>
+        <button class="inv-btn inv-btn-close full" onclick="closeRubikaModal()">بستن</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PRODUCT ZOOM MODAL -->
   <div class="modal-backdrop" id="zoomModal" style="align-items:center; padding:16px;" onclick="if(event.target===this) closeZoom()">
     <div class="zoom-modal-box">
@@ -961,8 +979,8 @@
           name: 'پخش عمده آیلند',
           address: 'نازی‌آباد، خیابان گودرزی، جنب کوچه لعل رحمتی',
           phone1: '09903203747',
-          phone2: '',
-          phone3: '',
+          phone2: '09125203747',
+          phone3: '09123834895',
           telegram: '',
           rubika: 'dokhaniat_island',
           rubikaAdmin1: 'Island_King',
@@ -1127,8 +1145,8 @@
       }
       const rb1 = (shop.rubikaAdmin1 || 'Island_King').replace(/^@/, '').trim();
       const rb2 = (shop.rubikaAdmin2 || 'davbhah').replace(/^@/, '').trim();
-      if (rb1) links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rb1)}" target="_blank">🟣 سفارش به مصطفی</a>`);
-      if (rb2) links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rb2)}" target="_blank">🟣 سفارش به داود</a>`);
+      if (rb1) links.push(`<button class="footer-chip" style="cursor:pointer;" onclick="openRubikaPvHelper('mostafa', false)">🟣 پی‌وی مصطفی (@${escapeHTML(rb1)})</button>`);
+      if (rb2) links.push(`<button class="footer-chip" style="cursor:pointer;" onclick="openRubikaPvHelper('davood', false)">🟣 پی‌وی داود (@${escapeHTML(rb2)})</button>`);
       if (shop.instagram?.trim()) {
         const igClean = shop.instagram.replace(/^@/, '').trim();
         links.push(`<a class="footer-chip" href="https://instagram.com/${escapeHTML(igClean)}" target="_blank">📷 اینستاگرام</a>`);
@@ -1557,17 +1575,46 @@
       return lines.join('\n');
     }
 
-    async function sendViaRubika(target = 'mostafa') {
-      const txt = buildInvoicePlainText();
-      try { await navigator.clipboard.writeText(txt); } catch (e) {}
+    let currentRubikaTargetId = '@Island_King';
+
+    async function openRubikaPvHelper(target = 'mostafa', withInvoice = true) {
       const shop = catalogData?.shop || {};
       const rawId = target === 'davood'
         ? (shop.rubikaAdmin2 || 'davbhah')
         : (shop.rubikaAdmin1 || 'Island_King');
-      const rb = rawId.replace(/^@/, '').trim();
+      const cleanId = rawId.replace(/^@/, '').trim();
+      currentRubikaTargetId = '@' + cleanId;
       const label = target === 'davood' ? 'داود' : 'مصطفی';
-      showToast(`متن پیش‌فاکتور کپی شد — در صفحه روبیکای ${label} Paste کنید ✓`);
-      window.open(`https://rubika.ir/${rb}`, '_blank');
+
+      if (withInvoice && cart.size > 0) {
+        const txt = buildInvoicePlainText();
+        try { await navigator.clipboard.writeText(txt); } catch (e) {}
+        showToast('متن پیش‌فاکتور کپی شد ✓');
+      } else {
+        try { await navigator.clipboard.writeText(currentRubikaTargetId); } catch (e) {}
+        showToast(`آیدی ${currentRubikaTargetId} کپی شد ✓`);
+      }
+
+      document.getElementById('rbModalTitle').textContent = `پی‌وی روبیکای ${label}`;
+      document.getElementById('rbModalIdText').textContent = currentRubikaTargetId;
+      document.getElementById('rubikaPvModal').classList.add('open');
+    }
+
+    async function copyRubikaTargetId() {
+      try {
+        await navigator.clipboard.writeText(currentRubikaTargetId);
+        showToast(`آیدی ${currentRubikaTargetId} کپی شد ✓`);
+      } catch (e) {
+        prompt('آیدی را کپی کنید:', currentRubikaTargetId);
+      }
+    }
+
+    function closeRubikaModal() {
+      document.getElementById('rubikaPvModal').classList.remove('open');
+    }
+
+    async function sendViaRubika(target = 'mostafa') {
+      await openRubikaPvHelper(target, true);
     }
 
     window.addEventListener('beforeinstallprompt', e => {
