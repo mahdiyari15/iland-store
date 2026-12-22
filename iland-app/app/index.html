@@ -610,7 +610,8 @@
       font-weight: 700;
     }
 
-    .inv-table .num-col { text-align: center; direction: ltr; }
+    .inv-table th.num-col { text-align: center; direction: rtl; }
+    .inv-table td.num-col { text-align: center; direction: ltr; }
 
     .inv-total-box {
       background: linear-gradient(135deg, #0b132b, #17274d);
@@ -734,13 +735,37 @@
     .toast.show { transform: translateX(-50%) translateY(0); }
 
     @media print {
-      body * { visibility: hidden; }
-      #invoiceCaptureArea, #invoiceCaptureArea * { visibility: visible; }
+      @page { size: A4 portrait; margin: 10mm; }
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      body > *:not(#invoiceModal) {
+        display: none !important;
+      }
+      #invoiceModal {
+        position: static !important;
+        display: block !important;
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      .invoice-sheet {
+        position: static !important;
+        max-height: none !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+      }
+      .delivery-toggle, .inv-customer-input, .inv-actions {
+        display: none !important;
+      }
       #invoiceCaptureArea {
-        position: fixed;
-        inset: 10mm;
         border: 2px solid #000 !important;
         box-shadow: none !important;
+        page-break-inside: avoid;
       }
     }
   </style>
@@ -759,7 +784,7 @@
       <div class="date-pill" id="todayPill">📅 امروز</div>
     </div>
     <div class="search-wrap">
-      <input type="text" class="search-input" id="searchBox" placeholder="🔍 جستجوی سریع کالا (مثلاً وینستون، کنت، زغال، تنباکو)..." oninput="renderCatalog()" />
+      <input type="text" class="search-input" id="searchBox" placeholder="🔍 جستجوی سریع کالا" oninput="renderCatalog()" />
     </div>
   </header>
 
@@ -773,16 +798,8 @@
     </div>
   </div>
 
-  <div class="status-banner">
-    <span id="syncStatus">✨ اجناس موردنظر را انتخاب کنید و پیش‌فاکتور بگیرید</span>
-    <span id="currencyNote">قیمت‌ها به تومان</span>
-  </div>
-
-  <!-- PAGE TABS -->
-  <div class="page-tabs-wrap" id="pageTabs"></div>
-
   <!-- CATEGORY CHIPS -->
-  <div class="cat-chips-wrap" id="catChips"></div>
+  <div class="cat-chips-wrap" id="catChips" style="margin-top:12px;"></div>
 
   <!-- HOT DEALS -->
   <div class="hot-deals-wrap" id="hotDealsWrap">
@@ -834,20 +851,16 @@
             <tr>
               <th>نام کالا</th>
               <th class="num-col">تعداد</th>
-              <th class="num-col">فی</th>
+              <th class="num-col">قیمت</th>
               <th class="num-col">جمع (تومان)</th>
             </tr>
           </thead>
           <tbody id="invBody"></tbody>
         </table>
 
-        <div class="inv-total-box">
+        <div class="inv-total-box" style="margin-bottom:0;">
           <span>جمع کل قابل پرداخت:</span>
           <strong id="invGrandTotal">۰ تومان</strong>
-        </div>
-
-        <div class="inv-payment-notice" id="invPaymentNotice">
-          💳 این سند پیش‌فاکتور است؛ قیمت نهایی هنگام تحویل با لیست روز مغازه تطبیق داده می‌شود • تسویه حضوری (کارت‌خوان مغازه) • آماده‌سازی سفارش غیرحضوری پس از تأیید فروشگاه
         </div>
       </div>
 
@@ -885,7 +898,7 @@
       <div style="background:#080f20; border:2px solid #a855f7; border-radius:12px; padding:10px 14px; font-size:18px; font-weight:900; color:#fde68a; direction:ltr; margin-bottom:12px;" id="rbModalIdText">@Island_King</div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
         <button class="inv-btn inv-btn-rubika" onclick="copyRubikaTargetId()">📋 کپی آیدی</button>
-        <button class="inv-btn inv-btn-img" onclick="window.open('https://web.rubika.ir/','_blank')">💬 باز کردن روبیکا</button>
+        <button class="inv-btn inv-btn-img" onclick="openRubikaAppOrWeb()">💬 باز کردن اپ روبیکا</button>
         <button class="inv-btn inv-btn-close full" onclick="closeRubikaModal()">بستن</button>
       </div>
     </div>
@@ -1029,7 +1042,6 @@
     }
 
     async function loadCatalog() {
-      // 0. Instant 0ms render from local cache so the app NEVER feels slow!
       let renderedCached = false;
       for (const key of [CACHED_CATALOG_KEY, STORAGE_KEY]) {
         try {
@@ -1038,7 +1050,6 @@
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.pages) && parsed.pages.length) {
               catalogData = parsed;
-              document.getElementById('syncStatus').textContent = '🔄 در حال بررسی قیمت‌های لحظه‌ای...';
               initUI();
               renderedCached = true;
               break;
@@ -1047,7 +1058,6 @@
         } catch (e) {}
       }
 
-      // 1. Fetch instant live GitHub API in background (updates UI seamlessly)
       const ghApiUrl = `https://api.github.com/repos/mahdiyari15/iland-store/contents/iland-app/catalog.json?t=${Date.now()}`;
       try {
         const res = await fetch(ghApiUrl, {
@@ -1059,14 +1069,12 @@
           if (json && Array.isArray(json.pages) && json.pages.length) {
             catalogData = json;
             try { localStorage.setItem(CACHED_CATALOG_KEY, JSON.stringify(json)); } catch (e) {}
-            document.getElementById('syncStatus').textContent = '🟢 متصل به لیست قیمت زنده امروز (بدون فیلترشکن)';
             initUI();
             return;
           }
         }
       } catch (e) {}
 
-      // 2. Fallback to same-origin ../catalog.json on GitHub Pages
       if (location.protocol.startsWith('http')) {
         try {
           const res = await fetch(`../catalog.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -1075,7 +1083,6 @@
             if (json && Array.isArray(json.pages) && json.pages.length) {
               catalogData = json;
               try { localStorage.setItem(CACHED_CATALOG_KEY, JSON.stringify(json)); } catch (e) {}
-              document.getElementById('syncStatus').textContent = '🟢 متصل به لیست قیمت امروز (بدون فیلترشکن)';
               initUI();
               return;
             }
@@ -1083,10 +1090,7 @@
         } catch (e) {}
       }
 
-      if (renderedCached) {
-        document.getElementById('syncStatus').textContent = '🟡 نمایش آخرین لیست ذخیره‌شده';
-        return;
-      }
+      if (renderedCached) return;
 
       catalogData = getFallbackData();
       initUI();
@@ -1115,7 +1119,6 @@
       document.getElementById('shopTitle').textContent = shop.name || 'پخش عمده آیلند';
       document.getElementById('shopAddress').textContent = shop.address || '';
       document.getElementById('todayPill').textContent = '📅 ' + (shop.customDate?.trim() || getTodayJalali());
-      document.getElementById('currencyNote').textContent = catalogData.options?.currencyLabel || 'قیمت‌ها به تومان';
       document.getElementById('invShopName').textContent = shop.name || 'پخش عمده آیلند';
       document.getElementById('footerShopName').textContent = shop.name || 'پخش عمده آیلند';
       document.getElementById('footerAddress').textContent = '📍 ' + (shop.address || '');
@@ -1167,7 +1170,6 @@
       restoreCustomerProfile();
       restoreCartFromStorage();
       updateCartBar();
-      renderPageTabs();
       renderChips();
       renderHotDeals();
       renderCatalog();
@@ -1384,7 +1386,6 @@
           <section class="cat-section">
             <div class="cat-heading">
               <h2>${escapeHTML(c.title)}</h2>
-              ${c.badge ? `<span>${escapeHTML(c.badge)}</span>` : ''}
             </div>
             ${itemsHTML}
           </section>
@@ -1611,6 +1612,15 @@
 
     function closeRubikaModal() {
       document.getElementById('rubikaPvModal').classList.remove('open');
+    }
+
+    function openRubikaAppOrWeb() {
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      if (isAndroid) {
+        window.location.href = 'intent://rubika.ir/#Intent;scheme=https;package=ir.resaneh1.iptv;S.browser_fallback_url=https%3A%2F%2Fweb.rubika.ir%2F;end';
+      } else {
+        window.open('https://web.rubika.ir/', '_blank');
+      }
     }
 
     async function sendViaRubika(target = 'mostafa') {
