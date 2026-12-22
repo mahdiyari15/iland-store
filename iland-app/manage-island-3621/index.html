@@ -1586,7 +1586,7 @@
             <a href="../app/" target="_blank" class="btn btn-outline btn-sm" style="width:100%; text-decoration:none;">👁️ تست اپلیکیشن سفارش مشتری</a>
           </div>
 
-          <div class="section-box">
+          <div class="section-box" id="installSettingsBox">
             <h3>📲 نصب اپلیکیشن روی صفحه گوشی</h3>
             <p style="font-size:12px; color:var(--ui-muted); margin:0 0 10px;">
               این برنامه را مثل یک اپلیکیشن واقعی روی صفحه اصلی گوشی نصب کنید تا بدون مرورگر و سریع باز شود:
@@ -1939,6 +1939,7 @@
           rubikaAdmin1: 'Island_King',
           rubikaAdmin2: 'davbhah',
           instagram: '',
+          mapUrl: 'https://maps.app.goo.gl/7PMs9q1UAqsBW5i96?g_st=ac',
           customDate: ''
         },
         options: {
@@ -2091,7 +2092,14 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && parsed.pages && parsed.shop && parsed.options) return parsed;
+          if (parsed && parsed.pages && parsed.shop && parsed.options) {
+            if (!parsed.shop.phone1) parsed.shop.phone1 = '09903203747';
+            if (!parsed.shop.rubika) parsed.shop.rubika = 'dokhaniat_island';
+            if (!parsed.shop.rubikaAdmin1 || parsed.shop.rubikaAdmin1 === 'island_King') parsed.shop.rubikaAdmin1 = 'Island_King';
+            if (!parsed.shop.rubikaAdmin2) parsed.shop.rubikaAdmin2 = 'davbhah';
+            if (!parsed.shop.mapUrl) parsed.shop.mapUrl = 'https://maps.app.goo.gl/7PMs9q1UAqsBW5i96?g_st=ac';
+            return parsed;
+          }
         }
       } catch (e) {}
       return getDefaultState();
@@ -3290,6 +3298,13 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       });
+    }
+
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+      const topInst = document.getElementById('btnInstallTop');
+      if (topInst) topInst.style.display = 'none';
+      const boxInst = document.getElementById('installSettingsBox');
+      if (boxInst) boxInst.style.display = 'none';
     }
 
     syncLogos();

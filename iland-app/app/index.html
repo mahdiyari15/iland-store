@@ -967,7 +967,8 @@
           rubika: 'dokhaniat_island',
           rubikaAdmin1: 'Island_King',
           rubikaAdmin2: 'davbhah',
-          instagram: ''
+          instagram: '',
+          mapUrl: 'https://maps.app.goo.gl/7PMs9q1UAqsBW5i96?g_st=ac'
         },
         options: { currencyLabel: 'قیمت‌ها به تومان (باکسی / عمده)' },
         pages: [
@@ -1132,8 +1133,8 @@
         const igClean = shop.instagram.replace(/^@/, '').trim();
         links.push(`<a class="footer-chip" href="https://instagram.com/${escapeHTML(igClean)}" target="_blank">📷 اینستاگرام</a>`);
       }
-      const mapQuery = encodeURIComponent(shop.address || 'نازی آباد خیابان گودرزی');
-      links.push(`<a class="footer-chip" href="${shop.mapUrl?.trim() || 'https://maps.google.com/?q=' + mapQuery}" target="_blank">🗺️ مسیریابی</a>`);
+      const mapUrl = shop.mapUrl?.trim() || 'https://maps.app.goo.gl/7PMs9q1UAqsBW5i96?g_st=ac';
+      links.push(`<a class="footer-chip" href="${escapeHTML(mapUrl)}" target="_blank">🗺️ مسیریابی مغازه</a>`);
       document.getElementById('footerLinks').innerHTML = links.join('');
 
       // Hide install banner if already running as installed standalone app
