@@ -960,12 +960,12 @@
         shop: {
           name: 'پخش عمده آیلند',
           address: 'نازی‌آباد، خیابان گودرزی، جنب کوچه لعل رحمتی',
-          phone1: '',
+          phone1: '09903203747',
           phone2: '',
           phone3: '',
           telegram: '',
           rubika: 'dokhaniat_island',
-          rubikaAdmin1: 'island_King',
+          rubikaAdmin1: 'Island_King',
           rubikaAdmin2: 'davbhah',
           instagram: ''
         },
@@ -1124,7 +1124,7 @@
         const rbClean = shop.rubika.replace(/^@/, '').trim();
         links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rbClean)}" target="_blank">🟣 کانال روبیکا</a>`);
       }
-      const rb1 = (shop.rubikaAdmin1 || 'island_King').replace(/^@/, '').trim();
+      const rb1 = (shop.rubikaAdmin1 || 'Island_King').replace(/^@/, '').trim();
       const rb2 = (shop.rubikaAdmin2 || 'davbhah').replace(/^@/, '').trim();
       if (rb1) links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rb1)}" target="_blank">🟣 سفارش به مصطفی</a>`);
       if (rb2) links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rb2)}" target="_blank">🟣 سفارش به داود</a>`);
@@ -1562,7 +1562,7 @@
       const shop = catalogData?.shop || {};
       const rawId = target === 'davood'
         ? (shop.rubikaAdmin2 || 'davbhah')
-        : (shop.rubikaAdmin1 || 'island_King');
+        : (shop.rubikaAdmin1 || 'Island_King');
       const rb = rawId.replace(/^@/, '').trim();
       const label = target === 'davood' ? 'داود' : 'مصطفی';
       showToast(`متن پیش‌فاکتور کپی شد — در صفحه روبیکای ${label} Paste کنید ✓`);
