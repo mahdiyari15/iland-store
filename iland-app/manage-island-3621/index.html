@@ -31,6 +31,53 @@
       --bottom-nav-h: 64px;
     }
 
+    body.dark-mode {
+      --ui-bg: #0b1120;
+      --ui-panel: #131c31;
+      --ui-card: #19243d;
+      --ui-border: #263554;
+      --ui-text: #f1f5f9;
+      --ui-muted: #94a3b8;
+      --ui-accent: #d97706;
+      --ui-accent-2: #b45309;
+    }
+
+    body.dark-mode .topbar,
+    body.dark-mode .mobile-bottom-nav,
+    body.dark-mode .pin-card,
+    body.dark-mode .cat-editor {
+      background: #131c31;
+      border-color: #263554;
+    }
+
+    body.dark-mode .pin-overlay { background: #0b1120; }
+    body.dark-mode .brand-title h1,
+    body.dark-mode .section-box h3,
+    body.dark-mode .cat-title-input { color: #f1f5f9; }
+    body.dark-mode .cat-editor-header { background: #1c2842; }
+    body.dark-mode .item-row-edit { background: #19243d; border-color: #263554; }
+    body.dark-mode .input,
+    body.dark-mode select.input,
+    body.dark-mode .item-row-edit input,
+    body.dark-mode .cat-badge-input,
+    body.dark-mode .photo-btn,
+    body.dark-mode .hot-toggle,
+    body.dark-mode .page-pill {
+      background: #0b1120;
+      color: #f1f5f9;
+      border-color: #334155;
+    }
+    body.dark-mode .btn { background: #1c2842; color: #f1f5f9; border-color: #334155; }
+    body.dark-mode .btn-outline { background: #131c31; color: #e2e8f0; border-color: #334155; }
+    body.dark-mode .btn-primary,
+    body.dark-mode .btn-success,
+    body.dark-mode .page-pill.active,
+    body.dark-mode .mnav-btn.active { background: #d97706; color: #0b1120; border-color: #d97706; }
+    body.dark-mode .btn-telegram { background: #1e3a5f; color: #f1f5f9; border-color: #334155; }
+    body.dark-mode .mnav-btn { color: #94a3b8; }
+    body.dark-mode .theme-card { background: #0b1120; color: #f1f5f9; }
+    body.dark-mode .modal-box { background: #131c31; color: #f1f5f9; }
+
     * {
       box-sizing: border-box;
       letter-spacing: 0 !important;
@@ -1414,12 +1461,15 @@
 
   <!-- TOP BAR -->
   <header class="topbar">
-    <div class="brand-title">
-      <div class="brand-logo"><img id="topbarLogoImg" alt="آیلند" /></div>
-      <div>
-        <h1>لیست قیمت آیلند</h1>
-        <span id="saveIndicator">ذخیره خودکار فعال ✓</span>
+    <div class="brand-title" style="width:100%; justify-content:space-between;">
+      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+        <div class="brand-logo"><img id="topbarLogoImg" alt="آیلند" /></div>
+        <div>
+          <h1>لیست قیمت آیلند</h1>
+          <span id="saveIndicator">ذخیره خودکار فعال ✓</span>
+        </div>
       </div>
+      <button class="btn btn-icon btn-outline" id="adminModeBtn" onclick="toggleAdminColorMode()" title="تغییر حالت تیره و روشن">🌙</button>
     </div>
 
     <div class="topbar-actions">
@@ -3393,6 +3443,23 @@
       if (boxInst) boxInst.style.display = 'none';
     }
 
+    function initAdminColorMode() {
+      const saved = localStorage.getItem('island_ui_mode') || 'light';
+      const isDark = saved === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
+      const btn = document.getElementById('adminModeBtn');
+      if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function toggleAdminColorMode() {
+      const isDark = !document.body.classList.contains('dark-mode');
+      document.body.classList.toggle('dark-mode', isDark);
+      localStorage.setItem('island_ui_mode', isDark ? 'dark' : 'light');
+      const btn = document.getElementById('adminModeBtn');
+      if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    initAdminColorMode();
     syncLogos();
     initPinLock();
     renderAll();
