@@ -927,11 +927,12 @@
       <input type="text" class="inv-customer-input" id="driverNote" style="display:none;" placeholder="نام راننده / ساعت رسیدن کامیون (اختیاری)" oninput="saveCustomerProfile()" />
 
       <div class="inv-actions">
-        <button class="inv-btn inv-btn-primary full" onclick="downloadInvoiceImage()">📸 دانلود عکس پیش‌فاکتور</button>
+        <button class="inv-btn inv-btn-accent full" onclick="sendViaSMS()">📩 ارسال فوری سفارش با پیامک (SMS)</button>
+        <button class="inv-btn" onclick="sendViaEitaa()"><svg class="social-svg-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#EF6C00"/><path d="M17.2 7.2c-1.8-1.4-4.7-1.6-6.9-.4-2.5 1.4-3.7 4.4-2.8 7.1.7 2.1 2.7 3.6 5 3.6 2 0 3.7-1 4.6-2.5l-1.9-1.1c-.5.9-1.5 1.5-2.7 1.5-1.5 0-2.7-1-3-2.4h8.1c.2-.6.3-1.3.3-2 0-1.5-.6-2.9-1.7-3.8zm-7.5 3.7c.4-1.3 1.5-2.2 2.9-2.2 1.3 0 2.4.9 2.7 2.2H9.7z" fill="#fff"/></svg> ایتا</button>
+        <button class="inv-btn" onclick="sendViaTelegram()"><svg class="social-svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#26A5E4"/><path d="M17.8 6.8L15.6 17c-.2.8-.6 1-1.3.6l-3.5-2.6-1.7 1.6c-.2.2-.3.3-.7.3l.3-3.6 6.5-5.9c.3-.2-.1-.4-.4-.2l-8 5-3.4-1.1c-.7-.2-.8-.7.2-1.1l13.4-5.2c.6-.2 1.2.2 1 1z" fill="#fff"/></svg> تلگرام</button>
         <button class="inv-btn" onclick="sendViaRubika('yari')"><svg class="social-svg-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#7e22ce"/><path d="M7 17V7h5.2c2.2 0 3.6 1.2 3.6 3.1 0 1.4-.8 2.4-2.1 2.8L16.5 17h-2.6l-2.4-3.7H9.4V17H7zm2.4-5.6h2.6c.9 0 1.4-.5 1.4-1.3s-.5-1.3-1.4-1.3H9.4v2.6z" fill="#fff"/></svg> روبیکا یاری</button>
         <button class="inv-btn" onclick="sendViaRubika('hosseini')"><svg class="social-svg-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#7e22ce"/><path d="M7 17V7h5.2c2.2 0 3.6 1.2 3.6 3.1 0 1.4-.8 2.4-2.1 2.8L16.5 17h-2.6l-2.4-3.7H9.4V17H7zm2.4-5.6h2.6c.9 0 1.4-.5 1.4-1.3s-.5-1.3-1.4-1.3H9.4v2.6z" fill="#fff"/></svg> روبیکا حسینی</button>
-        <button class="inv-btn" onclick="sendViaTelegram()"><svg class="social-svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#26A5E4"/><path d="M17.8 6.8L15.6 17c-.2.8-.6 1-1.3.6l-3.5-2.6-1.7 1.6c-.2.2-.3.3-.7.3l.3-3.6 6.5-5.9c.3-.2-.1-.4-.4-.2l-8 5-3.4-1.1c-.7-.2-.8-.7.2-1.1l13.4-5.2c.6-.2 1.2.2 1 1z" fill="#fff"/></svg> تلگرام</button>
-        <button class="inv-btn" onclick="sendViaWhatsApp()">💬 واتساپ</button>
+        <button class="inv-btn inv-btn-primary full" onclick="downloadInvoiceImage()">📸 دانلود عکس پیش‌فاکتور</button>
         <button class="inv-btn" onclick="printInvoiceWithCheck()">🖨️ چاپ فاکتور</button>
         <button class="inv-btn" onclick="copyInvoiceText()">📋 کپی متن</button>
         <button class="inv-btn inv-btn-danger" onclick="clearCart()">🗑️ خالی کردن سبد</button>
@@ -1509,14 +1510,34 @@
       }, 450);
     }
 
-    // Direct to WhatsApp (09125203747) + auto-download invoice PNG to gallery
-    async function sendViaWhatsApp() {
+    // Direct to Eitaa PV (@island123) + auto-download invoice PNG to gallery
+    async function sendViaEitaa() {
       if (!ensureCustomerName()) return;
-      showToast('عکس فاکتور ذخیره شد — در حال باز کردن واتساپ...');
+      showToast('عکس فاکتور ذخیره شد — در حال باز کردن ایتا...');
+      await saveInvoiceImageToPhone();
+      const eitaaId = 'island123';
+      const txt = buildInvoicePlainText();
+      try { await navigator.clipboard.writeText(txt); } catch (e) {}
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      setTimeout(() => {
+        if (isAndroid) {
+          window.location.href = `intent://eitaa.com/${eitaaId}#Intent;scheme=https;package=ir.eitaa.messenger;S.browser_fallback_url=https%3A%2F%2Feitaa.com%2F${eitaaId};end`;
+        } else {
+          window.open(`https://eitaa.com/${eitaaId}`, '_blank');
+        }
+      }, 450);
+    }
+
+    // Direct SMS to 09913203747 + auto-download invoice PNG to gallery
+    async function sendViaSMS() {
+      if (!ensureCustomerName()) return;
+      showToast('عکس فاکتور ذخیره شد — در حال باز کردن پیامک...');
       await saveInvoiceImageToPhone();
       const txt = buildInvoicePlainText();
+      const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent);
+      const sep = isIOS ? '&' : '?';
       setTimeout(() => {
-        window.location.href = `https://wa.me/989125203747?text=${encodeURIComponent(txt)}`;
+        window.location.href = `sms:09913203747${sep}body=${encodeURIComponent(txt)}`;
       }, 450);
     }
 

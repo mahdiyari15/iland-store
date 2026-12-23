@@ -2377,7 +2377,7 @@
       }
       if (state.shop.phone3?.trim()) {
         const ico = isMob(state.shop.phone3) ? '📱' : '☎️';
-        contacts.push(`<span class="contact-chip contact-chip-col"><span dir="ltr">${ico} ${escapeHTML(state.shop.phone3.trim())}</span><span class="contact-chip-sub">مغازه</span></span>`);
+        contacts.push(`<span class="contact-chip contact-chip-col"><span dir="ltr">${ico} ${escapeHTML(state.shop.phone3.trim())}</span><span class="contact-chip-sub">فروشگاه</span></span>`);
       }
       const tgCh = (state.shop.telegramChannel || 'Dokhaniat_Island').replace(/^@/, '').trim();
       if (tgCh) {
