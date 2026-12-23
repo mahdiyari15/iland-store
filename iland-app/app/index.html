@@ -648,6 +648,18 @@
       outline: none;
     }
     .inv-customer-input:focus { border-color: #d97706; }
+    .inv-customer-input.input-error {
+      border-color: #ef4444 !important;
+      background: #fef2f2 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    }
+    .social-svg-ico {
+      width: 17px;
+      height: 17px;
+      vertical-align: middle;
+      display: inline-block;
+      flex-shrink: 0;
+    }
 
     .inv-actions {
       display: grid;
@@ -869,16 +881,16 @@
         <button class="delivery-opt" id="delOptDriver" onclick="setDeliveryType('driver')">🚚 تحویل به راننده / باربری</button>
       </div>
 
-      <input type="text" class="inv-customer-input" id="customerName" placeholder="نام شما یا نام مغازه (اختیاری — ذخیره می‌ماند)" oninput="saveCustomerProfile()" />
+      <input type="text" class="inv-customer-input" id="customerName" placeholder="نام و نام خانوادگی شما (الزامی *)" oninput="this.classList.remove('input-error'); saveCustomerProfile()" />
       <input type="text" class="inv-customer-input" id="driverNote" style="display:none; margin-top:0;" placeholder="نام راننده / ساعت رسیدن کامیون (اختیاری)" oninput="saveCustomerProfile()" />
 
       <div class="inv-actions">
-        <button class="inv-btn inv-btn-img full" onclick="downloadInvoiceImage()">📸 دانلود عکس پیش‌فاکتور (برای ارسال)</button>
-        <button class="inv-btn inv-btn-rubika" onclick="sendViaRubika('mostafa')">🟣 روبیکا مصطفی</button>
-        <button class="inv-btn inv-btn-rubika" onclick="sendViaRubika('davood')">🟣 روبیکا داود</button>
-        <button class="inv-btn inv-btn-tg" onclick="sendViaTelegram()">✈️ ارسال به تلگرام</button>
+        <button class="inv-btn inv-btn-img full" onclick="downloadInvoiceImage()">📸 دانلود عکس پیش‌فاکتور</button>
+        <button class="inv-btn inv-btn-rubika" onclick="sendViaRubika('yari')"><svg class="social-svg-ico" viewBox="0 0 24 24"><defs><linearGradient id="rb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#6b21a8"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#rb1)"/><path d="M7 17V7h5.2c2.2 0 3.6 1.2 3.6 3.1 0 1.4-.8 2.4-2.1 2.8L16.5 17h-2.6l-2.4-3.7H9.4V17H7zm2.4-5.6h2.6c.9 0 1.4-.5 1.4-1.3s-.5-1.3-1.4-1.3H9.4v2.6z" fill="#fff"/></svg> عکس به روبیکا یاری</button>
+        <button class="inv-btn inv-btn-rubika" onclick="sendViaRubika('hosseini')"><svg class="social-svg-ico" viewBox="0 0 24 24"><defs><linearGradient id="rb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#6b21a8"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#rb2)"/><path d="M7 17V7h5.2c2.2 0 3.6 1.2 3.6 3.1 0 1.4-.8 2.4-2.1 2.8L16.5 17h-2.6l-2.4-3.7H9.4V17H7zm2.4-5.6h2.6c.9 0 1.4-.5 1.4-1.3s-.5-1.3-1.4-1.3H9.4v2.6z" fill="#fff"/></svg> عکس به روبیکا حسینی</button>
+        <button class="inv-btn inv-btn-tg" onclick="sendViaTelegram()"><svg class="social-svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#26A5E4"/><path d="M17.8 6.8L15.6 17c-.2.8-.6 1-1.3.6l-3.5-2.6-1.7 1.6c-.2.2-.3.3-.7.3l.3-3.6 6.5-5.9c.3-.2-.1-.4-.4-.2l-8 5-3.4-1.1c-.7-.2-.8-.7.2-1.1l13.4-5.2c.6-.2 1.2.2 1 1z" fill="#fff"/></svg> عکس به تلگرام</button>
         <button class="inv-btn inv-btn-wa" onclick="sendViaWhatsApp()">💬 ارسال به واتساپ</button>
-        <button class="inv-btn inv-btn-print" onclick="window.print()">🖨️ چاپ فاکتور</button>
+        <button class="inv-btn inv-btn-print" onclick="printInvoiceWithCheck()">🖨️ چاپ فاکتور</button>
         <button class="inv-btn inv-btn-copy" onclick="copyInvoiceText()">📋 کپی متن فاکتور</button>
         <button class="inv-btn inv-btn-clear" onclick="clearCart()">🗑️ خالی کردن سبد</button>
         <button class="inv-btn inv-btn-close" onclick="closeInvoice()">بازگشت به لیست</button>
@@ -994,7 +1006,7 @@
           phone1: '09903203747',
           phone2: '09125203747',
           phone3: '09123834895',
-          telegram: '',
+          telegram: 'mo36li21',
           rubika: 'dokhaniat_island',
           rubikaAdmin1: 'Island_King',
           rubikaAdmin2: 'davbhah',
@@ -1128,28 +1140,35 @@
         document.getElementById('invLogo').src = shop.customLogo;
       }
 
-      // Footer contact & map chips (3 labeled phones + Telegram + Rubika + Instagram + Map)
+      const TG_SVG = `<svg class="social-svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#26A5E4"/><path d="M17.8 6.8L15.6 17c-.2.8-.6 1-1.3.6l-3.5-2.6-1.7 1.6c-.2.2-.3.3-.7.3l.3-3.6 6.5-5.9c.3-.2-.1-.4-.4-.2l-8 5-3.4-1.1c-.7-.2-.8-.7.2-1.1l13.4-5.2c.6-.2 1.2.2 1 1z" fill="#fff"/></svg>`;
+      const RB_SVG = `<svg class="social-svg-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#7e22ce"/><path d="M7 17V7h5.2c2.2 0 3.6 1.2 3.6 3.1 0 1.4-.8 2.4-2.1 2.8L16.5 17h-2.6l-2.4-3.7H9.4V17H7zm2.4-5.6h2.6c.9 0 1.4-.5 1.4-1.3s-.5-1.3-1.4-1.3H9.4v2.6z" fill="#fff"/></svg>`;
+
+      // Footer contact & map chips (smart mobile/landline icons + Yari/Hosseini labels + official Telegram/Rubika icons)
       const links = [];
+      const phoneIcon = ph => /^(\+98|0098|0)?9/.test(String(ph).replace(/[^\d+]/g, '')) ? '📱' : '☎️';
       const phoneMeta = [
-        [shop.phone1, '☎️ مغازه'],
-        [shop.phone2, '📱 مغازه‌دار'],
-        [shop.phone3, '📱 همکار']
+        [shop.phone1, 'یاری'],
+        [shop.phone2, 'حسینی'],
+        [shop.phone3, 'مغازه']
       ];
       phoneMeta.forEach(([ph, lbl]) => {
-        if (ph?.trim()) links.push(`<a class="footer-chip" href="tel:${escapeHTML(ph.replace(/[^\d+]/g, ''))}">${lbl}: ${escapeHTML(ph.trim())}</a>`);
+        if (ph?.trim()) {
+          const ico = phoneIcon(ph);
+          links.push(`<a class="footer-chip" href="tel:${escapeHTML(ph.replace(/[^\d+]/g, ''))}">${ico} ${lbl}: <span dir="ltr">${escapeHTML(ph.trim())}</span></a>`);
+        }
       });
-      if (shop.telegram?.trim()) {
-        const tgClean = shop.telegram.replace(/^@/, '').trim();
-        links.push(`<a class="footer-chip" href="https://t.me/${escapeHTML(tgClean)}" target="_blank">✈️ تلگرام</a>`);
+      const tgVal = (shop.telegram || 'mo36li21').replace(/^@/, '').trim();
+      if (tgVal) {
+        links.push(`<a class="footer-chip" href="https://t.me/${escapeHTML(tgVal)}" target="_blank">${TG_SVG} تلگرام: <span dir="ltr">@${escapeHTML(tgVal)}</span></a>`);
       }
       if (shop.rubika?.trim()) {
         const rbClean = shop.rubika.replace(/^@/, '').trim();
-        links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rbClean)}" target="_blank">🟣 کانال روبیکا</a>`);
+        links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rbClean)}" target="_blank">${RB_SVG} کانال روبیکا</a>`);
       }
       const rb1 = (shop.rubikaAdmin1 || 'Island_King').replace(/^@/, '').trim();
       const rb2 = (shop.rubikaAdmin2 || 'davbhah').replace(/^@/, '').trim();
-      if (rb1) links.push(`<button class="footer-chip" style="cursor:pointer;" onclick="openRubikaPvHelper('mostafa', false)">🟣 پی‌وی مصطفی (@${escapeHTML(rb1)})</button>`);
-      if (rb2) links.push(`<button class="footer-chip" style="cursor:pointer;" onclick="openRubikaPvHelper('davood', false)">🟣 پی‌وی داود (@${escapeHTML(rb2)})</button>`);
+      if (rb1) links.push(`<button class="footer-chip" style="cursor:pointer;" onclick="openRubikaPvHelper('yari', false)">${RB_SVG} روبیکا یاری (<span dir="ltr">@${escapeHTML(rb1)}</span>)</button>`);
+      if (rb2) links.push(`<button class="footer-chip" style="cursor:pointer;" onclick="openRubikaPvHelper('hosseini', false)">${RB_SVG} روبیکا حسینی (<span dir="ltr">@${escapeHTML(rb2)}</span>)</button>`);
       if (shop.instagram?.trim()) {
         const igClean = shop.instagram.replace(/^@/, '').trim();
         links.push(`<a class="footer-chip" href="https://instagram.com/${escapeHTML(igClean)}" target="_blank">📷 اینستاگرام</a>`);
@@ -1386,6 +1405,7 @@
           <section class="cat-section">
             <div class="cat-heading">
               <h2>${escapeHTML(c.title)}</h2>
+              ${c.badge ? `<span>${escapeHTML(c.badge)}</span>` : ''}
             </div>
             ${itemsHTML}
           </section>
@@ -1523,33 +1543,65 @@
       showToast('سبد خرید خالی شد');
     }
 
-    async function downloadInvoiceImage() {
-      if (typeof html2canvas === 'undefined') {
-        alert('برای ذخیره عکس اتصال اینترنت لازم است.');
-        return;
+    function ensureCustomerName() {
+      const inp = document.getElementById('customerName');
+      const val = (inp?.value || '').trim();
+      if (!val) {
+        if (inp) {
+          inp.classList.add('input-error');
+          inp.focus();
+          inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        showToast('⚠️ لطفاً ابتدا نام و نام خانوادگی خود را وارد کنید');
+        return false;
       }
-      showToast('در حال ساخت عکس پیش‌فاکتور...');
+      syncCustomerNameOnInvoice();
+      return true;
+    }
+
+    function printInvoiceWithCheck() {
+      if (!ensureCustomerName()) return;
+      window.print();
+    }
+
+    async function buildInvoiceBlob() {
+      if (typeof html2canvas === 'undefined') return null;
       const area = document.getElementById('invoiceCaptureArea');
       await document.fonts.ready;
       const canvas = await html2canvas(area, { scale: 2.5, useCORS: true, backgroundColor: '#ffffff', logging: false });
       const blob = await new Promise(res => canvas.toBlob(res, 'image/png', 1.0));
-      const filename = `پیش-فاکتور-آیلند-${currentOrderCode}.png`;
+      return { blob, dataUrl: canvas.toDataURL('image/png', 1.0), filename: `پیش-فاکتور-آیلند-${currentOrderCode}.png` };
+    }
 
-      if (navigator.canShare && blob && navigator.canShare({ files: [new File([blob], filename, { type: 'image/png' })] })) {
-        try {
-          await navigator.share({
-            files: [new File([blob], filename, { type: 'image/png' })],
-            title: 'پیش‌فاکتور فروشگاه آیلند'
-          });
-          return;
-        } catch (e) {}
-      }
-
+    async function downloadInvoiceImage() {
+      if (!ensureCustomerName()) return;
+      showToast('در حال ساخت عکس پیش‌فاکتور...');
+      const res = await buildInvoiceBlob();
+      if (!res) { alert('خطا در ساخت عکس.'); return; }
       const a = document.createElement('a');
-      a.download = filename;
-      a.href = canvas.toDataURL('image/png', 1.0);
+      a.download = res.filename;
+      a.href = res.dataUrl;
       a.click();
       showToast('عکس پیش‌فاکتور ذخیره شد ✓');
+    }
+
+    async function tryShareInvoiceImage(caption) {
+      const res = await buildInvoiceBlob();
+      if (!res || !res.blob) return { shared: false, res };
+      const file = new File([res.blob], res.filename, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: 'پیش‌فاکتور فروشگاه آیلند', text: caption });
+          return { shared: true, res };
+        } catch (e) {
+          if (e.name === 'AbortError') return { shared: true, res };
+        }
+      }
+      const a = document.createElement('a');
+      a.download = res.filename;
+      a.href = res.dataUrl;
+      a.click();
+      return { shared: false, res };
     }
 
     function buildInvoicePlainText() {
@@ -1572,31 +1624,32 @@
         const drv = (document.getElementById('driverNote').value || '').trim();
         lines.push('🚚 تحویل به راننده / باربری' + (drv ? ` (${drv})` : ''));
       }
-      lines.push('💳 تسویه هنگام تحویل کالا در مغازه (کارت‌خوان)');
       return lines.join('\n');
     }
 
     let currentRubikaTargetId = '@Island_King';
 
-    async function openRubikaPvHelper(target = 'mostafa', withInvoice = true) {
+    async function openRubikaPvHelper(target = 'yari', withInvoice = true) {
+      if (withInvoice && !ensureCustomerName()) return;
       const shop = catalogData?.shop || {};
-      const rawId = target === 'davood'
+      const rawId = target === 'hosseini'
         ? (shop.rubikaAdmin2 || 'davbhah')
         : (shop.rubikaAdmin1 || 'Island_King');
       const cleanId = rawId.replace(/^@/, '').trim();
       currentRubikaTargetId = '@' + cleanId;
-      const label = target === 'davood' ? 'داود' : 'مصطفی';
+      const label = target === 'hosseini' ? 'حسینی' : 'یاری';
 
       if (withInvoice && cart.size > 0) {
-        const txt = buildInvoicePlainText();
-        try { await navigator.clipboard.writeText(txt); } catch (e) {}
-        showToast('متن پیش‌فاکتور کپی شد ✓');
+        showToast(`در حال آماده‌سازی عکس فاکتور برای روبیکا ${label}...`);
+        try { await navigator.clipboard.writeText(currentRubikaTargetId); } catch (e) {}
+        const { shared } = await tryShareInvoiceImage(`پیش‌فاکتور فروشگاه آیلند — آیدی ${label}: ${currentRubikaTargetId}`);
+        if (shared) return;
       } else {
         try { await navigator.clipboard.writeText(currentRubikaTargetId); } catch (e) {}
         showToast(`آیدی ${currentRubikaTargetId} کپی شد ✓`);
       }
 
-      document.getElementById('rbModalTitle').textContent = `پی‌وی روبیکای ${label}`;
+      document.getElementById('rbModalTitle').textContent = `پی‌وی روبیکا ${label}`;
       document.getElementById('rbModalIdText').textContent = currentRubikaTargetId;
       document.getElementById('rubikaPvModal').classList.add('open');
     }
@@ -1615,15 +1668,17 @@
     }
 
     function openRubikaAppOrWeb() {
+      const cleanId = currentRubikaTargetId.replace(/^@/, '');
       const isAndroid = /Android/i.test(navigator.userAgent);
       if (isAndroid) {
-        window.location.href = 'intent://rubika.ir/#Intent;scheme=https;package=ir.resaneh1.iptv;S.browser_fallback_url=https%3A%2F%2Fweb.rubika.ir%2F;end';
+        // Official Rubika Android package (CafeBazaar / Myket): app.rbmain.a
+        window.location.href = `intent://rubika.ir/${cleanId}#Intent;scheme=https;package=app.rbmain.a;S.browser_fallback_url=https%3A%2F%2Fweb.rubika.ir%2F;end`;
       } else {
         window.open('https://web.rubika.ir/', '_blank');
       }
     }
 
-    async function sendViaRubika(target = 'mostafa') {
+    async function sendViaRubika(target = 'yari') {
       await openRubikaPvHelper(target, true);
     }
 
@@ -1653,6 +1708,7 @@
     }
 
     async function copyInvoiceText() {
+      if (!ensureCustomerName()) return;
       const txt = buildInvoicePlainText();
       try {
         await navigator.clipboard.writeText(txt);
@@ -1663,20 +1719,19 @@
     }
 
     async function sendViaTelegram() {
-      const txt = buildInvoicePlainText();
-      try { await navigator.clipboard.writeText(txt); } catch (e) {}
-      const tg = (catalogData?.shop?.telegram || '').replace(/^@/, '').trim();
-      if (tg) {
-        showToast('متن کپی شد — در تلگرام ارسال کنید ✓');
-        window.open(`https://t.me/${tg}?text=${encodeURIComponent(txt)}`, '_blank');
-      } else {
-        window.open(`https://t.me/share/url?url=&text=${encodeURIComponent(txt)}`, '_blank');
-      }
+      if (!ensureCustomerName()) return;
+      showToast('در حال آماده‌سازی عکس پیش‌فاکتور برای تلگرام...');
+      const tg = (catalogData?.shop?.telegram || 'mo36li21').replace(/^@/, '').trim();
+      const { shared } = await tryShareInvoiceImage(`پیش‌فاکتور فروشگاه آیلند — @${tg}`);
+      if (shared) return;
+      showToast(`عکس فاکتور دانلود شد — در پی‌وی @${tg} ارسال کنید ✓`);
+      window.open(`https://t.me/${tg}`, '_blank');
     }
 
     function sendViaWhatsApp() {
+      if (!ensureCustomerName()) return;
       const txt = buildInvoicePlainText();
-      let phone = (catalogData?.shop?.phone1 || '').replace(/[^\d]/g, '');
+      let phone = (catalogData?.shop?.phone1 || '09903203747').replace(/[^\d]/g, '');
       if (phone.startsWith('0')) phone = '98' + phone.slice(1);
       const url = phone
         ? `https://wa.me/${phone}?text=${encodeURIComponent(txt)}`

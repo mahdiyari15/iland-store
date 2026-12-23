@@ -903,10 +903,9 @@
       padding: 16px 24px;
       border-radius: 18px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
     }
 
     .poster-address {
@@ -939,7 +938,29 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      direction: ltr;
+      direction: rtl;
+    }
+
+    .contact-chip-col {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.25;
+      padding: 6px 14px;
+    }
+
+    .contact-chip-sub {
+      font-size: 11.5px;
+      font-weight: 800;
+      opacity: 0.9;
+    }
+
+    .p-social-ico {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
     }
 
     /* ================= 5 LUXURY THEMES ================= */
@@ -1401,7 +1422,8 @@
     </div>
 
     <div class="topbar-actions">
-      <button class="btn btn-success btn-sm" id="btnCloudPublishTop" onclick="publishToCloud()">☁️ انتشار آنلاین</button>
+      <button class="btn btn-success btn-sm" id="btnCloudPublishTop" onclick="publishToCloud()">☁️ ذخیره و انتشار</button>
+      <button class="btn btn-outline btn-sm" onclick="pullFromCloud()" title="همگام‌سازی و دریافت آخرین لیست از سرور">🔄 سینک</button>
       <button class="btn btn-success btn-sm" id="btnInstallTop" onclick="installPWA()">📲 نصب اپ</button>
       <button class="btn btn-telegram btn-sm" onclick="shareOrDownloadCurrentPage()">📤 عکس تلگرام</button>
       <button class="btn btn-primary btn-sm desktop-only" onclick="exportAllPagesPNG()">🖼️ همه برگه‌ها</button>
@@ -1513,31 +1535,31 @@
             </div>
             <div class="form-grid">
               <div class="form-group">
-                <label>☎️ تلفن ثابت مغازه</label>
-                <input type="tel" class="input input-price" id="shopPhone1" placeholder="شماره ثابت مغازه" oninput="updateShop('phone1', this.value)" />
+                <label>📱 همراه یاری</label>
+                <input type="tel" class="input input-price" id="shopPhone1" placeholder="09903203747" oninput="updateShop('phone1', this.value)" />
               </div>
               <div class="form-group">
-                <label>📱 همراه مغازه‌دار</label>
-                <input type="tel" class="input input-price" id="shopPhone2" placeholder="شماره همراه مغازه‌دار" oninput="updateShop('phone2', this.value)" />
+                <label>📱 همراه حسینی</label>
+                <input type="tel" class="input input-price" id="shopPhone2" placeholder="09125203747" oninput="updateShop('phone2', this.value)" />
               </div>
               <div class="form-group">
-                <label>📱 همراه همکار</label>
-                <input type="tel" class="input input-price" id="shopPhone3" placeholder="شماره همراه همکار" oninput="updateShop('phone3', this.value)" />
+                <label>☎️ تلفن ثابت مغازه / شماره سوم</label>
+                <input type="tel" class="input input-price" id="shopPhone3" placeholder="شماره مغازه" oninput="updateShop('phone3', this.value)" />
               </div>
               <div class="form-group">
-                <label>✈️ آیدی تلگرام</label>
-                <input type="text" class="input input-price" id="shopTelegram" placeholder="مثلاً dokhaniat_island" oninput="updateShop('telegram', this.value)" />
+                <label>تلگرام (آیدی)</label>
+                <input type="text" class="input input-price" id="shopTelegram" placeholder="mo36li21" oninput="updateShop('telegram', this.value)" />
               </div>
               <div class="form-group">
-                <label>🟣 آیدی کانال روبیکا</label>
+                <label>کانال روبیکا</label>
                 <input type="text" class="input input-price" id="shopRubika" placeholder="dokhaniat_island" oninput="updateShop('rubika', this.value)" />
               </div>
               <div class="form-group">
-                <label>🟣 روبیکا مصطفی (دریافت سفارش)</label>
-                <input type="text" class="input input-price" id="shopRubikaAdmin1" placeholder="island_King" oninput="updateShop('rubikaAdmin1', this.value)" />
+                <label>روبیکا یاری (دریافت سفارش)</label>
+                <input type="text" class="input input-price" id="shopRubikaAdmin1" placeholder="Island_King" oninput="updateShop('rubikaAdmin1', this.value)" />
               </div>
               <div class="form-group">
-                <label>🟣 روبیکا داود (دریافت سفارش)</label>
+                <label>روبیکا حسینی (دریافت سفارش)</label>
                 <input type="text" class="input input-price" id="shopRubikaAdmin2" placeholder="davbhah" oninput="updateShop('rubikaAdmin2', this.value)" />
               </div>
               <div class="form-group">
@@ -1934,7 +1956,7 @@
           phone1: '09903203747',
           phone2: '09125203747',
           phone3: '09123834895',
-          telegram: '',
+          telegram: 'mo36li21',
           rubika: 'dokhaniat_island',
           rubikaAdmin1: 'Island_King',
           rubikaAdmin2: 'davbhah',
@@ -2273,13 +2295,35 @@
         `;
       }).join('');
 
+      const TG_SVG = `<svg class="p-social-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#26A5E4"/><path d="M17.8 6.8L15.6 17c-.2.8-.6 1-1.3.6l-3.5-2.6-1.7 1.6c-.2.2-.3.3-.7.3l.3-3.6 6.5-5.9c.3-.2-.1-.4-.4-.2l-8 5-3.4-1.1c-.7-.2-.8-.7.2-1.1l13.4-5.2c.6-.2 1.2.2 1 1z" fill="#fff"/></svg>`;
+      const RB_SVG = `<svg class="p-social-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#7e22ce"/><path d="M7 17V7h5.2c2.2 0 3.6 1.2 3.6 3.1 0 1.4-.8 2.4-2.1 2.8L16.5 17h-2.6l-2.4-3.7H9.4V17H7zm2.4-5.6h2.6c.9 0 1.4-.5 1.4-1.3s-.5-1.3-1.4-1.3H9.4v2.6z" fill="#fff"/></svg>`;
+      const isMob = ph => /^(\+98|0098|0)?9/.test(String(ph).replace(/[^\d+]/g, ''));
+
       const contacts = [];
-      if (state.shop.phone1?.trim()) contacts.push(`<span class="contact-chip">📞 ${escapeHTML(state.shop.phone1.trim())}</span>`);
-      if (state.shop.phone2?.trim()) contacts.push(`<span class="contact-chip">☎️ ${escapeHTML(state.shop.phone2.trim())}</span>`);
-      if (state.shop.phone3?.trim()) contacts.push(`<span class="contact-chip">📱 ${escapeHTML(state.shop.phone3.trim())}</span>`);
-      if (state.shop.telegram?.trim()) contacts.push(`<span class="contact-chip">✈️ ${escapeHTML(state.shop.telegram.trim())}</span>`);
-      if (state.shop.rubika?.trim()) contacts.push(`<span class="contact-chip">🟣 روبیکا: ${escapeHTML(state.shop.rubika.trim())}</span>`);
-      if (state.shop.instagram?.trim()) contacts.push(`<span class="contact-chip">📷 ${escapeHTML(state.shop.instagram.trim())}</span>`);
+      if (state.shop.phone1?.trim()) {
+        const ico = isMob(state.shop.phone1) ? '📱' : '☎️';
+        contacts.push(`<span class="contact-chip contact-chip-col"><span dir="ltr">${ico} ${escapeHTML(state.shop.phone1.trim())}</span><span class="contact-chip-sub">یاری</span></span>`);
+      }
+      if (state.shop.phone2?.trim()) {
+        const ico = isMob(state.shop.phone2) ? '📱' : '☎️';
+        contacts.push(`<span class="contact-chip contact-chip-col"><span dir="ltr">${ico} ${escapeHTML(state.shop.phone2.trim())}</span><span class="contact-chip-sub">حسینی</span></span>`);
+      }
+      if (state.shop.phone3?.trim()) {
+        const ico = isMob(state.shop.phone3) ? '📱' : '☎️';
+        contacts.push(`<span class="contact-chip contact-chip-col"><span dir="ltr">${ico} ${escapeHTML(state.shop.phone3.trim())}</span><span class="contact-chip-sub">مغازه</span></span>`);
+      }
+      if (state.shop.telegram?.trim()) {
+        const tg = state.shop.telegram.replace(/^@/, '').trim();
+        contacts.push(`<span class="contact-chip">${TG_SVG} <span dir="ltr">@${escapeHTML(tg)}</span></span>`);
+      }
+      if (state.shop.rubika?.trim()) {
+        const rb = state.shop.rubika.replace(/^@/, '').trim();
+        contacts.push(`<span class="contact-chip">${RB_SVG} <span dir="ltr">@${escapeHTML(rb)}</span></span>`);
+      }
+      if (state.shop.instagram?.trim()) {
+        const ig = state.shop.instagram.replace(/^@/, '').trim();
+        contacts.push(`<span class="contact-chip">📷 <span dir="ltr">@${escapeHTML(ig)}</span></span>`);
+      }
 
       return `
         <div class="poster theme-${theme} ${densityClass}">
