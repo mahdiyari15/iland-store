@@ -16,67 +16,20 @@
   <script src="../vendor/qrcode.min.js"></script>
   <style>
     :root {
-      --ui-bg: #f4f6f9;
-      --ui-panel: #ffffff;
-      --ui-card: #f8fafc;
-      --ui-border: #e2e8f0;
-      --ui-text: #0f172a;
-      --ui-muted: #64748b;
-      --ui-accent: #0f172a;
-      --ui-accent-2: #1e293b;
-      --ui-success: #0f172a;
-      --ui-danger: #dc2626;
-      --ui-info: #334155;
-      --radius: 12px;
-      --bottom-nav-h: 64px;
-    }
-
-    body.dark-mode {
       --ui-bg: #0b1120;
       --ui-panel: #131c31;
-      --ui-card: #19243d;
-      --ui-border: #263554;
-      --ui-text: #f1f5f9;
+      --ui-card: #1e293b;
+      --ui-border: #334155;
+      --ui-text: #f8fafc;
       --ui-muted: #94a3b8;
-      --ui-accent: #d97706;
-      --ui-accent-2: #b45309;
+      --ui-accent: #f59e0b;
+      --ui-accent-2: #d97706;
+      --ui-success: #10b981;
+      --ui-danger: #ef4444;
+      --ui-info: #0ea5e9;
+      --radius: 14px;
+      --bottom-nav-h: 66px;
     }
-
-    body.dark-mode .topbar,
-    body.dark-mode .mobile-bottom-nav,
-    body.dark-mode .pin-card,
-    body.dark-mode .cat-editor {
-      background: #131c31;
-      border-color: #263554;
-    }
-
-    body.dark-mode .pin-overlay { background: #0b1120; }
-    body.dark-mode .brand-title h1,
-    body.dark-mode .section-box h3,
-    body.dark-mode .cat-title-input { color: #f1f5f9; }
-    body.dark-mode .cat-editor-header { background: #1c2842; }
-    body.dark-mode .item-row-edit { background: #19243d; border-color: #263554; }
-    body.dark-mode .input,
-    body.dark-mode select.input,
-    body.dark-mode .item-row-edit input,
-    body.dark-mode .cat-badge-input,
-    body.dark-mode .photo-btn,
-    body.dark-mode .hot-toggle,
-    body.dark-mode .page-pill {
-      background: #0b1120;
-      color: #f1f5f9;
-      border-color: #334155;
-    }
-    body.dark-mode .btn { background: #1c2842; color: #f1f5f9; border-color: #334155; }
-    body.dark-mode .btn-outline { background: #131c31; color: #e2e8f0; border-color: #334155; }
-    body.dark-mode .btn-primary,
-    body.dark-mode .btn-success,
-    body.dark-mode .page-pill.active,
-    body.dark-mode .mnav-btn.active { background: #d97706; color: #0b1120; border-color: #d97706; }
-    body.dark-mode .btn-telegram { background: #1e3a5f; color: #f1f5f9; border-color: #334155; }
-    body.dark-mode .mnav-btn { color: #94a3b8; }
-    body.dark-mode .theme-card { background: #0b1120; color: #f1f5f9; }
-    body.dark-mode .modal-box { background: #131c31; color: #f1f5f9; }
 
     * {
       box-sizing: border-box;
@@ -103,15 +56,16 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: #ffffff;
-      border-bottom: 1px solid var(--ui-border);
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid rgba(245, 158, 11, 0.35);
       padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
 
     .brand-title {
@@ -122,13 +76,14 @@
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1.5px solid var(--ui-border);
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
       flex-shrink: 0;
-      background: #0f172a;
+      background: #0b132b;
     }
 
     .brand-logo img {
@@ -142,13 +97,13 @@
       margin: 0;
       font-size: 15px;
       font-weight: 900;
-      color: #0f172a;
+      color: #fde68a;
       white-space: nowrap;
     }
 
     .brand-title span {
       font-size: 11px;
-      color: #059669;
+      color: #34d399;
       display: block;
       font-weight: 700;
     }
@@ -179,10 +134,10 @@
       }
     }
 
-    /* ================= COHESIVE BUTTONS ================= */
+    /* ================= BUTTONS ================= */
     .btn {
       border: 1px solid var(--ui-border);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 8px 13px;
       font-size: 12.5px;
       font-weight: 800;
@@ -192,36 +147,43 @@
       justify-content: center;
       gap: 5px;
       transition: all 0.15s ease;
-      background: #f1f5f9;
-      color: #0f172a;
+      background: var(--ui-card);
+      color: var(--ui-text);
       white-space: nowrap;
       min-height: 38px;
     }
 
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.97); }
 
-    .btn-primary, .btn-success {
-      background: #0f172a;
+    .btn-primary {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #0b1120;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff;
-      border-color: #0f172a;
+      border-color: transparent;
     }
 
     .btn-telegram {
-      background: #b45309;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
       color: #ffffff;
-      border-color: #b45309;
+      border-color: transparent;
     }
 
     .btn-outline {
-      background: #ffffff;
-      border-color: #cbd5e1;
-      color: #0f172a;
+      background: rgba(30, 41, 59, 0.8);
+      border-color: var(--ui-border);
+      color: var(--ui-text);
     }
 
     .btn-danger {
-      background: #fef2f2;
-      border-color: #fecaca;
-      color: #dc2626;
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.42);
+      color: #fca5a5;
     }
 
     .btn-sm {
@@ -300,7 +262,7 @@
       margin: 0 0 11px;
       font-size: 13.5px;
       font-weight: 900;
-      color: #0f172a;
+      color: #fde68a;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -332,10 +294,10 @@
 
     .input, select.input {
       width: 100%;
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      color: #0f172a;
-      border-radius: 9px;
+      background: #0b1120;
+      border: 1.5px solid var(--ui-border);
+      color: #f8fafc;
+      border-radius: 10px;
       padding: 9px 11px;
       font-size: 14px;
       min-height: 42px;
@@ -344,7 +306,7 @@
     }
 
     .input:focus {
-      border-color: #0f172a;
+      border-color: #f59e0b;
     }
 
     .input-price {
@@ -367,9 +329,9 @@
     .page-pill {
       padding: 8px 13px;
       border-radius: 10px;
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
-      color: #475569;
+      border: 1.5px solid var(--ui-border);
+      background: #0b1120;
+      color: #cbd5e1;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
@@ -378,9 +340,9 @@
     }
 
     .page-pill.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #0b1120;
+      border-color: transparent;
     }
 
     /* Search & Quick Tools */
@@ -392,8 +354,8 @@
 
     /* Category Editor */
     .cat-editor {
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+      background: #131c31;
+      border: 1.5px solid var(--ui-border);
       border-radius: 12px;
       margin-bottom: 11px;
       overflow: hidden;
@@ -401,7 +363,7 @@
 
     .cat-editor-header {
       padding: 10px 10px;
-      background: #f1f5f9;
+      background: #1e293b;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -412,7 +374,7 @@
     .cat-title-input {
       background: transparent;
       border: 1px solid transparent;
-      color: #0f172a;
+      color: #fde68a;
       font-weight: 900;
       font-size: 14px;
       padding: 4px 6px;
@@ -422,16 +384,16 @@
     }
 
     .cat-title-input:focus {
-      background: #ffffff;
-      border-color: #0f172a;
+      background: #0b1120;
+      border-color: #f59e0b;
       outline: none;
     }
 
     .cat-badge-input {
       width: 60px;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: #475569;
+      background: #0b1120;
+      border: 1px solid var(--ui-border);
+      color: #fde68a;
       font-size: 11px;
       font-weight: 800;
       padding: 4px 5px;
@@ -457,19 +419,19 @@
       grid-template-columns: 1fr 94px 30px 30px 30px 24px;
       gap: 4px;
       align-items: center;
-      background: #f8fafc;
+      background: #19243d;
       padding: 6px;
       border-radius: 10px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #2a3a5c;
     }
 
     .photo-btn {
       width: 30px;
       height: 40px;
       border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #64748b;
+      border: 1px solid var(--ui-border);
+      background: #0b1120;
+      color: #94a3b8;
       cursor: pointer;
       font-size: 13px;
       display: flex;
@@ -479,16 +441,16 @@
       overflow: hidden;
     }
 
-    .photo-btn.has-img { border-color: #0f172a; padding: 1px; }
+    .photo-btn.has-img { border-color: #f59e0b; padding: 1px; }
     .photo-btn img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
 
     .hot-toggle {
       width: 30px;
       height: 40px;
       border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #64748b;
+      border: 1px solid var(--ui-border);
+      background: #0b1120;
+      color: #94a3b8;
       cursor: pointer;
       font-size: 14px;
       display: flex;
@@ -499,8 +461,8 @@
     }
 
     .hot-toggle.active {
-      background: #fffbeb;
-      border-color: #b45309;
+      background: rgba(245, 158, 11, 0.2);
+      border-color: #f59e0b;
       filter: none;
     }
 
@@ -509,7 +471,7 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: #f4f6f9;
+      background: #080f20;
       display: none;
       align-items: center;
       justify-content: center;
@@ -519,12 +481,12 @@
     .pin-card {
       width: 100%;
       max-width: 360px;
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
+      background: #131c31;
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
       border-radius: 20px;
       padding: 26px 20px;
       text-align: center;
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
     .item-row-edit.unavailable {
@@ -533,9 +495,9 @@
     }
 
     .item-row-edit input {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: #0f172a;
+      background: #0b1120;
+      border: 1px solid var(--ui-border);
+      color: #f8fafc;
       border-radius: 8px;
       padding: 8px 8px;
       font-size: 13.5px;
@@ -687,19 +649,19 @@
       left: 0;
       right: 0;
       height: var(--bottom-nav-h);
-      background: #ffffff;
-      border-top: 1px solid #e2e8f0;
+      background: rgba(11, 17, 32, 0.98);
+      border-top: 1.5px solid rgba(245, 158, 11, 0.35);
       z-index: 80;
       padding: 6px 8px;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.4);
     }
 
     .mnav-btn {
       border: none;
       background: transparent;
-      color: #64748b;
+      color: #94a3b8;
       border-radius: 10px;
       display: flex;
       flex-direction: column;
@@ -714,9 +676,58 @@
     .mnav-btn .mnav-ico { font-size: 19px; line-height: 1; }
 
     .mnav-btn.active {
-      background: #0f172a;
-      color: #ffffff;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #0b1120;
     }
+
+    /* Optional High-Contrast Light Mode for Admin App */
+    body.light-mode {
+      --ui-bg: #f1f5f9;
+      --ui-panel: #ffffff;
+      --ui-card: #f8fafc;
+      --ui-border: #cbd5e1;
+      --ui-text: #0f172a;
+      --ui-muted: #475569;
+      --ui-accent: #b45309;
+    }
+    body.light-mode .topbar { background: #ffffff; border-bottom-color: #d97706; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08); }
+    body.light-mode .brand-title h1 { color: #0b132b; }
+    body.light-mode .brand-title span { color: #047857; }
+    body.light-mode .desktop-nav { background: #f8fafc; }
+    body.light-mode .section-box h3 { color: #0b132b; }
+    body.light-mode .cat-editor { background: #ffffff; border-color: #cbd5e1; }
+    body.light-mode .cat-editor-header { background: #e2e8f0; }
+    body.light-mode .cat-title-input { color: #0b132b; }
+    body.light-mode .cat-badge-input { background: #ffffff; color: #0b132b; border-color: #94a3b8; }
+    body.light-mode .item-row-edit { background: #f8fafc; border-color: #cbd5e1; }
+    body.light-mode .input,
+    body.light-mode select.input,
+    body.light-mode .item-row-edit input,
+    body.light-mode .photo-btn,
+    body.light-mode .hot-toggle,
+    body.light-mode .page-pill {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+    body.light-mode .page-pill.active { background: #0b132b; color: #fde68a; border-color: #0b132b; }
+    body.light-mode .btn { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+    body.light-mode .btn-outline { background: #ffffff; color: #0f172a; border-color: #94a3b8; }
+    body.light-mode .btn-primary { background: linear-gradient(135deg, #fbbf24, #d97706); color: #080f20; border-color: transparent; }
+    body.light-mode .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border-color: transparent; }
+    body.light-mode .btn-telegram { background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; border-color: transparent; }
+    body.light-mode .btn-danger { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+    body.light-mode .theme-card { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    body.light-mode .theme-card strong { color: #0f172a; }
+    body.light-mode .theme-card small { color: #475569; }
+    body.light-mode .preview-panel { background: #e2e8f0; }
+    body.light-mode .preview-cta-card { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+    body.light-mode .mobile-bottom-nav { background: #ffffff; border-top-color: #cbd5e1; }
+    body.light-mode .mnav-btn { color: #475569; }
+    body.light-mode .mnav-btn.active { background: #0b132b; color: #fde68a; }
+    body.light-mode .pin-overlay { background: #f1f5f9; }
+    body.light-mode .pin-card { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+    body.light-mode .modal-box { background: #ffffff; color: #0f172a; }
 
     /* ================= POSTER DESIGN (LUXURY 1080PX HD FOR TELEGRAM) ================= */
     .poster {
@@ -3444,19 +3455,19 @@
     }
 
     function initAdminColorMode() {
-      const saved = localStorage.getItem('island_ui_mode') || 'light';
-      const isDark = saved === 'dark';
-      document.body.classList.toggle('dark-mode', isDark);
+      const saved = localStorage.getItem('island_ui_mode_v2') || 'dark';
+      const isLight = saved === 'light';
+      document.body.classList.toggle('light-mode', isLight);
       const btn = document.getElementById('adminModeBtn');
-      if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+      if (btn) btn.textContent = isLight ? '🌙' : '☀️';
     }
 
     function toggleAdminColorMode() {
-      const isDark = !document.body.classList.contains('dark-mode');
-      document.body.classList.toggle('dark-mode', isDark);
-      localStorage.setItem('island_ui_mode', isDark ? 'dark' : 'light');
+      const isLight = !document.body.classList.contains('light-mode');
+      document.body.classList.toggle('light-mode', isLight);
+      localStorage.setItem('island_ui_mode_v2', isLight ? 'light' : 'dark');
       const btn = document.getElementById('adminModeBtn');
-      if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+      if (btn) btn.textContent = isLight ? '🌙' : '☀️';
     }
 
     initAdminColorMode();
