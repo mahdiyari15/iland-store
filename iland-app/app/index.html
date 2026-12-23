@@ -1512,13 +1512,15 @@
       }, 450);
     }
 
-    // Direct to WhatsApp (09125203747)
-    function sendViaWhatsApp() {
+    // Direct to WhatsApp (09125203747) + auto-download invoice PNG to gallery
+    async function sendViaWhatsApp() {
       if (!ensureCustomerName()) return;
+      showToast('عکس فاکتور ذخیره شد — در حال باز کردن واتساپ...');
+      await saveInvoiceImageToPhone();
       const txt = buildInvoicePlainText();
-      let phone = (catalogData?.shop?.phone2 || '09125203747').replace(/[^\d]/g, '');
-      if (phone.startsWith('0')) phone = '98' + phone.slice(1);
-      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(txt)}`, '_blank');
+      setTimeout(() => {
+        window.location.href = `https://wa.me/989125203747?text=${encodeURIComponent(txt)}`;
+      }, 450);
     }
 
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredCustPrompt = e; });
