@@ -4,16 +4,17 @@
     "subtitle": "آدرس : تهران، نازی‌آباد، خیابان گودرزی، روبروی پارک 17 شهریور نبش  کوچه لعل رحمتی پلاک 225    تلفن : 02155521975",
     "address": "تهران، نازی‌آباد، خیابان گودرزی، روبروی پارک 17 شهریور نبش  کوچه لعل رحمتی پلاک 225",
     "note": "**قیمت‌ها به صورت روزانه در کانال به‌روزرسانی می‌شود **",
-    "phone1": "02155521975",
-    "phone2": "09903203747",
-    "phone3": "09123834895",
-    "telegram": "mo36li21",
+    "phone1": "09903203747",
+    "phone2": "09123834895",
+    "phone3": "02155521975",
+    "telegram": "island123",
     "rubika": "dokhaniat_island",
     "rubikaAdmin1": "Island_King",
     "rubikaAdmin2": "davbhah",
     "instagram": "",
     "customDate": "",
-    "mapUrl": "https://maps.app.goo.gl/7PMs9q1UAqsBW5i96?g_st=ac"
+    "mapUrl": "https://maps.app.goo.gl/7PMs9q1UAqsBW5i96?g_st=ac",
+    "telegramChannel": "Dokhaniat_Island"
   },
   "options": {
     "theme": "ruby",
@@ -818,5 +819,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-23T12:34:35.774Z"
+  "_updatedAt": "2026-12-23T13:47:56.857Z"
 }

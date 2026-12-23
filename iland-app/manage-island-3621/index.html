@@ -16,19 +16,19 @@
   <script src="../vendor/qrcode.min.js"></script>
   <style>
     :root {
-      --ui-bg: #0b1120;
-      --ui-panel: #131c31;
-      --ui-card: #1e293b;
-      --ui-border: #334155;
-      --ui-text: #f8fafc;
-      --ui-muted: #94a3b8;
-      --ui-accent: #f59e0b;
-      --ui-accent-2: #d97706;
-      --ui-success: #10b981;
-      --ui-danger: #ef4444;
-      --ui-info: #0ea5e9;
-      --radius: 14px;
-      --bottom-nav-h: 66px;
+      --ui-bg: #f4f6f9;
+      --ui-panel: #ffffff;
+      --ui-card: #f8fafc;
+      --ui-border: #e2e8f0;
+      --ui-text: #0f172a;
+      --ui-muted: #64748b;
+      --ui-accent: #0f172a;
+      --ui-accent-2: #1e293b;
+      --ui-success: #0f172a;
+      --ui-danger: #dc2626;
+      --ui-info: #334155;
+      --radius: 12px;
+      --bottom-nav-h: 64px;
     }
 
     * {
@@ -51,19 +51,20 @@
       letter-spacing: 0 !important;
     }
 
-    /* ================= TOP BAR ================= */
+    /* ================= TOP BAR (ZERO OVERLAP ON MOBILE) ================= */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(11, 17, 32, 0.94);
-      backdrop-filter: blur(12px);
+      background: #ffffff;
       border-bottom: 1px solid var(--ui-border);
       padding: 10px 14px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
     .brand-title {
@@ -74,14 +75,13 @@
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       overflow: hidden;
-      border: 1.5px solid #d4af37;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+      border: 1.5px solid var(--ui-border);
       flex-shrink: 0;
-      background: #0b132b;
+      background: #0f172a;
     }
 
     .brand-logo img {
@@ -95,73 +95,86 @@
       margin: 0;
       font-size: 15px;
       font-weight: 900;
+      color: #0f172a;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .brand-title span {
       font-size: 11px;
-      color: #34d399;
+      color: #059669;
       display: block;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    /* ================= BUTTONS ================= */
+    @media (max-width: 640px) {
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .topbar-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        width: 100%;
+      }
+      .topbar-actions .btn {
+        width: 100%;
+        padding: 7px 6px;
+        font-size: 11.5px;
+      }
+    }
+
+    /* ================= COHESIVE BUTTONS ================= */
     .btn {
-      border: 1px solid transparent;
-      border-radius: 11px;
-      padding: 9px 14px;
-      font-size: 13px;
+      border: 1px solid var(--ui-border);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.15s ease;
-      background: var(--ui-card);
-      color: var(--ui-text);
+      background: #f1f5f9;
+      color: #0f172a;
       white-space: nowrap;
-      min-height: 40px;
+      min-height: 38px;
     }
 
-    .btn:active { transform: scale(0.97); }
+    .btn:active { transform: scale(0.98); }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #0b1120;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+    .btn-primary, .btn-success {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
     }
 
     .btn-telegram {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
-    }
-
-    .btn-success {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
+      background: #b45309;
+      color: #ffffff;
+      border-color: #b45309;
     }
 
     .btn-outline {
-      background: rgba(30, 41, 59, 0.65);
-      border-color: var(--ui-border);
-      color: var(--ui-text);
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #0f172a;
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      border-color: rgba(239, 68, 68, 0.38);
-      color: #fca5a5;
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #dc2626;
     }
 
     .btn-sm {
@@ -239,8 +252,8 @@
     .section-box h3 {
       margin: 0 0 11px;
       font-size: 13.5px;
-      font-weight: 800;
-      color: #fde68a;
+      font-weight: 900;
+      color: #0f172a;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -272,10 +285,10 @@
 
     .input, select.input {
       width: 100%;
-      background: #0b1120;
-      border: 1.5px solid var(--ui-border);
-      color: var(--ui-text);
-      border-radius: 10px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #0f172a;
+      border-radius: 9px;
       padding: 9px 11px;
       font-size: 14px;
       min-height: 42px;
@@ -284,7 +297,7 @@
     }
 
     .input:focus {
-      border-color: var(--ui-accent);
+      border-color: #0f172a;
     }
 
     .input-price {
@@ -307,9 +320,9 @@
     .page-pill {
       padding: 8px 13px;
       border-radius: 10px;
-      border: 1.5px solid var(--ui-border);
-      background: #0b1120;
-      color: var(--ui-muted);
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
@@ -318,9 +331,9 @@
     }
 
     .page-pill.active {
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #0b1120;
-      border-color: transparent;
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
     }
 
     /* Search & Quick Tools */
@@ -332,16 +345,16 @@
 
     /* Category Editor */
     .cat-editor {
-      background: rgba(11, 17, 32, 0.72);
-      border: 1.5px solid var(--ui-border);
-      border-radius: 13px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
       margin-bottom: 11px;
       overflow: hidden;
     }
 
     .cat-editor-header {
       padding: 10px 10px;
-      background: rgba(30, 41, 59, 0.9);
+      background: #f1f5f9;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -352,8 +365,8 @@
     .cat-title-input {
       background: transparent;
       border: 1px solid transparent;
-      color: #fff;
-      font-weight: 800;
+      color: #0f172a;
+      font-weight: 900;
       font-size: 14px;
       padding: 4px 6px;
       border-radius: 7px;
@@ -362,16 +375,16 @@
     }
 
     .cat-title-input:focus {
-      background: #0b1120;
-      border-color: var(--ui-accent);
+      background: #ffffff;
+      border-color: #0f172a;
       outline: none;
     }
 
     .cat-badge-input {
       width: 60px;
-      background: rgba(11, 17, 32, 0.8);
-      border: 1px solid var(--ui-border);
-      color: #fde68a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #475569;
       font-size: 11px;
       font-weight: 800;
       padding: 4px 5px;
@@ -397,19 +410,19 @@
       grid-template-columns: 1fr 94px 30px 30px 30px 24px;
       gap: 4px;
       align-items: center;
-      background: rgba(30, 41, 59, 0.85);
+      background: #f8fafc;
       padding: 6px;
       border-radius: 10px;
-      border: 1px solid rgba(51, 65, 85, 0.8);
+      border: 1px solid #e2e8f0;
     }
 
     .photo-btn {
       width: 30px;
       height: 40px;
       border-radius: 8px;
-      border: 1px solid var(--ui-border);
-      background: rgba(15, 23, 42, 0.7);
-      color: #94a3b8;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #64748b;
       cursor: pointer;
       font-size: 13px;
       display: flex;
@@ -419,24 +432,15 @@
       overflow: hidden;
     }
 
-    .photo-btn.has-img {
-      border-color: #38bdf8;
-      padding: 1px;
-    }
-
-    .photo-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 6px;
-    }
+    .photo-btn.has-img { border-color: #0f172a; padding: 1px; }
+    .photo-btn img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
 
     .hot-toggle {
-      width: 32px;
+      width: 30px;
       height: 40px;
       border-radius: 8px;
-      border: 1px solid var(--ui-border);
-      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
       color: #64748b;
       cursor: pointer;
       font-size: 14px;
@@ -448,8 +452,8 @@
     }
 
     .hot-toggle.active {
-      background: rgba(249, 115, 22, 0.22);
-      border-color: #f97316;
+      background: #fffbeb;
+      border-color: #b45309;
       filter: none;
     }
 
@@ -458,7 +462,7 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: linear-gradient(145deg, #080f20, #132245);
+      background: #f4f6f9;
       display: none;
       align-items: center;
       justify-content: center;
@@ -468,12 +472,12 @@
     .pin-card {
       width: 100%;
       max-width: 360px;
-      background: rgba(19, 28, 49, 0.96);
-      border: 2px solid #d4af37;
-      border-radius: 22px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 20px;
       padding: 26px 20px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
     }
 
     .item-row-edit.unavailable {
@@ -482,12 +486,12 @@
     }
 
     .item-row-edit input {
-      background: #0b1120;
-      border: 1.5px solid #334155;
-      color: #f8fafc;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
       border-radius: 8px;
       padding: 8px 8px;
-      font-size: 14px;
+      font-size: 13.5px;
       min-height: 40px;
       width: 100%;
     }
@@ -636,20 +640,20 @@
       left: 0;
       right: 0;
       height: var(--bottom-nav-h);
-      background: rgba(11, 17, 32, 0.97);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--ui-border);
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
       z-index: 80;
       padding: 6px 8px;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
     }
 
     .mnav-btn {
       border: none;
       background: transparent;
-      color: var(--ui-muted);
-      border-radius: 11px;
+      color: #64748b;
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -660,14 +664,11 @@
       cursor: pointer;
     }
 
-    .mnav-btn .mnav-ico {
-      font-size: 19px;
-      line-height: 1;
-    }
+    .mnav-btn .mnav-ico { font-size: 19px; line-height: 1; }
 
     .mnav-btn.active {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
+      background: #0f172a;
+      color: #ffffff;
     }
 
     /* ================= POSTER DESIGN (LUXURY 1080PX HD FOR TELEGRAM) ================= */
@@ -1547,8 +1548,12 @@
                 <input type="tel" class="input input-price" id="shopPhone3" placeholder="شماره مغازه" oninput="updateShop('phone3', this.value)" />
               </div>
               <div class="form-group">
-                <label>تلگرام (آیدی)</label>
-                <input type="text" class="input input-price" id="shopTelegram" placeholder="mo36li21" oninput="updateShop('telegram', this.value)" />
+                <label>تلگرام پی‌وی صاحب مغازه (سفارش)</label>
+                <input type="text" class="input input-price" id="shopTelegram" placeholder="island123" oninput="updateShop('telegram', this.value)" />
+              </div>
+              <div class="form-group">
+                <label>کانال تلگرام (برای پوستر لیست روز)</label>
+                <input type="text" class="input input-price" id="shopTelegramChannel" placeholder="Dokhaniat_Island" oninput="updateShop('telegramChannel', this.value)" />
               </div>
               <div class="form-group">
                 <label>کانال روبیکا</label>
@@ -1956,7 +1961,8 @@
           phone1: '09903203747',
           phone2: '09125203747',
           phone3: '09123834895',
-          telegram: 'mo36li21',
+          telegram: 'island123',
+          telegramChannel: 'Dokhaniat_Island',
           rubika: 'dokhaniat_island',
           rubikaAdmin1: 'Island_King',
           rubikaAdmin2: 'davbhah',
@@ -2312,9 +2318,9 @@
         const ico = isMob(state.shop.phone3) ? '📱' : '☎️';
         contacts.push(`<span class="contact-chip contact-chip-col"><span dir="ltr">${ico} ${escapeHTML(state.shop.phone3.trim())}</span><span class="contact-chip-sub">مغازه</span></span>`);
       }
-      if (state.shop.telegram?.trim()) {
-        const tg = state.shop.telegram.replace(/^@/, '').trim();
-        contacts.push(`<span class="contact-chip">${TG_SVG} <span dir="ltr">@${escapeHTML(tg)}</span></span>`);
+      const tgCh = (state.shop.telegramChannel || 'Dokhaniat_Island').replace(/^@/, '').trim();
+      if (tgCh) {
+        contacts.push(`<span class="contact-chip">${TG_SVG} <span dir="ltr">t.me/${escapeHTML(tgCh)}</span></span>`);
       }
       if (state.shop.rubika?.trim()) {
         const rb = state.shop.rubika.replace(/^@/, '').trim();
@@ -2352,11 +2358,12 @@
             </div>
 
             <div class="poster-footer">
-              <div>
-                ${state.shop.address ? `<div class="poster-address">📍 ${escapeHTML(state.shop.address)}</div>` : ''}
+              <div style="width:100%;">
+                ${state.shop.address ? `<div class="poster-address">📍 آدرس: ${escapeHTML(state.shop.address)}</div>` : ''}
                 ${state.shop.note ? `<div class="poster-note">${escapeHTML(state.shop.note)}</div>` : ''}
               </div>
-              <div class="poster-contacts">
+              <div class="poster-contacts" style="width:100%; border-top:1px solid rgba(255,255,255,0.16); padding-top:10px;">
+                <span style="font-size:13.5px; font-weight:900; margin-left:4px;">تلفن و کانال‌ها:</span>
                 ${contacts.join('')}
               </div>
             </div>
@@ -2512,6 +2519,8 @@
       const ph3 = document.getElementById('shopPhone3');
       if (ph3) ph3.value = state.shop.phone3 || '';
       document.getElementById('shopTelegram').value = state.shop.telegram || '';
+      const tgChEl = document.getElementById('shopTelegramChannel');
+      if (tgChEl) tgChEl.value = state.shop.telegramChannel || 'Dokhaniat_Island';
       const rbEl = document.getElementById('shopRubika');
       if (rbEl) rbEl.value = state.shop.rubika || '';
       const rb1 = document.getElementById('shopRubikaAdmin1');
