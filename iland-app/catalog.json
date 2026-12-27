@@ -24,7 +24,7 @@
     "density": "normal",
     "currencyLabel": "قیمت‌ها به تومان (باکسی / عمده)"
   },
-  "activePageId": "page_2",
+  "activePageId": "page_1",
   "pages": [
     {
       "id": "page_1",
@@ -119,6 +119,12 @@
               "id": "id_xonqpal",
               "name": "وینستون قرمز عقابی",
               "price": 1560000,
+              "available": true
+            },
+            {
+              "id": "id_083vznc",
+              "name": "وینستون رد",
+              "price": 1680000,
               "available": true
             }
           ]
@@ -855,5 +861,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-27T16:10:29.655Z"
+  "_updatedAt": "2026-12-27T16:12:10.239Z"
 }
