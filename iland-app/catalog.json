@@ -17,14 +17,14 @@
     "telegramChannel": "Dokhaniat_Island"
   },
   "options": {
-    "theme": "coffee",
+    "theme": "clean",
     "priceMode": "full",
     "persianDigits": true,
     "unavailText": "—",
     "density": "normal",
     "currencyLabel": "قیمت‌ها به تومان (باکسی / عمده)"
   },
-  "activePageId": "page_1",
+  "activePageId": "page_2",
   "pages": [
     {
       "id": "page_1",
@@ -497,6 +497,24 @@
               "name": "فروردین",
               "price": 510000,
               "available": true
+            },
+            {
+              "id": "id_ioyftum",
+              "name": "بهمن لایت قدیم",
+              "price": 960000,
+              "available": true
+            },
+            {
+              "id": "id_njnje0o",
+              "name": "بهمن اولترا قدیم ",
+              "price": 960000,
+              "available": true
+            },
+            {
+              "id": "id_w3h1y7y",
+              "name": "هما",
+              "price": 580000,
+              "available": true
             }
           ]
         },
@@ -580,6 +598,24 @@
             {
               "id": "id_pptswim",
               "name": "کاوالو نکسوس",
+              "price": 760000,
+              "available": true
+            },
+            {
+              "id": "id_hls7h9p",
+              "name": "کاوالو برونو",
+              "price": 1050000,
+              "available": true
+            },
+            {
+              "id": "id_s3jnkbn",
+              "name": "کاوالو آیرو ",
+              "price": 850000,
+              "available": true
+            },
+            {
+              "id": "id_d4c4wgc",
+              "name": "کاوالو مگنت",
               "price": 760000,
               "available": true
             }
@@ -811,13 +847,13 @@
             {
               "id": "id_1ai57si",
               "name": "تخمه کدو گوشتی",
-              "price": 0,
-              "available": false
+              "price": 630000,
+              "available": true
             }
           ]
         }
       ]
     }
   ],
-  "_updatedAt": "2026-12-25T14:40:14.635Z"
+  "_updatedAt": "2026-12-27T16:10:29.655Z"
 }
