@@ -75,13 +75,13 @@
             },
             {
               "id": "id_9pzmvno",
-              "name": "وینستون ایکس‌اس الترا",
+              "name": "وینستون ایکس‌اس نانو الترا",
               "price": 1495000,
               "available": true
             },
             {
               "id": "id_lwste1o",
-              "name": "وینستون ایکس‌اس لایت",
+              "name": "وینستون ایکس‌اس نانو لایت",
               "price": 1665000,
               "available": true
             },
@@ -125,6 +125,31 @@
               "id": "id_083vznc",
               "name": "وینستون رد",
               "price": 1680000,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "id_k0gkhzr",
+          "title": "مگنا ",
+          "badge": "",
+          "items": [
+            {
+              "id": "id_opx3on5",
+              "name": "مگنا اولترا ",
+              "price": 880000,
+              "available": true
+            },
+            {
+              "id": "id_7wq9j9j",
+              "name": "مگنا لایت ",
+              "price": 1300000,
+              "available": true
+            },
+            {
+              "id": "id_pmnazgq",
+              "name": "مگنا قرمز ",
+              "price": 1480000,
               "available": true
             }
           ]
@@ -861,5 +886,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-27T18:17:26.677Z"
+  "_updatedAt": "2026-12-28T10:56:55.585Z"
 }
