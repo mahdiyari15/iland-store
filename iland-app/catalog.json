@@ -24,7 +24,7 @@
     "density": "normal",
     "currencyLabel": "قیمت‌ها به تومان (باکسی / عمده)"
   },
-  "activePageId": "page_1",
+  "activePageId": "page_2",
   "pages": [
     {
       "id": "page_1",
@@ -853,6 +853,67 @@
               "available": true
             }
           ]
+        },
+        {
+          "id": "id_9escwmp",
+          "title": "بلیک ",
+          "badge": "BAT",
+          "items": [
+            {
+              "id": "id_atgop1v",
+              "name": "بلیک دمی آبی ",
+              "price": 660000,
+              "available": true
+            },
+            {
+              "id": "id_hylmv56",
+              "name": "بلیک دمی نقره‌ای ",
+              "price": 660000,
+              "available": true
+            },
+            {
+              "id": "id_3q6ocfl",
+              "name": "بلیک اسلیم آبی ",
+              "price": 650000,
+              "available": true
+            },
+            {
+              "id": "id_bi8sunw",
+              "name": "بلیک اسلیم نقره‌ای ",
+              "price": 650000,
+              "available": true
+            },
+            {
+              "id": "id_7a1us5s",
+              "name": "بلیک کینگ",
+              "price": 750000,
+              "available": true
+            },
+            {
+              "id": "id_1359qzt",
+              "name": "بلیک نانو سفید ",
+              "price": 650000,
+              "available": true
+            },
+            {
+              "id": "id_a6955ik",
+              "name": "بلیک نانو مشکی ",
+              "price": 650000,
+              "available": true
+            },
+            {
+              "id": "id_68qwtge",
+              "name": "بلیک بی پاپ",
+              "price": 1100000,
+              "available": true
+            },
+            {
+              "id": "id_um2x03e",
+              "name": "بلیک تراپی پاپ",
+              "price": 1100000,
+              "available": true
+            }
+          ]
         }
       ]
     },
@@ -1021,5 +1082,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-29T14:29:16.933Z"
+  "_updatedAt": "2026-12-29T14:35:32.884Z"
 }
