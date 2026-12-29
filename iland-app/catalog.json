@@ -326,32 +326,14 @@
             },
             {
               "id": "id_x34hlh5",
-              "name": "کنت لایت قرمز",
+              "name": "کنت قرمز",
               "price": 1000000,
               "available": true
             },
             {
               "id": "id_6bqle2y",
-              "name": "کنت ۸ آبی",
+              "name": "کنت ۸ ",
               "price": 1180000,
-              "available": true
-            },
-            {
-              "id": "id_qwku1xh",
-              "name": "کنت اچ‌دی ۱",
-              "price": 1130000,
-              "available": true
-            },
-            {
-              "id": "id_2errvkn",
-              "name": "کنت اچ‌دی ۴",
-              "price": 1220000,
-              "available": true
-            },
-            {
-              "id": "id_1ndpbc1",
-              "name": "کنت اچ‌دی ۶",
-              "price": 1290000,
               "available": true
             },
             {
@@ -412,6 +394,78 @@
               "id": "id_gj4yte1",
               "name": "کنت ویوا ۶",
               "price": 960000,
+              "available": true
+            },
+            {
+              "id": "id_wxtc7dx",
+              "name": "کنت اچ دی 1",
+              "price": 1300000,
+              "available": true
+            },
+            {
+              "id": "id_cvh1jx7",
+              "name": "کنت اچ دی 4",
+              "price": 1300000,
+              "available": true
+            },
+            {
+              "id": "id_u3elr2a",
+              "name": "کنت اچ دی 6",
+              "price": 1300000,
+              "available": true
+            },
+            {
+              "id": "id_5r7i3in",
+              "name": "کنت دمی سوییچ",
+              "price": 1750000,
+              "available": true
+            },
+            {
+              "id": "id_w5ngjsq",
+              "name": "کنت پلاس 4",
+              "price": 1300000,
+              "available": true
+            },
+            {
+              "id": "id_yvlle30",
+              "name": "کنت پلاس 6",
+              "price": 1300000,
+              "available": true
+            },
+            {
+              "id": "id_ztmbntx",
+              "name": "کنت پلاس 8",
+              "price": 1300000,
+              "available": true
+            },
+            {
+              "id": "id_91a1txn",
+              "name": "کنت سری اس نقره‌ای ",
+              "price": 1400000,
+              "available": true
+            },
+            {
+              "id": "id_bfohn5j",
+              "name": "کنت سری اس ابی",
+              "price": 1400000,
+              "available": true
+            },
+            {
+              "id": "id_ianl5yh",
+              "name": "کنت سری اس کلیک",
+              "price": 1400000,
+              "available": true
+            },
+            {
+              "id": "id_ku2flr8",
+              "name": "هریسون هندوانه ",
+              "price": 930000,
+              "available": true
+            },
+            {
+              "id": "id_4bq922y",
+              "name": "هریسون وانیل ",
+              "price": 930000,
               "available": true
             }
           ]
@@ -942,5 +996,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-29T13:52:47.570Z"
+  "_updatedAt": "2026-12-29T14:06:43.857Z"
 }
