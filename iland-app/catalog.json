@@ -550,8 +550,20 @@
             },
             {
               "id": "id_sv4cu1a",
-              "name": "پالمال ",
+              "name": "پالمال جی بی نقره ای ",
               "price": 630000,
+              "available": true
+            },
+            {
+              "id": "id_ayflgwu",
+              "name": "پالمال نانو آبی ",
+              "price": 800000,
+              "available": true
+            },
+            {
+              "id": "id_zlwczr8",
+              "name": "پالمال نانو نقره‌ای ",
+              "price": 800000,
               "available": true
             }
           ]
@@ -1009,5 +1021,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-29T14:27:12.364Z"
+  "_updatedAt": "2026-12-29T14:29:16.933Z"
 }
