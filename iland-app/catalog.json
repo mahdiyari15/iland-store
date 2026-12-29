@@ -259,6 +259,61 @@
           ]
         },
         {
+          "id": "id_p6o6fuy",
+          "title": "اونیکس ",
+          "badge": "JTI",
+          "items": [
+            {
+              "id": "id_r4uld31",
+              "name": "اونیکس طلایی ",
+              "price": 670000,
+              "available": true
+            },
+            {
+              "id": "id_gubdzdv",
+              "name": "اونیکس نقره ای ",
+              "price": 670000,
+              "available": true
+            },
+            {
+              "id": "id_j5deubd",
+              "name": "اونیکس بلند طلایی ",
+              "price": 700000,
+              "available": true
+            },
+            {
+              "id": "id_hxssg6i",
+              "name": "اونیکس بلند نقره ای ",
+              "price": 740000,
+              "available": true
+            },
+            {
+              "id": "id_4tq4pib",
+              "name": "اونیکس کوتاه طلایی ",
+              "price": 700000,
+              "available": true
+            },
+            {
+              "id": "id_t2ytf7b",
+              "name": "اونیکس کوتاه نقره ای ",
+              "price": 740000,
+              "available": true
+            },
+            {
+              "id": "id_yccp886",
+              "name": "اونیکس کامپکت طلایی ",
+              "price": 670000,
+              "available": true
+            },
+            {
+              "id": "id_z2h6xmv",
+              "name": "اونیکس کامپکت نقره ای ",
+              "price": 670000,
+              "available": true
+            }
+          ]
+        },
+        {
           "id": "id_ctst8fk",
           "title": "کنت",
           "badge": "BAT",
@@ -430,61 +485,6 @@
               "id": "id_zcn9hgp",
               "name": "بلیک دمی جور",
               "price": 630000,
-              "available": true
-            }
-          ]
-        },
-        {
-          "id": "id_p6o6fuy",
-          "title": "اونیکس ",
-          "badge": "JTI",
-          "items": [
-            {
-              "id": "id_r4uld31",
-              "name": "اونیکس طلایی ",
-              "price": 670000,
-              "available": true
-            },
-            {
-              "id": "id_gubdzdv",
-              "name": "اونیکس نقره ای ",
-              "price": 670000,
-              "available": true
-            },
-            {
-              "id": "id_j5deubd",
-              "name": "اونیکس بلند طلایی ",
-              "price": 700000,
-              "available": true
-            },
-            {
-              "id": "id_hxssg6i",
-              "name": "اونیکس بلند نقره ای ",
-              "price": 740000,
-              "available": true
-            },
-            {
-              "id": "id_4tq4pib",
-              "name": "اونیکس کوتاه طلایی ",
-              "price": 700000,
-              "available": true
-            },
-            {
-              "id": "id_t2ytf7b",
-              "name": "اونیکس کوتاه نقره ای ",
-              "price": 740000,
-              "available": true
-            },
-            {
-              "id": "id_yccp886",
-              "name": "اونیکس کامپکت طلایی ",
-              "price": 670000,
-              "available": true
-            },
-            {
-              "id": "id_z2h6xmv",
-              "name": "اونیکس کامپکت نقره ای ",
-              "price": 670000,
               "available": true
             }
           ]
@@ -942,5 +942,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-29T13:52:19.429Z"
+  "_updatedAt": "2026-12-29T13:52:47.570Z"
 }
