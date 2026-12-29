@@ -576,110 +576,179 @@
       "cols": 3,
       "categories": [
         {
-          "id": "id_tjf9a1d",
-          "title": "بهمن، زیکا و فروردین",
-          "badge": "ITC",
+          "id": "id_9escwmp",
+          "title": "بلیک ",
+          "badge": "BAT",
           "items": [
             {
-              "id": "id_za2cpsi",
-              "name": "بهمن کوچک ۲۵ تایی",
-              "price": 1160000,
-              "available": true
-            },
-            {
-              "id": "id_0rxh9b8",
-              "name": "بهمن کوچک ۱۰ تایی",
-              "price": 480000,
-              "available": true
-            },
-            {
-              "id": "id_xer26bq",
-              "name": "بهمن لایت",
-              "price": 610000,
-              "available": true
-            },
-            {
-              "id": "id_p06bd9g",
-              "name": "بهمن الترا",
-              "price": 610000,
-              "available": true
-            },
-            {
-              "id": "id_9c8rm8r",
-              "name": "بهمن بلند",
-              "price": 585000,
-              "available": true
-            },
-            {
-              "id": "id_al0ai0e",
-              "name": "بهمن هارد قرمز",
-              "price": 615000,
-              "available": true
-            },
-            {
-              "id": "id_d29jmpr",
-              "name": "بهمن سافت",
-              "price": 585000,
-              "available": true
-            },
-            {
-              "id": "id_i0m2ubw",
-              "name": "بهمن نانو مشکی",
-              "price": 610000,
-              "available": true
-            },
-            {
-              "id": "id_zaerbn2",
-              "name": "بهمن نانو نقره‌ای",
-              "price": 590000,
-              "available": true
-            },
-            {
-              "id": "id_6zxyzya",
-              "name": "بهمن نانو سفید",
-              "price": 590000,
-              "available": true
-            },
-            {
-              "id": "id_uofw4t4",
-              "name": "بهمن اسلیم آبی",
+              "id": "id_atgop1v",
+              "name": "بلیک دمی آبی ",
               "price": 660000,
               "available": true
             },
             {
-              "id": "id_a2idjme",
-              "name": "بهمن کتابی قرمز",
-              "price": 740000,
+              "id": "id_hylmv56",
+              "name": "بلیک دمی نقره‌ای ",
+              "price": 660000,
               "available": true
             },
             {
-              "id": "id_5rzm8qp",
-              "name": "زیکا قرمز",
-              "price": 415000,
+              "id": "id_3q6ocfl",
+              "name": "بلیک اسلیم آبی ",
+              "price": 650000,
               "available": true
             },
             {
-              "id": "id_fdn28ps",
-              "name": "فروردین",
-              "price": 510000,
+              "id": "id_bi8sunw",
+              "name": "بلیک اسلیم نقره‌ای ",
+              "price": 650000,
               "available": true
             },
             {
-              "id": "id_ioyftum",
-              "name": "بهمن لایت قدیم",
-              "price": 960000,
+              "id": "id_7a1us5s",
+              "name": "بلیک کینگ",
+              "price": 750000,
               "available": true
             },
             {
-              "id": "id_njnje0o",
-              "name": "بهمن اولترا قدیم ",
-              "price": 960000,
+              "id": "id_1359qzt",
+              "name": "بلیک نانو سفید ",
+              "price": 650000,
               "available": true
             },
             {
-              "id": "id_w3h1y7y",
-              "name": "هما",
-              "price": 580000,
+              "id": "id_a6955ik",
+              "name": "بلیک نانو مشکی ",
+              "price": 650000,
+              "available": true
+            },
+            {
+              "id": "id_68qwtge",
+              "name": "بلیک بی پاپ",
+              "price": 1100000,
+              "available": true
+            },
+            {
+              "id": "id_um2x03e",
+              "name": "بلیک تراپی پاپ",
+              "price": 1100000,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "id_66bsemu",
+          "title": "اسکار ",
+          "badge": "",
+          "items": [
+            {
+              "id": "id_jydazcc",
+              "name": "اسکار نقره‌ای ",
+              "price": 1030000,
+              "available": true
+            },
+            {
+              "id": "id_ehcxupm",
+              "name": "اسکار مشکی ",
+              "price": 100000,
+              "available": true
+            },
+            {
+              "id": "id_6kx3c97",
+              "name": "اسکار نانو سفغ",
+              "price": 100000,
+              "available": true
+            },
+            {
+              "id": "id_bi87bzi",
+              "name": "اسکار اسلیم ",
+              "price": 950000,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "id_7meuuga",
+          "title": "بیستون ",
+          "badge": "QME",
+          "items": [
+            {
+              "id": "id_qdmhd4d",
+              "name": "بیستون قرمز ",
+              "price": 790000,
+              "available": true
+            },
+            {
+              "id": "id_wix30wb",
+              "name": "بیستون سفید ",
+              "price": 790000,
+              "available": true
+            },
+            {
+              "id": "id_00cdr3v",
+              "name": "بیستون نانو سفید ",
+              "price": 630000,
+              "available": true
+            },
+            {
+              "id": "id_sshqn0g",
+              "name": "بیستون نانو نقره‌ای ",
+              "price": 630000,
+              "available": true
+            },
+            {
+              "id": "id_1qignsk",
+              "name": "بیستون اسلیم نقره‌ای ",
+              "price": 630000,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "id_vcbd6kq",
+          "title": "موند، بیستون و اسکار",
+          "badge": "GTI / QME",
+          "items": [
+            {
+              "id": "id_6vrci0w",
+              "name": "موند آبی",
+              "price": 695000,
+              "available": true
+            },
+            {
+              "id": "id_qtscb9h",
+              "name": "موند مشکی",
+              "price": 685000,
+              "available": true
+            },
+            {
+              "id": "id_bzjwidz",
+              "name": "موند تاچ آبی",
+              "price": 690000,
+              "available": true
+            },
+            {
+              "id": "id_jyevffb",
+              "name": "موند تاچ سفید",
+              "price": 680000,
+              "available": true
+            },
+            {
+              "id": "id_qyfqmgy",
+              "name": "موند تاچ مشکی",
+              "price": 700000,
+              "available": true
+            },
+            {
+              "id": "id_jkmfp8c",
+              "name": "موند نانو سفید ",
+              "price": 680000,
+              "available": true
+            },
+            {
+              "id": "id_dp8rrk6",
+              "name": "موند اسلیم مشکی ",
+              "price": 680000,
               "available": true
             }
           ]
@@ -788,129 +857,110 @@
           ]
         },
         {
-          "id": "id_vcbd6kq",
-          "title": "موند، بیستون و اسکار",
-          "badge": "GTI / QME",
+          "id": "id_tjf9a1d",
+          "title": "بهمن، زیکا و فروردین",
+          "badge": "ITC",
           "items": [
             {
-              "id": "id_6vrci0w",
-              "name": "موند آبی",
-              "price": 695000,
+              "id": "id_za2cpsi",
+              "name": "بهمن کوچک ۲۵ تایی",
+              "price": 1160000,
               "available": true
             },
             {
-              "id": "id_qtscb9h",
-              "name": "موند مشکی",
-              "price": 685000,
+              "id": "id_0rxh9b8",
+              "name": "بهمن کوچک ۱۰ تایی",
+              "price": 480000,
               "available": true
             },
             {
-              "id": "id_bzjwidz",
-              "name": "موند تاچ آبی",
-              "price": 690000,
+              "id": "id_xer26bq",
+              "name": "بهمن لایت",
+              "price": 610000,
               "available": true
             },
             {
-              "id": "id_jyevffb",
-              "name": "موند تاچ سفید",
-              "price": 680000,
+              "id": "id_p06bd9g",
+              "name": "بهمن الترا",
+              "price": 610000,
               "available": true
             },
             {
-              "id": "id_qyfqmgy",
-              "name": "موند تاچ مشکی",
-              "price": 700000,
+              "id": "id_9c8rm8r",
+              "name": "بهمن بلند",
+              "price": 585000,
               "available": true
             },
             {
-              "id": "id_ockd0zu",
-              "name": "بیستون قرمز",
-              "price": 785000,
+              "id": "id_al0ai0e",
+              "name": "بهمن هارد قرمز",
+              "price": 615000,
               "available": true
             },
             {
-              "id": "id_eons0kw",
-              "name": "بیستون الترا",
-              "price": 785000,
+              "id": "id_d29jmpr",
+              "name": "بهمن سافت",
+              "price": 585000,
               "available": true
             },
             {
-              "id": "id_umv5tss",
-              "name": "بیستون اسلیم و نانو",
-              "price": 630000,
+              "id": "id_i0m2ubw",
+              "name": "بهمن نانو مشکی",
+              "price": 610000,
               "available": true
             },
             {
-              "id": "id_tr900bp",
-              "name": "اسکار مشکی",
-              "price": 970000,
+              "id": "id_zaerbn2",
+              "name": "بهمن نانو نقره‌ای",
+              "price": 590000,
               "available": true
             },
             {
-              "id": "id_ahvzppf",
-              "name": "اسکار نقره‌ای",
-              "price": 1030000,
+              "id": "id_6zxyzya",
+              "name": "بهمن نانو سفید",
+              "price": 590000,
               "available": true
-            }
-          ]
-        },
-        {
-          "id": "id_9escwmp",
-          "title": "بلیک ",
-          "badge": "BAT",
-          "items": [
+            },
             {
-              "id": "id_atgop1v",
-              "name": "بلیک دمی آبی ",
+              "id": "id_uofw4t4",
+              "name": "بهمن اسلیم آبی",
               "price": 660000,
               "available": true
             },
             {
-              "id": "id_hylmv56",
-              "name": "بلیک دمی نقره‌ای ",
-              "price": 660000,
+              "id": "id_a2idjme",
+              "name": "بهمن کتابی قرمز",
+              "price": 740000,
               "available": true
             },
             {
-              "id": "id_3q6ocfl",
-              "name": "بلیک اسلیم آبی ",
-              "price": 650000,
+              "id": "id_5rzm8qp",
+              "name": "زیکا قرمز",
+              "price": 415000,
               "available": true
             },
             {
-              "id": "id_bi8sunw",
-              "name": "بلیک اسلیم نقره‌ای ",
-              "price": 650000,
+              "id": "id_fdn28ps",
+              "name": "فروردین",
+              "price": 510000,
               "available": true
             },
             {
-              "id": "id_7a1us5s",
-              "name": "بلیک کینگ",
-              "price": 750000,
+              "id": "id_ioyftum",
+              "name": "بهمن لایت قدیم",
+              "price": 960000,
               "available": true
             },
             {
-              "id": "id_1359qzt",
-              "name": "بلیک نانو سفید ",
-              "price": 650000,
+              "id": "id_njnje0o",
+              "name": "بهمن اولترا قدیم ",
+              "price": 960000,
               "available": true
             },
             {
-              "id": "id_a6955ik",
-              "name": "بلیک نانو مشکی ",
-              "price": 650000,
-              "available": true
-            },
-            {
-              "id": "id_68qwtge",
-              "name": "بلیک بی پاپ",
-              "price": 1100000,
-              "available": true
-            },
-            {
-              "id": "id_um2x03e",
-              "name": "بلیک تراپی پاپ",
-              "price": 1100000,
+              "id": "id_w3h1y7y",
+              "name": "هما",
+              "price": 580000,
               "available": true
             }
           ]
@@ -1082,5 +1132,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-29T14:35:32.884Z"
+  "_updatedAt": "2026-12-29T15:13:35.254Z"
 }
