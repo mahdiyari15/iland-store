@@ -155,6 +155,55 @@
           ]
         },
         {
+          "id": "id_wdl9azh",
+          "title": "جی وان ",
+          "badge": "JTI",
+          "items": [
+            {
+              "id": "id_oqht7nk",
+              "name": "جی وان مشکی ",
+              "price": 900000,
+              "available": true
+            },
+            {
+              "id": "id_5a2r5ga",
+              "name": "جی وان نقره ای ",
+              "price": 850000,
+              "available": true
+            },
+            {
+              "id": "id_7gywvkj",
+              "name": "جی وان سفید ",
+              "price": 840000,
+              "available": true
+            },
+            {
+              "id": "id_hkj9yz6",
+              "name": "جی وان کامپکت ابی",
+              "price": 1070000,
+              "available": true
+            },
+            {
+              "id": "id_od1zf9b",
+              "name": "جی وان کامپکت نقره ای ",
+              "price": 850000,
+              "available": true
+            },
+            {
+              "id": "id_agc4bax",
+              "name": "جی وان کینگ آبی ",
+              "price": 800000,
+              "available": true
+            },
+            {
+              "id": "id_p918il4",
+              "name": "جی وان کینگ نقره‌ای ",
+              "price": 680000,
+              "available": true
+            }
+          ]
+        },
+        {
           "id": "id_7u2kdvq",
           "title": "کمل، اونیکس و جی‌وان",
           "badge": "JTI",
@@ -205,54 +254,6 @@
               "id": "id_j1mcb56",
               "name": "کمل سنسو نقره‌ای",
               "price": 850000,
-              "available": true
-            },
-            {
-              "id": "id_btuhj3m",
-              "name": "جی‌وان مشکی",
-              "price": 855000,
-              "available": true
-            },
-            {
-              "id": "id_bzvo9as",
-              "name": "جی‌وان نقره‌ای",
-              "price": 755000,
-              "available": true
-            },
-            {
-              "id": "id_8t6uvzu",
-              "name": "جی‌وان سفید",
-              "price": 720000,
-              "available": true
-            },
-            {
-              "id": "id_minfwzx",
-              "name": "مگنا الترا",
-              "price": 805000,
-              "available": true
-            },
-            {
-              "id": "id_f3unuo9",
-              "name": "اونیکس بلند طلایی",
-              "price": 690000,
-              "available": true
-            },
-            {
-              "id": "id_4tagp31",
-              "name": "اونیکس بلند نقره‌ای",
-              "price": 700000,
-              "available": true
-            },
-            {
-              "id": "id_07ku7q1",
-              "name": "اونیکس کوتاه طلایی",
-              "price": 670000,
-              "available": true
-            },
-            {
-              "id": "id_we2bvj5",
-              "name": "اونیکس کوتاه نقره‌ای",
-              "price": 680000,
               "available": true
             }
           ]
@@ -886,5 +887,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-28T10:56:55.585Z"
+  "_updatedAt": "2026-12-29T13:48:22.784Z"
 }
