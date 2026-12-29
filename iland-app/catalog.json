@@ -494,50 +494,63 @@
               "available": true
             },
             {
-              "id": "id_mfsnhfy",
-              "name": "مونتانا نانو مشکی",
-              "price": 800000,
-              "available": true
-            },
-            {
-              "id": "id_rwk0cqw",
-              "name": "مونتانا اسلیم طلایی",
-              "price": 850000,
-              "available": true
-            },
-            {
-              "id": "id_ok6zu36",
-              "name": "پال‌مال لایت آبی",
+              "id": "id_ibi9jbm",
+              "name": "مونتانا دمی طلایی ",
               "price": 820000,
               "available": true
             },
             {
-              "id": "id_ol7iio8",
-              "name": "پال‌مال جیبی آبی",
-              "price": 760000,
+              "id": "id_965xd76",
+              "name": "مونتانا قرمز",
+              "price": 800000,
               "available": true
             },
             {
-              "id": "id_xb4hw7w",
-              "name": "پال‌مال جیبی نقره‌ای",
-              "price": 720000,
+              "id": "id_nzilm0h",
+              "name": "مونتانا اسلیم طلایی ",
+              "price": 820000,
               "available": true
             },
             {
-              "id": "id_5y7ou9k",
-              "name": "بلیک کینگ",
-              "price": 710000,
+              "id": "id_kajegxd",
+              "name": "مونتانا اسلیم نقره‌ای ",
+              "price": 820000,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "id_cmxuz2x",
+          "title": "پالمال ",
+          "badge": "BAT",
+          "items": [
+            {
+              "id": "id_y6jzjwp",
+              "name": "پالمال آبی ",
+              "price": 850000,
               "available": true
             },
             {
-              "id": "id_qnfeory",
-              "name": "بلیک اسلیم جور",
-              "price": 570000,
+              "id": "id_h18zy8e",
+              "name": "پالمال نقره ای ",
+              "price": 850000,
               "available": true
             },
             {
-              "id": "id_zcn9hgp",
-              "name": "بلیک دمی جور",
+              "id": "id_kiueufs",
+              "name": "پالمال قرمز ",
+              "price": 800000,
+              "available": true
+            },
+            {
+              "id": "id_dqsvw69",
+              "name": "پالمال جی بی ابی",
+              "price": 800000,
+              "available": true
+            },
+            {
+              "id": "id_sv4cu1a",
+              "name": "پالمال ",
               "price": 630000,
               "available": true
             }
@@ -996,5 +1009,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-29T14:07:21.042Z"
+  "_updatedAt": "2026-12-29T14:27:12.364Z"
 }
