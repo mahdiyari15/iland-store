@@ -24,7 +24,7 @@
     "density": "normal",
     "currencyLabel": "قیمت‌ها به تومان (باکسی / عمده)"
   },
-  "activePageId": "page_2",
+  "activePageId": "page_1",
   "pages": [
     {
       "id": "page_1",
@@ -472,8 +472,8 @@
         },
         {
           "id": "id_zumnp0e",
-          "title": "مونتانا، پال‌مال و بلیک",
-          "badge": "BAT",
+          "title": "مونتانا",
+          "badge": "MONTANA",
           "items": [
             {
               "id": "id_3rm45rw",
@@ -522,7 +522,7 @@
         {
           "id": "id_cmxuz2x",
           "title": "پالمال ",
-          "badge": "BAT",
+          "badge": "",
           "items": [
             {
               "id": "id_y6jzjwp",
@@ -1132,5 +1132,5 @@
       ]
     }
   ],
-  "_updatedAt": "2026-12-29T15:13:35.254Z"
+  "_updatedAt": "2026-12-30T08:46:26.323Z"
 }
