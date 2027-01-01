@@ -863,6 +863,25 @@
     summary { padding: 10px 0; cursor: pointer; }
     .return, #smsParts button { width: 100%; margin-top: 8px; }
     #smsParts:empty { display: none; }
+    #historyButton { width: 100%; margin-top: 8px; font-size: 16px; font-weight: 800; }
+    body:has(#historyModal.open) { overflow: hidden; }
+    #historySheet {
+      width: min(100%, 550px); max-height: 90vh; overflow: auto; overscroll-behavior: contain;
+      background: var(--surface); color: var(--text); padding: 0 16px 18px; border-radius: 18px 18px 0 0;
+    }
+    #historySheet header { position: sticky; top: 0; background: var(--surface); padding: 12px 0 4px; }
+    #historySheet h2 { margin: 0; font-size: 18px; }
+    #historyMessage, #historySheet p { line-height: 1.8; margin: 5px 0; font-size: 14px; }
+    #historyMessage { color: var(--primary); font-weight: 700; }
+    .past-order { padding: 6px 12px; margin-top: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+    .past-order summary { font-weight: bold; }
+    .past-order summary span { display: block; color: var(--primary); }
+    .past-order ul { padding: 0; }
+    .past-order li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border); padding: 8px 0; }
+    .past-order strong { white-space: nowrap; }
+    .past-order bdi { overflow-wrap: anywhere; }
+    .past-order button { width: 100%; margin-bottom: 6px; }
+    #review { max-height: 30vh; overflow: auto; }
     #priceBar { padding: 10px 14px; max-width: 880px; margin: auto; font-size: 14px; }
     .refresh { background: var(--card); color: var(--primary); border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; font: inherit; min-height: 44px; }
     .warning, #review { color: #783900; background: #fff2ca; border-radius: 9px; padding: 10px; margin-bottom: 8px; }
@@ -922,6 +941,7 @@
       <button id="refreshPrices" class="refresh" onclick="loadCatalog()">به‌روزرسانی قیمت‌ها</button>
     </div>
     <div id="priceInfo" role="status"></div>
+    <button class="refresh" id="historyButton" onclick="openOrderHistory()">سفارش‌های قبلی من</button>
   </section>
   <!-- CATEGORY CHIPS -->
   <div class="cat-chips-wrap" id="catChips"></div>
@@ -963,6 +983,21 @@
       <span id="cartCountText">۰ کالا انتخاب شده</span>
     </div>
     <div class="cart-bar-cta">سبد خرید و پیش‌فاکتور</div>
+  </div>
+
+  <div class="modal-backdrop" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyTitle"
+       onclick="if(event.target===this) leaveOverlay('historyModal')">
+    <section id="historySheet">
+      <header>
+        <div class="price-line">
+          <h2 id="historyTitle">سفارش‌های قبلی من</h2>
+          <button class="refresh" onclick="leaveOverlay('historyModal')">بازگشت</button>
+        </div>
+        <div id="historyMessage" role="status"></div>
+      </header>
+      <p>۳۰ پیش‌فاکتور اخیر روی همین دستگاه ذخیره می‌شوند. ثبت در این فهرست به معنی تأیید فروشگاه نیست.</p>
+      <div id="historyList"></div>
+    </section>
   </div>
 
   <!-- INVOICE MODAL -->
@@ -1024,15 +1059,12 @@
       </div>
       <p class="guidance">در پیام‌رسان، اگر متن آماده نبود آن را بچسبانید. عکس جداگانه دانلود می‌شود.</p>
       <a id="shopCall" class="inv-btn" hidden>تماس با فروشگاه</a>
-      <details>
-        <summary>گزینه‌های بیشتر</summary>
-        <div class="inv-actions">
-          <button class="inv-btn" onclick="outputInvoice('image')">دانلود تصویر</button>
-          <button class="inv-btn" onclick="outputInvoice('print')">چاپ</button>
-          <button class="inv-btn" onclick="outputInvoice('copy')">کپی متن</button>
-          <button class="inv-btn inv-btn-danger" onclick="clearCart()">خالی کردن سبد</button>
-        </div>
-      </details>
+      <div class="inv-actions" aria-label="ابزارهای پیش‌فاکتور">
+        <button class="inv-btn" onclick="outputInvoice('image')">دانلود عکس</button>
+        <button class="inv-btn" onclick="outputInvoice('print')">چاپ</button>
+        <button class="inv-btn" onclick="outputInvoice('copy')">کپی متن</button>
+        <button class="inv-btn inv-btn-danger" onclick="clearCart()">خالی کردن سبد</button>
+      </div>
       <button class="inv-btn return" onclick="closeInvoice()">بازگشت به لیست قیمت</button>
     </div>
   </div>
@@ -1137,6 +1169,93 @@
     function storeLocal(key, value) {
       try { localStorage.setItem(key, JSON.stringify(value)); }
       catch { showToast('فضای ذخیره‌سازی گوشی در دسترس نیست.'); }
+    }
+
+    // Save only invoice details, not contact information, images or driver notes.
+    const HISTORY_KEY = 'island_customer_history_v1';
+    let repeating = false;
+
+    function pastInvoices() {
+      const list = readLocal(HISTORY_KEY, []);
+      return Array.isArray(list) ? list.filter(entry => entry?.code && Array.isArray(entry.rows)).slice(0, 30) : [];
+    }
+
+    function rememberInvoice(s) {
+      const entry = { code: s.code, date: s.date, total: s.total, rows: s.rows };
+      const others = pastInvoices().filter(order => order.code !== s.code);
+      storeLocal(HISTORY_KEY, [entry, ...others].slice(0, 30));
+    }
+
+    function openOrderHistory() {
+      finishQuantityEdit();
+      const list = $('historyList');
+      const orders = pastInvoices();
+      list.replaceChildren();
+      $('historyMessage').textContent = orders.length ? '' : 'هنوز پیش‌فاکتوری دانلود یا برای ارسال آماده نکرده‌اید.';
+      for (const order of orders) {
+        const card = document.createElement('details');
+        card.className = 'past-order';
+        const lines = order.rows.map(row => `<li><span>${escapeHTML(row.name)}</span>
+          <strong>${toFa(Number(row.qty))} عدد</strong></li>`).join('');
+        card.innerHTML = `<summary>${escapeHTML(order.date)} • ${toFa(order.rows.length)} قلم
+          <span>${fmtMoney(Number(order.total))} تومان</span></summary>
+          <div>کد پیش‌فاکتور <bdi dir="ltr">${escapeHTML(order.code)}</bdi></div>
+          <ul>${lines}</ul>
+          <button class="inv-btn inv-btn-accent">سفارش دوباره این لیست</button>`;
+        card.querySelector('button').onclick = () => repeatOrder(order);
+        list.append(card);
+      }
+      enterOverlay('historyModal');
+      $('historySheet').scrollTop = 0;
+    }
+
+    async function repeatOrder(order) {
+      if (repeating) return;
+      repeating = true;
+      const message = $('historyMessage');
+      message.textContent = 'در حال بررسی موجودی و قیمت روز…';
+      try {
+        const fresh = await loadCatalog();
+        if (!$('historyModal').classList.contains('open')) return;
+        if (!fresh || priceState !== 'ready') {
+          message.textContent = 'قیمت روز دریافت نشد. اینترنت را بررسی کنید و دوباره بزنید.';
+          return;
+        }
+        const available = [], missing = [];
+        for (const row of order.rows) {
+          const item = findItemById(row.id);
+          if (!item?.available || Number(item.price) <= 0 || !Number.isSafeInteger(row.qty) || row.qty < 1 ||
+              !Number.isSafeInteger(row.qty * Number(item.price))) {
+            missing.push(row.name);
+          } else {
+            available.push([row.id, row.qty, row.price]);
+          }
+        }
+        if (!available.length) {
+          message.textContent = 'هیچ‌یک از کالاهای این لیست موجود نیست. سبد شما تغییر نکرد.';
+          return;
+        }
+        if (syncSharedCart()) refreshCartUI();
+        if (cart.size && !confirm('این لیست با قیمت روز جایگزین سبد فعلی شود؟')) {
+          message.textContent = 'سبد فعلی شما حفظ شد.';
+          return;
+        }
+        acknowledgeReview();
+        savedRows = available;
+        restoreCartFromStorage();
+        if (missing.length) {
+          pendingReview += ' کالاهای ناموجود حذف شدند • ' + missing.join('، ');
+          storeLocal(REVIEW_KEY, pendingReview);
+        }
+        resetInvoice();
+        refreshCartUI();
+        // Replace this overlay so one Back press returns directly to the catalog.
+        $('historyModal').classList.remove('open');
+        history.replaceState({ islandOverlay: 'invoiceModal' }, '');
+        openInvoice();
+      } finally {
+        repeating = false;
+      }
     }
 
     function saveCartToStorage() {
@@ -1307,7 +1426,7 @@
       document.getElementById('footerShopName').textContent = shop.name || 'پخش عمده آیلند';
       document.getElementById('footerAddress').textContent = shop.address || '';
 
-      $('shopLogo').src = $('invLogo').src = shop.customLogo || './icon-192.png';
+      $('shopLogo').src = $('invLogo').src = shop.customLogo || './icon-512.png';
       if (!getAllCategories().some(cat => cat.title === selectedCat)) selectedCat = 'ALL';
 
       const phoneIcon = ph => /^(\+98|0098|0)?9/.test(String(ph).replace(/[^\d+]/g, '')) ? '📱' : '☎️';
@@ -1474,6 +1593,8 @@
     }
 
     // Keep one history entry per open overlay so Android Back stays in the app.
+    // A reload starts with all overlays closed, even if a dialog was previously open.
+    if (history.state?.islandOverlay) history.replaceState(null, '');
     function enterOverlay(id) {
       if (history.state?.islandOverlay !== id) history.pushState({ islandOverlay: id }, '');
       $(id).classList.add('open');
@@ -1491,6 +1612,8 @@
         history.pushState({ islandOverlay: 'invoiceModal' }, '');
         return;
       }
+      if (target !== 'historyModal') leaveOverlay('historyModal');
+      if (target === 'historyModal') openOrderHistory();
       if (target !== 'invoiceModal') closeInvoice();
       if (target !== 'zoomModal') closeZoom();
       if (target === 'invoiceModal' && cart.size) openInvoice();
@@ -1829,6 +1952,7 @@
         a.href = URL.createObjectURL(blob);
         document.body.append(a);
         a.click();
+        rememberInvoice(s);
         a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 60000);
       } finally {
@@ -1866,6 +1990,7 @@
     function prepareSms(s) {
       const messages = smsMessages(s);
       if (messages.length === 1) {
+        rememberInvoice(s);
         location.href = smsLink(messages[0]);
         return;
       }
@@ -1928,6 +2053,7 @@
         if (part != null) {
           openedParts.add(part);
           markOpened(part);
+          rememberInvoice(s);
           location.href = smsLink(smsMessages(s)[part]);
           return;
         }
@@ -1942,6 +2068,7 @@
         }
         if (storageChanged || action === 'image' || invoice !== s || priceState !== 'ready') return;
         if (action === 'sms') return prepareSms(s);
+        rememberInvoice(s);
         const android = /Android/i.test(navigator.userAgent);
         const id = ['yari','hosseini'].includes(action) ? rubikaId(action) : 'island123';
         const tip = copied ? 'متن کپی شد. آن را در گفت‌وگو بچسبانید.' : 'متن را در گفت‌وگو وارد کنید.';
