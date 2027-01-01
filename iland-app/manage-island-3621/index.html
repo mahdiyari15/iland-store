@@ -1466,6 +1466,17 @@
       .print-page-wrap .poster-col-head { font-size: 11px !important; padding: 6px !important; grid-template-columns: 28px 1fr 74px !important; }
       .print-page-wrap .poster-cat-bar { font-size: 12px !important; padding: 5px 8px !important; }
     }
+    .topbar { box-shadow: none; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .brand-title #customerVersion { color: var(--ui-muted); }
+    .brand-title span { font-size: 12px; }
+    .brand-title #publicationState { font-size: 14px; }
+    .brand-title #publicationTime, .brand-title #saveIndicator { color: var(--ui-muted); }
+    .brand-title #publicationState[data-pending="true"] { color: #fde68a; }
+    body.light-mode #publicationState[data-pending="true"] { color: #92400e; }
+    body .btn-success, body.light-mode .btn-success { background: #07694f; color: white; box-shadow: none; }
+    body .btn-primary, body.light-mode .btn-primary, body #btnCloudPublishTop { background: #fbbf24; color: #09162c; box-shadow: none; }
+    .topbar-actions .btn { min-height: 40px; }
   </style>
 </head>
 <body class="mview-editor">
@@ -1477,19 +1488,22 @@
         <div class="brand-logo"><img id="topbarLogoImg" alt="آیلند" /></div>
         <div>
           <h1>لیست قیمت آیلند</h1>
-          <span id="saveIndicator">ذخیره خودکار فعال ✓</span>
+          <span id="saveIndicator">ذخیره محلی روی این دستگاه</span>
+          <span id="publicationState" role="status"></span>
+          <span id="publicationTime"></span>
+          <span id="customerVersion" role="status"></span>
         </div>
       </div>
       <button class="btn btn-icon btn-outline" id="adminModeBtn" onclick="toggleAdminColorMode()" title="تغییر حالت تیره و روشن">🌙</button>
     </div>
 
     <div class="topbar-actions">
-      <button class="btn btn-success btn-sm" id="btnCloudPublishTop" onclick="publishToCloud()">☁️ ذخیره و انتشار</button>
-      <button class="btn btn-outline btn-sm" onclick="pullFromCloud()" title="همگام‌سازی و دریافت آخرین لیست از سرور">🔄 سینک</button>
-      <button class="btn btn-success btn-sm" id="btnInstallTop" onclick="installPWA()">📲 نصب اپ</button>
-      <button class="btn btn-telegram btn-sm" onclick="shareOrDownloadCurrentPage()">📤 عکس تلگرام</button>
-      <button class="btn btn-primary btn-sm desktop-only" onclick="exportAllPagesPNG()">🖼️ همه برگه‌ها</button>
-      <button class="btn btn-outline btn-sm desktop-only" onclick="printCatalog()">🖨️ چاپ</button>
+      <button class="btn btn-success btn-sm" id="btnCloudPublishTop" disabled onclick="publishToCloud()">انتشار قیمت‌ها</button>
+      <button class="btn btn-outline btn-sm" onclick="pullFromCloud()" title="همگام‌سازی و دریافت آخرین لیست از سرور">دریافت لیست</button>
+      <button class="btn btn-success btn-sm" id="btnInstallTop" onclick="installPWA()">نصب اپ</button>
+      <button class="btn btn-telegram btn-sm" onclick="shareOrDownloadCurrentPage()">عکس تلگرام</button>
+      <button class="btn btn-primary btn-sm desktop-only" onclick="exportAllPagesPNG()">همه برگه‌ها</button>
+      <button class="btn btn-outline btn-sm desktop-only" onclick="printCatalog()">چاپ</button>
     </div>
   </header>
 
@@ -1499,9 +1513,9 @@
     <!-- EDITOR PANEL -->
     <aside class="editor-panel">
       <div class="desktop-nav">
-        <button class="desktop-nav-btn active" data-tab="products" onclick="switchEditorTab('products')">📦 قیمت‌ها</button>
-        <button class="desktop-nav-btn" data-tab="design" onclick="switchEditorTab('design')">🎨 ظاهر و تم</button>
-        <button class="desktop-nav-btn" data-tab="shop" onclick="switchEditorTab('shop')">⚙️ مغازه و بکاپ</button>
+        <button class="desktop-nav-btn active" data-tab="products" onclick="switchEditorTab('products')">قیمت‌ها</button>
+        <button class="desktop-nav-btn" data-tab="design" onclick="switchEditorTab('design')">ظاهر و تم</button>
+        <button class="desktop-nav-btn" data-tab="shop" onclick="switchEditorTab('shop')">تنظیمات</button>
       </div>
 
       <div class="editor-body">
@@ -1510,7 +1524,7 @@
         <div id="tab-products">
           <div class="section-box">
             <h3>
-              <span>📑 انتخاب برگه</span>
+              <span>انتخاب برگه</span>
               <button class="btn btn-sm btn-primary" onclick="addPage()">+ برگه جدید</button>
             </h3>
             <div class="page-pills" id="pagePills"></div>
@@ -1518,7 +1532,7 @@
           </div>
 
           <div class="search-bar">
-            <input type="text" class="input" id="searchInput" placeholder="🔍 جستجوی سریع کالا (مثلاً وینستون، کنت)..." oninput="renderEditor()" />
+            <input type="text" class="input" id="searchInput" placeholder="جستجوی سریع کالا (مثلاً وینستون، کنت)..." oninput="renderEditor()" />
             <button class="btn btn-outline" onclick="openModal('bulkModal')" title="تغییر گروهی قیمت">⚡</button>
           </div>
 
@@ -1534,12 +1548,12 @@
         <!-- TAB 2: DESIGN -->
         <div id="tab-design" style="display:none;">
           <div class="section-box">
-            <h3>🎨 انتخاب قالب رنگی پوستر</h3>
+            <h3>انتخاب قالب رنگی پوستر</h3>
             <div class="theme-grid" id="themeGrid"></div>
           </div>
 
           <div class="section-box">
-            <h3>⚙️ نحوه نمایش قیمت‌ها</h3>
+            <h3>نحوه نمایش قیمت‌ها</h3>
             <div class="form-grid">
               <div class="form-group">
                 <label>فرمت عدد قیمت</label>
@@ -1582,7 +1596,7 @@
         <!-- TAB 3: SHOP INFO & BACKUP -->
         <div id="tab-shop" style="display:none;">
           <div class="section-box">
-            <h3>🏪 مشخصات فروشگاه آیلند</h3>
+            <h3>مشخصات فروشگاه آیلند</h3>
             <div class="form-group">
               <label>نام فروشگاه</label>
               <input type="text" class="input" id="shopName" oninput="updateShop('name', this.value)" />
@@ -1597,11 +1611,11 @@
             </div>
             <div class="form-grid">
               <div class="form-group">
-                <label>📱 همراه یاری</label>
+                <label>همراه یاری</label>
                 <input type="tel" class="input input-price" id="shopPhone1" placeholder="09903203747" oninput="updateShop('phone1', this.value)" />
               </div>
               <div class="form-group">
-                <label>📱 همراه حسینی</label>
+                <label>همراه حسینی</label>
                 <input type="tel" class="input input-price" id="shopPhone2" placeholder="09125203747" oninput="updateShop('phone2', this.value)" />
               </div>
               <div class="form-group">
@@ -1609,7 +1623,7 @@
                 <input type="tel" class="input input-price" id="shopPhone3" placeholder="شماره مغازه" oninput="updateShop('phone3', this.value)" />
               </div>
               <div class="form-group">
-                <label>تلگرام پی‌وی صاحب مغازه (سفارش)</label>
+                <label>تلگرام فروشگاه</label>
                 <input type="text" class="input input-price" id="shopTelegram" placeholder="island123" oninput="updateShop('telegram', this.value)" />
               </div>
               <div class="form-group">
@@ -1621,15 +1635,15 @@
                 <input type="text" class="input input-price" id="shopRubika" placeholder="dokhaniat_island" oninput="updateShop('rubika', this.value)" />
               </div>
               <div class="form-group">
-                <label>روبیکا یاری (دریافت سفارش)</label>
+                <label>روبیکا یاری (دریافت پیش‌فاکتور)</label>
                 <input type="text" class="input input-price" id="shopRubikaAdmin1" placeholder="Island_King" oninput="updateShop('rubikaAdmin1', this.value)" />
               </div>
               <div class="form-group">
-                <label>روبیکا حسینی (دریافت سفارش)</label>
+                <label>روبیکا حسینی (دریافت پیش‌فاکتور)</label>
                 <input type="text" class="input input-price" id="shopRubikaAdmin2" placeholder="davbhah" oninput="updateShop('rubikaAdmin2', this.value)" />
               </div>
               <div class="form-group">
-                <label>📷 آیدی اینستاگرام</label>
+                <label>آیدی اینستاگرام</label>
                 <input type="text" class="input input-price" id="shopInstagram" placeholder="مثلاً dokhaniat_island" oninput="updateShop('instagram', this.value)" />
               </div>
             </div>
@@ -1646,47 +1660,47 @@
             </div>
             <div class="form-grid">
               <div class="form-group">
-                <label>🔒 وضعیت امنیت پنل مدیریت</label>
-                <button class="btn btn-danger btn-sm" style="height:42px;" onclick="lockAdminNow()">🔒 قفل کردن پنل (خروج)</button>
+                <label>وضعیت امنیت پنل مدیریت</label>
+                <button class="btn btn-danger btn-sm" style="height:42px;" onclick="lockAdminNow()">قفل کردن پنل (خروج)</button>
               </div>
               <div class="form-group">
-                <label>🗺️ لینک لوکیشن مغازه (اختیاری)</label>
+                <label>لینک لوکیشن مغازه (اختیاری)</label>
                 <input type="url" class="input input-price" id="shopMapUrl" placeholder="لینک نشان یا گوگل‌مپ" oninput="updateShop('mapUrl', this.value.trim())" />
               </div>
             </div>
           </div>
 
           <div class="section-box">
-            <h3>📱 QR Code درِ مغازه و انتشار آنلاین (گیت‌هاب — بدون فیلترشکن!)</h3>
+            <h3>انتشار قیمت‌ها و کد QR فروشگاه</h3>
             <p style="font-size:12px; color:var(--ui-muted); margin:0 0 10px;">
-              قیمت‌ها مستقیم روی گیت‌هاب ذخیره می‌شوند (۱۰۰٪ رایگان و بدون فیلترشکن)؛ QR Code و لینک مشتری همیشه ثابت است:
+              تغییرات ابتدا روی این دستگاه ذخیره می‌شوند. پس از انتشار در گیت‌هاب، نمایش قیمت‌ها برای مشتری ممکن است چند دقیقه زمان ببرد.
             </p>
             <div class="form-group">
-              <label>🔑 کلید انتشار گیت‌هاب (فقط یک بار روی گوشی خودت ذخیره می‌شود)</label>
+              <label>کلید انتشار گیت‌هاب (فقط یک بار روی دستگاه شما ذخیره می‌شود)</label>
               <input type="password" class="input input-price" id="ghTokenInput" placeholder="github_pat_... یا ghp_..." oninput="saveGhToken(this.value)" />
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-              <button class="btn btn-success btn-sm" onclick="publishToCloud()">☁️ انتشار قیمت‌های امروز</button>
-              <button class="btn btn-outline btn-sm" onclick="pullFromCloud()">⬇️ دریافت از سرور</button>
-              <button class="btn btn-primary btn-sm" onclick="openQrPosterModal()">🖼️ پوستر QR (۳ تایی)</button>
-              <button class="btn btn-telegram btn-sm" onclick="copyCustomerAppLink()">🔗 کپی لینک اپ مشتری</button>
+              <button class="btn btn-success btn-sm" disabled onclick="publishToCloud()">انتشار قیمت‌های امروز</button>
+              <button class="btn btn-outline btn-sm" onclick="pullFromCloud()">دریافت از سرور</button>
+              <button class="btn btn-primary btn-sm" onclick="openQrPosterModal()">پوستر QR (۳ تایی)</button>
+              <button class="btn btn-telegram btn-sm" onclick="copyCustomerAppLink()">کپی لینک اپ مشتری</button>
             </div>
-            <a href="../app/" target="_blank" class="btn btn-outline btn-sm" style="width:100%; text-decoration:none;">👁️ تست اپلیکیشن سفارش مشتری</a>
+            <a href="../app/" target="_blank" class="btn btn-outline btn-sm" style="width:100%; text-decoration:none;">مشاهده لیست قیمت روز و پیش‌فاکتور</a>
           </div>
 
           <div class="section-box" id="installSettingsBox">
-            <h3>📲 نصب اپلیکیشن روی صفحه گوشی</h3>
+            <h3>نصب اپلیکیشن روی صفحه گوشی</h3>
             <p style="font-size:12px; color:var(--ui-muted); margin:0 0 10px;">
               این برنامه را مثل یک اپلیکیشن واقعی روی صفحه اصلی گوشی نصب کنید تا بدون مرورگر و سریع باز شود:
             </p>
-            <button class="btn btn-success" style="width:100%;" onclick="installPWA()">📲 نصب اپلیکیشن آیلند روی گوشی</button>
+            <button class="btn btn-success" style="width:100%;" onclick="installPWA()">نصب اپلیکیشن آیلند روی گوشی</button>
           </div>
 
           <div class="section-box">
-            <h3>🖼️ لوگوی فروشگاه</h3>
+            <h3>لوگوی فروشگاه</h3>
             <div style="display:flex; gap:8px; align-items:center;">
               <label class="btn btn-outline btn-sm" style="flex:1; cursor:pointer;">
-                📷 تغییر لوگو (آپلود عکس)
+                تغییر لوگو (آپلود عکس)
                 <input type="file" accept="image/*" style="display:none;" onchange="uploadCustomLogo(event)" />
               </label>
               <button class="btn btn-danger btn-sm" onclick="resetCustomLogo()">لوگوی پیش‌فرض آیلند</button>
@@ -1694,22 +1708,22 @@
           </div>
 
           <div class="section-box">
-            <h3>🖨️ چاپ، اکسل و بکاپ</h3>
+            <h3>چاپ، اکسل و نسخه پشتیبان</h3>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <button class="btn btn-outline btn-sm" onclick="printCatalog(false)">🖨️ چاپ رنگی / PDF</button>
-              <button class="btn btn-outline btn-sm" onclick="printCatalog(true)">📄 چاپ سیاه‌وسفید</button>
-              <button class="btn btn-success btn-sm" onclick="exportCSV()">⬇️ خروجی اکسل</button>
+              <button class="btn btn-outline btn-sm" onclick="printCatalog(false)">چاپ رنگی / PDF</button>
+              <button class="btn btn-outline btn-sm" onclick="printCatalog(true)">چاپ سیاه‌وسفید</button>
+              <button class="btn btn-success btn-sm" onclick="exportCSV()">خروجی اکسل</button>
               <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-                ⬆️ ورود اکسل
+                ورود اکسل
                 <input type="file" accept=".csv" style="display:none;" onchange="importCSV(event)" />
               </label>
-              <button class="btn btn-primary btn-sm" onclick="exportJSON()">⬇️ ذخیره بکاپ</button>
+              <button class="btn btn-primary btn-sm" onclick="exportJSON()">ذخیره نسخه پشتیبان</button>
               <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-                ⬆️ بازگردانی بکاپ
+                بازگردانی نسخه پشتیبان
                 <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
               </label>
             </div>
-            <button class="btn btn-danger btn-sm" style="width:100%; margin-top:10px;" onclick="resetToDefault()">🔄 بازنشانی به لیست پیش‌فرض آیلند</button>
+            <button class="btn btn-danger btn-sm" style="width:100%; margin-top:10px;" onclick="resetToDefault()">بازنشانی به لیست پیش‌فرض آیلند</button>
           </div>
         </div>
 
@@ -1724,9 +1738,9 @@
           <span id="previewItemCount" style="font-size:11.5px; color:var(--ui-muted);"></span>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-telegram" onclick="shareOrDownloadCurrentPage()">📤 ارسال به تلگرام / ذخیره عکس</button>
-          <button class="btn btn-primary" onclick="exportAllPagesPNG()">🖼️ دانلود همه برگه‌ها</button>
-          <button class="btn btn-outline btn-sm" onclick="quickThemeCycle()">🎨 تغییر رنگ</button>
+          <button class="btn btn-telegram" onclick="shareOrDownloadCurrentPage()">ارسال به تلگرام / ذخیره عکس</button>
+          <button class="btn btn-primary" onclick="exportAllPagesPNG()">دانلود همه برگه‌ها</button>
+          <button class="btn btn-outline btn-sm" onclick="quickThemeCycle()">تغییر رنگ</button>
         </div>
       </div>
 
@@ -1765,7 +1779,7 @@
   <div class="modal-backdrop" id="imageResultModal" onclick="if(event.target===this) closeModal('imageResultModal')">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>📸 عکس لیست قیمت آماده است!</h3>
+        <h3>عکس لیست قیمت آماده است!</h3>
         <button class="btn btn-sm btn-outline" onclick="closeModal('imageResultModal')">بستن ✕</button>
       </div>
       <p style="font-size:12.5px; color:var(--ui-muted); margin:0 0 8px;">
@@ -1774,7 +1788,7 @@
       <img id="generatedImgEl" class="generated-img-preview" alt="لیست قیمت آیلند" />
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
         <button class="btn btn-telegram" style="flex:1;" id="btnNativeShare" onclick="triggerNativeShare()">✈️ ارسال مستقیم به تلگرام</button>
-        <button class="btn btn-primary" style="flex:1;" onclick="triggerDirectDownload()">⬇️ دانلود فایل عکس</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="triggerDirectDownload()">دانلود فایل عکس</button>
       </div>
     </div>
   </div>
@@ -1794,7 +1808,7 @@
   <div class="modal-backdrop" id="bulkModal" onclick="if(event.target===this) closeModal('bulkModal')">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>⚡ تغییر گروهی قیمت‌ها</h3>
+        <h3>تغییر گروهی قیمت‌ها</h3>
         <button class="btn btn-sm btn-outline" onclick="closeModal('bulkModal')">بستن ✕</button>
       </div>
       <div class="form-group">
@@ -1825,12 +1839,12 @@
   <div class="modal-backdrop" id="qrPosterModal" onclick="if(event.target===this) closeModal('qrPosterModal')">
     <div class="modal-box" style="max-width:680px;">
       <div class="modal-header">
-        <h3>📱 پوستر QR Code درِ مغازه (سفارش + تلگرام + روبیکا)</h3>
+        <h3>پوستر QR Code درِ مغازه (پیش‌فاکتور + تلگرام + روبیکا)</h3>
         <button class="btn btn-sm btn-outline" onclick="closeModal('qrPosterModal')">بستن ✕</button>
       </div>
       <div class="form-grid">
         <div class="form-group full">
-          <label>لینک ثابت سفارش و اپ مشتری (QR اول — هرگز تغییر نمی‌کند)</label>
+          <label>لینک ثابت پیش‌فاکتور و اپ مشتری (QR اول — هرگز تغییر نمی‌کند)</label>
           <input type="url" class="input input-price" id="qrTargetUrl" oninput="renderQrCodeVisual()" />
         </div>
         <div class="form-group">
@@ -1850,7 +1864,7 @@
 
         <div id="qrGridWrap" style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; align-items:stretch;">
           <div style="background:rgba(255,255,255,0.06); border:1.5px solid rgba(212,175,55,0.48); border-radius:15px; padding:10px;">
-            <div style="font-size:12px; font-weight:900; color:#fde68a; margin-bottom:7px;">🛒 قیمت روز و سفارش</div>
+            <div style="font-size:12px; font-weight:900; color:#fde68a; margin-bottom:7px;">لیست قیمت روز و پیش‌فاکتور</div>
             <div style="background:#ffffff; display:inline-block; padding:8px; border-radius:12px; border:2px solid #d4af37;">
               <div id="qrCodeMount"></div>
             </div>
@@ -1866,7 +1880,7 @@
           </div>
 
           <div id="qrRubikaBox" style="background:rgba(147,51,234,0.14); border:1.5px solid rgba(192,132,252,0.52); border-radius:15px; padding:10px;">
-            <div style="font-size:12px; font-weight:900; color:#e9d5ff; margin-bottom:7px;">🟣 کانال روبیکا</div>
+            <div style="font-size:12px; font-weight:900; color:#e9d5ff; margin-bottom:7px;">کانال روبیکا</div>
             <div style="background:#ffffff; display:inline-block; padding:8px; border-radius:12px; border:2px solid #c084fc;">
               <div id="qrCodeRbMount"></div>
             </div>
@@ -1883,7 +1897,7 @@
       </div>
 
       <div style="display:flex; gap:8px;">
-        <button class="btn btn-primary" style="flex:1;" onclick="downloadQrPosterPNG()">⬇️ دانلود عکس پوستر QR (آماده چاپ)</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="downloadQrPosterPNG()">دانلود عکس پوستر QR (آماده چاپ)</button>
         <button class="btn btn-outline" onclick="closeModal('qrPosterModal')">بستن</button>
       </div>
     </div>
@@ -1896,8 +1910,8 @@
       <h2 style="margin:0 0 6px; font-size:18px; color:#fde68a;">پنل مدیریت فروشگاه آیلند</h2>
       <p style="margin:0 0 14px; font-size:12.5px; color:#94a3b8;">برای ورود به بخش ویرایش قیمت‌ها رمز مدیریت را وارد کنید:</p>
       <input type="password" id="pinInput" class="input input-price" placeholder="رمز مدیریت را وارد کنید" style="margin-bottom:10px; font-size:17px !important;" onkeydown="if(event.key==='Enter') checkPinUnlock()" />
-      <button class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="checkPinUnlock()">🔓 ورود به پنل مدیریت</button>
-      <a href="../app/" class="btn btn-outline" style="width:100%; text-decoration:none; font-size:12.5px;">🛒 مشتری هستید؟ مشاهده لیست قیمت روز</a>
+      <button class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="checkPinUnlock()">ورود به پنل مدیریت</button>
+      <a href="../app/" class="btn btn-outline" style="width:100%; text-decoration:none; font-size:12.5px;">مشتری هستید؟ مشاهده لیست قیمت روز</a>
     </div>
   </div>
 
@@ -1905,18 +1919,18 @@
   <div class="modal-backdrop" id="installModal" onclick="if(event.target===this) closeModal('installModal')">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>📲 نصب اپلیکیشن آیلند روی گوشی</h3>
+        <h3>نصب اپلیکیشن آیلند روی گوشی</h3>
         <button class="btn btn-sm btn-outline" onclick="closeModal('installModal')">بستن ✕</button>
       </div>
       <div style="font-size:13px; line-height:1.8; color:var(--ui-text);">
         <p style="margin-top:0; color:#fde68a; font-weight:700;">اگر دکمه نصب خودکار باز نشد، با ۲ لمس ساده اپلیکیشن را روی صفحه گوشی نصب کنید:</p>
         <div class="section-box" style="margin-bottom:10px;">
-          <h3>🤖 گوشی اندروید (مرورگر Chrome)</h3>
+          <h3>گوشی اندروید (مرورگر Chrome)</h3>
           <div>۱. اگر لینک را از داخل تلگرام/روبیکا باز کردید، اول روی <strong>سه نقطه بالا (⋮) ← «باز کردن در کروم / Open in Chrome»</strong> بزنید.</div>
           <div>۲. داخل کروم روی <strong>سه نقطه (⋮) ← «نصب برنامه / افزودن به صفحه اصلی»</strong> بزنید.</div>
         </div>
         <div class="section-box" style="margin-bottom:0;">
-          <h3>🍎 گوشی آیفون (سافاری)</h3>
+          <h3>گوشی آیفون (سافاری)</h3>
           <div>۱. پایین صفحه روی آیکون <strong>اشتراک‌گذاری (⬆️)</strong> بزنید.</div>
           <div>۲. گزینه <strong>Add to Home Screen</strong> را بزنید و <strong>Add</strong> را انتخاب کنید.</div>
         </div>
@@ -2170,6 +2184,9 @@
       };
     }
 
+    // The revision travels with the local draft, never with the public catalog.
+    let baseSha = null;
+    let verifiedSha = null;
     let state = loadState();
     if (!state.activePageId && state.pages.length) state.activePageId = state.pages[0].id;
 
@@ -2184,11 +2201,8 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.pages && parsed.shop && parsed.options) {
-            if (!parsed.shop.phone1) parsed.shop.phone1 = '09903203747';
-            if (!parsed.shop.rubika) parsed.shop.rubika = 'dokhaniat_island';
-            if (!parsed.shop.rubikaAdmin1 || parsed.shop.rubikaAdmin1 === 'island_King') parsed.shop.rubikaAdmin1 = 'Island_King';
-            if (!parsed.shop.rubikaAdmin2) parsed.shop.rubikaAdmin2 = 'davbhah';
-            if (!parsed.shop.mapUrl) parsed.shop.mapUrl = 'https://maps.app.goo.gl/7PMs9q1UAqsBW5i96?g_st=ac';
+            baseSha = parsed._draftBase || null;
+            delete parsed._draftBase;
             return parsed;
           }
         }
@@ -2196,15 +2210,60 @@
       return getDefaultState();
     }
 
-    function saveState() {
-      try {
+    const PUBLICATION_KEY = 'island_publication_v1';
+    let publication = {};
+    let publishedContent = null;
+    let publishing = false;
+    try { publication = JSON.parse(localStorage.getItem(PUBLICATION_KEY)) || {}; } catch {}
+
+    function publicContent(data) {
+      const { activePageId, _updatedAt, shop, ...rest } = data;
+      const { adminPin, ...publicShop } = shop || {};
+      return JSON.stringify({ ...rest, shop: publicShop });
+    }
+
+    function showPublicationStatus() {
+      const el = document.getElementById('publicationState');
+      const safe = baseSha && baseSha === verifiedSha;
+      document.querySelectorAll('[onclick="publishToCloud()"]').forEach(button => {
+        button.disabled = !safe || publishing;
+      });
+      el.dataset.pending = String(publication.pending !== false);
+      el.textContent = publication.pending === true ? 'تغییرات منتشرنشده دارید'
+        : publication.pending === false ? 'مطابق آخرین نسخه منتشرشده' : 'وضعیت انتشار مشخص نیست';
+      if (!safe) {
+        el.dataset.pending = 'true';
+        el.textContent = (publication.pending ? 'تغییرات منتشرنشده دارید • ' : '') +
+          (verifiedSha && baseSha ? 'نسخهٔ دیگری منتشر شده است. ابتدا فهرست را بررسی کنید.'
+            : 'انتشار غیرفعال است. فهرست اصلی را دریافت کنید.');
+      }
+      const timestamp = Date.parse(publication.date);
+      document.getElementById('publicationTime').textContent = 'آخرین انتشار • ' + (timestamp
+        ? new Date(timestamp).toLocaleString('fa-IR', { timeZone: 'Asia/Tehran', dateStyle: 'short', timeStyle: 'short' })
+        : 'نامشخص');
+    }
+
+    function recordPublication(remote) {
+      publishedContent = publicContent(remote);
+      publication = { date: remote._updatedAt, pending: publicContent(state) !== publishedContent };
+      try { localStorage.setItem(PUBLICATION_KEY, JSON.stringify(publication)); } catch {}
+      showPublicationStatus();
+    }
+
+    function saveState(edited = true) {
+      const el = document.getElementById('saveIndicator');
+      if (edited) {
         state._updatedAt = new Date().toISOString();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        const el = document.getElementById('saveIndicator');
-        if (el) {
-          el.textContent = 'ذخیره شد ✓ ' + new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
-        }
-      } catch (e) {}
+        publication.pending = publicContent(state) !== publishedContent;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, _draftBase: baseSha }));
+        localStorage.setItem(PUBLICATION_KEY, JSON.stringify(publication));
+        el.textContent = 'ذخیره روی دستگاه • ' + new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+      } catch {
+        el.textContent = 'ذخیره روی دستگاه انجام نشد. فضای گوشی را بررسی کنید.';
+      }
+      showPublicationStatus();
     }
 
     function showToast(msg) {
@@ -2615,7 +2674,7 @@
     /* ================= MUTATIONS ================= */
     function selectPage(id) {
       state.activePageId = id;
-      saveState();
+      saveState(false);
       renderEditor();
       renderPreview();
     }
@@ -2758,7 +2817,8 @@
       if (!item) return;
       const num = Number(val) || 0;
       item.price = num;
-      item.available = num > 0;
+      // A manual stock decision must survive a price edit.
+      if (num <= 0) item.available = false;
       if (inputEl) {
         const row = inputEl.closest('.item-row-edit');
         if (row) {
@@ -3082,7 +3142,7 @@
       a.href = URL.createObjectURL(blob);
       a.download = 'island-backup.json';
       a.click();
-      showToast('فایل بکاپ ذخیره شد ✓');
+      showToast('فایل نسخه پشتیبان ذخیره شد ✓');
     }
 
     function importJSON(event) {
@@ -3093,13 +3153,14 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (!parsed.pages || !parsed.shop) throw new Error('invalid');
+          delete parsed._draftBase;
           state = parsed;
           if (!state.activePageId && state.pages.length) state.activePageId = state.pages[0].id;
           saveState();
           renderAll();
-          showToast('بکاپ بازگردانی شد ✓');
+          showToast('نسخه پشتیبان بازگردانی شد ✓');
         } catch (err) {
-          alert('فایل بکاپ نامعتبر است.');
+          alert('فایل نسخه پشتیبان نامعتبر است.');
         }
         event.target.value = '';
       };
@@ -3108,6 +3169,7 @@
 
     function resetToDefault() {
       if (!confirm('لیست پیش‌فرض آیلند بازیابی شود؟')) return;
+      baseSha = null;
       state = getDefaultState();
       saveState();
       renderAll();
@@ -3209,7 +3271,51 @@
       return btoa(unescape(encodeURIComponent(str)));
     }
 
+    let pageCheck = 0;
+    async function checkCustomerVersion(remote, retry = false) {
+      const check = ++pageCheck;
+      const status = document.getElementById('customerVersion');
+      status.textContent = 'در حال بررسی لیست مشتری…';
+      for (const delay of retry ? [0, 5000, 10000, 15000, 30000, 60000, 120000, 240000] : [0]) {
+        if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+        if (check !== pageCheck) return;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        try {
+          const res = await fetch('../catalog.json?t=' + Date.now(), { cache: 'no-store', signal: controller.signal });
+          if (!res.ok) throw new Error();
+          const visible = await res.json();
+          if (check !== pageCheck) return;
+          if (visible._updatedAt === remote._updatedAt && publicContent(visible) === publicContent(remote)) {
+            status.textContent = 'نمایش نسخهٔ منتشرشده در لیست مشتری تأیید شد.';
+            return;
+          }
+          if (Date.parse(visible._updatedAt) > Date.parse(remote._updatedAt)) {
+            verifiedSha = null;
+            showPublicationStatus();
+            status.textContent = 'نسخهٔ جدیدتری وجود دارد. فهرست را دریافت کنید.';
+            return;
+          }
+          status.textContent = 'در انتظار نمایش قیمت‌های جدید برای مشتریان…';
+        } catch {
+          if (check === pageCheck) status.textContent = 'نمایش لیست مشتری هنوز تأیید نشده است.';
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+    }
+
+    function reportConflict() {
+      verifiedSha = null;
+      showPublicationStatus();
+      alert('فهرست در دستگاه دیگری تغییر کرده است. انتشار متوقف شد. از تغییرات محلی نسخه پشتیبان بگیرید و آخرین لیست را دریافت کنید.');
+    }
+
     async function publishToCloud() {
+      if (!baseSha || baseSha !== verifiedSha || publishing) {
+        showToast('برای انتشار، ابتدا فهرست اصلی را دریافت کنید.');
+        return;
+      }
       let token = getGhToken();
       if (!token) {
         token = (prompt('لطفاً کلید انتشار گیت‌هاب (Token) را یک بار وارد کنید:') || '').trim();
@@ -3219,24 +3325,24 @@
         if (inp) inp.value = token;
       }
 
-      showToast('در حال انتشار قیمت‌های امروز روی گیت‌هاب...');
+      const startingSha = baseSha;
+      const draft = JSON.stringify(state);
+      publishing = true;
+      showPublicationStatus();
+      showToast('در حال انتشار قیمت‌ها در گیت‌هاب…');
       const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}`;
       try {
-        // 1. Get current file SHA (if it exists)
-        let sha = undefined;
-        const getRes = await fetch(apiUrl + `?t=${Date.now()}`, {
-          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' },
-          cache: 'no-store'
-        });
-        if (getRes.ok) {
-          const meta = await getRes.json();
-          sha = meta.sha;
+        const latest = await readPublishedCatalog(token);
+        if (latest.sha !== startingSha || baseSha !== startingSha) return reportConflict();
+        if (JSON.stringify(state) !== draft) {
+          showToast('در زمان بررسی، فهرست تغییر کرد. دوباره انتشار را بزنید.');
+          return;
         }
 
         // 2. Prepare clean public payload (never include any secrets)
-        const payload = JSON.parse(JSON.stringify(state));
+        const payload = JSON.parse(draft);
         if (payload.shop) delete payload.shop.adminPin;
-        payload._updatedAt = new Date().toISOString();
+        payload._updatedAt = new Date(Math.max(Date.now(), Date.parse(latest.data._updatedAt) + 1)).toISOString();
 
         const putRes = await fetch(apiUrl, {
           method: 'PUT',
@@ -3248,37 +3354,84 @@
           body: JSON.stringify({
             message: `Update daily prices (${new Date().toLocaleDateString('fa-IR')})`,
             content: toBase64Utf8(JSON.stringify(payload, null, 2)),
-            ...(sha ? { sha } : {})
+            sha: startingSha, branch: 'main'
           })
         });
 
+        if (putRes.status === 409 || putRes.status === 422) return reportConflict();
         if (putRes.status === 401 || putRes.status === 403) {
           alert('کلید انتشار گیت‌هاب (Token) نامعتبر است یا دسترسی Contents: Read and write ندارد. در بخش تنظیمات اصلاح کنید.');
           return;
         }
         if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
-        showToast('قیمت‌های امروز منتشر شد ✓ (در ۱ ثانیه برای مشتری‌ها آپدیت می‌شود)');
+        const result = await putRes.json();
+        if (!result.content?.sha) return reportConflict();
+        verifiedSha = result.content.sha;
+        if (baseSha === startingSha) baseSha = verifiedSha;
+        recordPublication(payload);
+        saveState(false);
+        checkCustomerVersion(payload, true);
+        showToast('قیمت‌ها در گیت‌هاب منتشر شدند. نمایش در لیست مشتری ممکن است کمی زمان ببرد.');
       } catch (e) {
         alert('خطا در اتصال به گیت‌هاب. اینترنت را بررسی کنید و دوباره تلاش کنید.');
+      } finally {
+        publishing = false;
+        showPublicationStatus();
       }
     }
 
-    async function pullFromCloud() {
-      showToast('در حال دریافت آخرین لیست از گیت‌هاب...');
+    async function readPublishedCatalog(token = '') {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
       try {
-        const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}?t=${Date.now()}`, {
-          headers: { 'Accept': 'application/vnd.github.raw+json' },
-          cache: 'no-store'
+        const headers = { Accept: 'application/vnd.github+json' };
+        if (token) headers.Authorization = 'Bearer ' + token;
+        const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}?ref=main&t=${Date.now()}`, {
+          headers, signal: controller.signal, cache: 'no-store'
         });
-        if (!res.ok) throw new Error('empty');
-        const data = await res.json();
-        if (data && Array.isArray(data.pages) && data.pages.length) {
-          state = data;
-          if (!state.activePageId) state.activePageId = state.pages[0].id;
-          saveState();
-          renderAll();
-          showToast('آخرین لیست از گیت‌هاب دریافت شد ✓');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const meta = await res.json();
+        if (!meta.sha) throw new Error('Missing catalog revision');
+        let content = meta.content;
+        // Larger files may only have metadata in the Contents API. Read that exact revision.
+        if (!content) {
+          const blob = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/git/blobs/${meta.sha}`, {
+            headers, signal: controller.signal, cache: 'no-store'
+          });
+          if (!blob.ok) throw new Error('HTTP ' + blob.status);
+          content = (await blob.json()).content;
         }
+        const bytes = Uint8Array.from(atob(content), c => c.charCodeAt(0));
+        const data = JSON.parse(new TextDecoder().decode(bytes));
+        if (!Array.isArray(data?.pages) || !data.pages.length || !data.shop || !data.options ||
+            !Date.parse(data._updatedAt) || Date.parse(data._updatedAt) < Date.parse(publication.date)) {
+          throw new Error('Invalid or outdated publication');
+        }
+        return { data, sha: meta.sha };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function usePublishedCatalog(data, sha) {
+      baseSha = verifiedSha = sha;
+      checkCustomerVersion(data, true);
+      state = data;
+      if (!state.activePageId) state.activePageId = state.pages[0].id;
+      recordPublication(data);
+      saveState(false);
+      renderAll();
+    }
+
+    async function pullFromCloud() {
+      showToast('در حال دریافت آخرین لیست از گیت‌هاب…');
+      try {
+        const { data, sha } = await readPublishedCatalog(getGhToken());
+        if (publishing) return;
+        if (publicContent(state) !== publicContent(data) &&
+            !confirm('فهرست این دستگاه با آخرین نسخه منتشرشده جایگزین شود؟ تغییرات محلی از دست می‌روند.')) return;
+        usePublishedCatalog(data, sha);
+        showToast('آخرین لیست از گیت‌هاب دریافت شد.');
       } catch (e) {
         showToast('خطا در دریافت لیست از سرور');
       }
@@ -3418,23 +3571,20 @@
     // Auto-sync from GitHub if server catalog is newer than local device state
     async function autoSyncFromServerIfNewer() {
       try {
-        const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}?t=${Date.now()}`, {
-          headers: { 'Accept': 'application/vnd.github.raw+json' },
-          cache: 'no-store'
-        });
-        if (!res.ok) return;
-        const remote = await res.json();
-        if (!remote || !Array.isArray(remote.pages) || !remote.pages.length) return;
-        const remoteTs = remote._updatedAt ? Date.parse(remote._updatedAt) : 0;
-        const localTs = state._updatedAt ? Date.parse(state._updatedAt) : 0;
-        if (remoteTs > localTs) {
-          state = remote;
-          if (!state.activePageId && state.pages.length) state.activePageId = state.pages[0].id;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          renderAll();
-          showToast('آخرین تغییرات از سرور همگام شد ✓');
+        const { data: remote, sha } = await readPublishedCatalog();
+        if (publishing || Date.parse(remote._updatedAt) < Date.parse(publication.date)) return;
+        const hasLocal = !!localStorage.getItem(STORAGE_KEY);
+        verifiedSha = sha;
+        if ((!hasLocal && publication.pending !== true) || publicContent(state) === publicContent(remote)) {
+          usePublishedCatalog(remote, sha);
+        } else {
+          // Never assign the latest SHA to a divergent, unverified local draft.
+          recordPublication(remote);
+          checkCustomerVersion(remote, true);
         }
-      } catch (e) {}
+      } catch {
+        document.getElementById('publicationTime').textContent += ' • بررسی آنلاین انجام نشد';
+      }
     }
 
     async function downloadQrPosterPNG() {
@@ -3510,6 +3660,7 @@
     syncLogos();
     initPinLock();
     renderAll();
+    showPublicationStatus();
     autoSyncFromServerIfNewer();
   </script>
 </body>

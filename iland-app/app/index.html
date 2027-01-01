@@ -2,19 +2,19 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="آیلند" />
-  <meta name="description" content="مشاهده لیست قیمت روز عمده و خرده سیگار، تنباکو، زغال، آبمیوه و تخمه در فروشگاه آیلند نازی‌آباد و ثبت پیش‌فاکتور آنلاین." />
-  <meta property="og:title" content="فروشگاه آیلند | لیست قیمت روز و سفارش آنلاین" />
+  <meta name="description" content="مشاهده لیست قیمت روز عمده و خرده سیگار، تنباکو، زغال، آبمیوه و تخمه در فروشگاه آیلند نازی‌آباد و تهیه پیش‌فاکتور." />
+  <meta property="og:title" content="فروشگاه آیلند | لیست قیمت روز و پیش‌فاکتور" />
   <meta property="og:description" content="قیمت‌های به‌روز عمده و خرده فروشگاه آیلند (نازی‌آباد، خیابان گودرزی، جنب کوچه لعل رحمتی)" />
   <meta property="og:image" content="./icon-512.png" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
-  <title>فروشگاه آیلند | لیست قیمت روز و سفارش</title>
+  <title>فروشگاه آیلند | لیست قیمت روز و پیش‌فاکتور</title>
   <link rel="stylesheet" href="../vendor/vazirmatn.css" />
   <script src="../vendor/html2canvas.min.js"></script>
   <style>
@@ -356,6 +356,11 @@
     }
 
     .item-info { min-width: 0; flex: 1; }
+    .item-thumb img.product-photo, .zoom-visual img.product-photo {
+      object-fit: contain;
+      background: #fff;
+    }
+    img.product-photo + svg { display: none; }
 
     .item-name {
       font-size: 13.5px;
@@ -809,7 +814,71 @@
     body.light-mode .inv-btn-accent { background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border-color: transparent; }
     body.light-mode .inv-btn-danger { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
     body.light-mode .zoom-visual { background: #f1f5f9; }
-
+    /* Customer controls */
+    .hero, .hot-deals-box, .install-banner-inner { background: var(--surface); box-shadow: none; }
+    .cart-bar, .add-btn, .install-btn, .cart-bar-cta { background-image: none; box-shadow: none; }
+    .add-btn, .install-btn, .cart-bar-cta { background: #fbbf24; color: #10192d; }
+    .cart-bar { background: #10192d; color: white; }
+    .item-name, .hot-card-name, .item-price, .hot-card-price, .search-input { font-size: 16px; }
+    .item-info { overflow-wrap: anywhere; }
+    .item-card.unavail { opacity: .78; }
+    .step-btn { width: 44px; height: 44px; font-size: 22px; }
+    .step-qty { font: bold 17px Vazirmatn, sans-serif; background: transparent; border: 0; height: 44px; width: 54px; padding: 0; }
+    .add-btn, .inv-btn, .delivery-opt, summary, .remove { min-height: 44px; font-size: 15px; }
+    .hot-card { min-width: 188px; }
+    .inv-header, .inv-total-box { flex-wrap: wrap; gap: 6px; overflow-wrap: anywhere; }
+    #shopCall { text-decoration: none; margin: 10px 0; }
+    #shopCall[hidden] { display: none; }
+    #smsParts .opened { border-color: var(--accent); color: var(--primary); }
+    .cart-bar-cta { white-space: normal; text-align: center; }
+    .cart-bar-left { min-width: 0; overflow-wrap: anywhere; }
+    .inv-code { display: flex; flex-wrap: wrap; gap: 6px; }
+    .inv-code bdi { direction: ltr; }
+    .delivery-opt.active, .cat-chip.active { background: #fbbf24; color: #10192d; box-shadow: none; }
+    .cat-heading { background: var(--surface); }
+    .price-line strong { font-size: 13px; }
+    .price-line .refresh { font-size: 13px; padding: 6px; }
+    .price-line time { display: block; }
+    .inv-brand { min-width: 0; }
+    .inv-brand small { font-size: 12px; }
+    body:has(#invoiceModal.open) { overflow: hidden; }
+    .invoice-sheet { overscroll-behavior: contain; }
+    .invoice-sheet[inert] { cursor: wait; }
+    .invoice-sheet .return { margin-top: 4px; }
+    .inv-table { table-layout: fixed; font-size: 14px; overflow-wrap: anywhere; }
+    .inv-table th:nth-child(2) { width: 15%; }
+    .inv-table td, .inv-table th { padding: 7px 2px; }
+    .inv-actions .inv-btn { flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+    .inv-actions bdi { font-size: 13px; }
+    .inv-actions .full { grid-column: 1 / -1; }
+    .inv-customer-input { font-size: 16px; }
+    .row-tools, .price-line { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px; }
+    .remove { background: transparent; color: #a42323; border: none; min-width: 48px; font-family: inherit; }
+    .invoice-sheet .row-tools .stepper { background: #f1f5f9; border-color: #cbd5e1; }
+    .invoice-sheet .step-qty { color: #10192d; }
+    .delivery-opt.active::before { content: '✓ '; }
+    body.light-mode .delivery-opt.active { background: #fff3cd; color: #111b33; border: 2px solid #9a5800; }
+    body .inv-btn-accent, body.light-mode .inv-btn-accent { background: #fbbf24; color: #10192d; }
+    summary, .guidance, #sendStatus { line-height: 1.85; font-size: 15px; }
+    summary { padding: 10px 0; cursor: pointer; }
+    .return, #smsParts button { width: 100%; margin-top: 8px; }
+    #smsParts:empty { display: none; }
+    #priceBar { padding: 10px 14px; max-width: 880px; margin: auto; font-size: 14px; }
+    .refresh { background: var(--card); color: var(--primary); border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; font: inherit; min-height: 44px; }
+    .warning, #review { color: #783900; background: #fff2ca; border-radius: 9px; padding: 10px; margin-bottom: 8px; }
+    #review button { display: block; margin-top: 6px; }
+    #invoiceNotice { position: sticky; top: 0; z-index: 2; }
+    @media (max-width: 470px) {
+      .item-card.in-cart { flex-wrap: wrap; }
+      .item-card.in-cart .item-info { flex-basis: calc(100% - 64px); }
+      .item-card .stepper { margin-right: auto; }
+      .invoice-sheet { padding: 10px; }
+      #invoiceCaptureArea { padding: 8px; }
+      .inv-table { font-size: 13px; }
+    }
+    @media print {
+      .edit-row, .invoice-sheet > :not(#invoiceCaptureArea) { display: none !important; }
+    }
     @media print {
       @page { size: A4 portrait; margin: 10mm; }
       body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
@@ -829,36 +898,38 @@
         <div class="hero-logo"><img id="shopLogo" src="./icon-192.png" alt="آیلند" /></div>
         <div>
           <h1 id="shopTitle">پخش عمده آیلند</h1>
+          <div style="font-size:13px;color:var(--muted)">لیست قیمت روز و پیش‌فاکتور</div>
           <p id="shopAddress">نازی‌آباد، خیابان گودرزی، جنب کوچه لعل رحمتی</p>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <div class="date-pill" id="todayPill">📅 امروز</div>
+
         <button class="mode-toggle-btn" id="modeToggleBtn" onclick="toggleColorMode()" title="تغییر حالت تیره و روشن">🌙</button>
       </div>
     </div>
     <div class="search-wrap">
-      <input type="text" class="search-input" id="searchBox" placeholder="🔍 جستجوی سریع کالا" oninput="resetLimitAndRender()" />
+      <input type="text" class="search-input" id="searchBox" placeholder="نام کالا را بنویسید" oninput="resetLimitAndRender()" />
     </div>
   </header>
 
-  <div class="install-banner" id="installBannerWrap">
-    <div class="install-banner-inner">
-      <div style="font-size:12px; line-height:1.5; font-weight:700;">
-        📲 <strong>نصب اپلیکیشن آیلند روی گوشی</strong><br />
-        <span style="font-size:11px; color:#cbd5e1;">سفارش راحت از راه دور بدون نیاز به بارکد</span>
-      </div>
-      <button class="install-btn" onclick="installCustomerPWA()">نصب روی گوشی</button>
+  <section id="priceBar" aria-label="وضعیت قیمت">
+    <div id="review" role="alert" hidden>
+      <span id="reviewText"></span>
+      <button class="refresh" onclick="acknowledgeReview()">تغییرات را دیدم</button>
     </div>
-  </div>
-
+    <div class="price-line">
+      <strong>آخرین انتشار قیمت‌ها<time id="todayPill"></time></strong>
+      <button id="refreshPrices" class="refresh" onclick="loadCatalog()">به‌روزرسانی قیمت‌ها</button>
+    </div>
+    <div id="priceInfo" role="status"></div>
+  </section>
   <!-- CATEGORY CHIPS -->
   <div class="cat-chips-wrap" id="catChips"></div>
 
   <!-- HOT DEALS -->
   <div class="hot-deals-wrap" id="hotDealsWrap">
     <div class="hot-deals-box">
-      <div class="hot-deals-title">🔥 پیشنهاد ویژه امروز آیلند</div>
+      <div class="hot-deals-title">کالاهای ویژه</div>
       <div class="hot-deals-grid" id="hotDealsGrid"></div>
     </div>
   </div>
@@ -866,6 +937,16 @@
   <main class="catalog" id="catalogMount">
     <div style="text-align:center; padding:40px 0; color:var(--muted);">در حال بارگذاری...</div>
   </main>
+
+  <div class="install-banner" id="installBannerWrap">
+    <div class="install-banner-inner">
+      <div style="font-size:12px; line-height:1.5; font-weight:700;">
+        <strong>نصب آیلند روی گوشی</strong><br />
+        <span style="font-size:11px; color:#cbd5e1;">لیست قیمت روز و پیش‌فاکتور</span>
+      </div>
+      <button class="install-btn" onclick="installCustomerPWA()">نصب روی گوشی</button>
+    </div>
+  </div>
 
   <footer class="shop-footer">
     <div class="shop-footer-card">
@@ -881,12 +962,17 @@
       <strong id="cartTotalText">۰ تومان</strong>
       <span id="cartCountText">۰ کالا انتخاب شده</span>
     </div>
-    <div class="cart-bar-cta">🧾 مشاهده پیش‌فاکتور</div>
+    <div class="cart-bar-cta">سبد خرید و پیش‌فاکتور</div>
   </div>
 
   <!-- INVOICE MODAL -->
   <div class="modal-backdrop" id="invoiceModal" onclick="if(event.target===this) closeInvoice()">
     <div class="invoice-sheet">
+      <div id="invoiceNotice">
+        <div id="invoiceError" class="warning" hidden>قیمت تازه دریافت نشد. برای ادامه اینترنت را بررسی کنید.
+          <button class="refresh" onclick="loadCatalog()">تلاش دوباره</button>
+        </div>
+      </div>
       <div id="invoiceCaptureArea">
         <div class="inv-header">
           <div class="inv-brand">
@@ -897,7 +983,7 @@
               <small id="invCustomerLine" style="color:#111827; font-weight:800; display:none;"></small>
             </div>
           </div>
-          <div class="inv-code" id="invOrderNum">پیش‌فاکتور #۱۰۰</div>
+          <div class="inv-code">پیش‌فاکتور <bdi id="invOrderNum" dir="ltr"></bdi><span id="shortCode"></span></div>
         </div>
 
         <table class="inv-table">
@@ -913,31 +999,41 @@
         </table>
 
         <div class="inv-total-box">
-          <span>جمع کل قابل پرداخت:</span>
+          <span>جمع پیش‌فاکتور:</span>
           <strong id="invGrandTotal">۰ تومان</strong>
         </div>
       </div>
 
       <div class="delivery-toggle">
-        <button class="delivery-opt active" id="delOptShop" onclick="setDeliveryType('shop')">🏪 تحویل حضوری در مغازه</button>
-        <button class="delivery-opt" id="delOptDriver" onclick="setDeliveryType('driver')">🚚 تحویل به راننده / باربری</button>
+        <button class="delivery-opt active" id="delOptShop" aria-pressed="true" onclick="setDeliveryType('shop')">تحویل حضوری در مغازه</button>
+        <button class="delivery-opt" id="delOptDriver" aria-pressed="false" onclick="setDeliveryType('driver')">تحویل به راننده / باربری</button>
       </div>
 
       <input type="text" class="inv-customer-input" id="customerName" placeholder="نام و نام خانوادگی شما (الزامی *)" oninput="this.classList.remove('input-error'); saveCustomerProfile()" />
-      <input type="text" class="inv-customer-input" id="driverNote" style="display:none;" placeholder="نام راننده / ساعت رسیدن کامیون (اختیاری)" oninput="saveCustomerProfile()" />
+      <input type="text" autocomplete="off" class="inv-customer-input" id="driverNote" style="display:none;" placeholder="نام راننده / ساعت رسیدن کامیون (اختیاری)" oninput="renderInvoice()" />
 
+      <p class="guidance">در صفحه بعد دکمه ارسال را بزنید و پیش از اعزام راننده، تأیید فروشگاه را بگیرید.</p>
+      <div id="sendStatus" role="status"></div>
       <div class="inv-actions">
-        <button class="inv-btn inv-btn-accent full" onclick="sendViaSMS()">📩 ارسال فوری سفارش با پیامک (SMS)</button>
-        <button class="inv-btn" onclick="sendViaEitaa()"><svg class="social-svg-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#EF6C00"/><path d="M17.2 7.2c-1.8-1.4-4.7-1.6-6.9-.4-2.5 1.4-3.7 4.4-2.8 7.1.7 2.1 2.7 3.6 5 3.6 2 0 3.7-1 4.6-2.5l-1.9-1.1c-.5.9-1.5 1.5-2.7 1.5-1.5 0-2.7-1-3-2.4h8.1c.2-.6.3-1.3.3-2 0-1.5-.6-2.9-1.7-3.8zm-7.5 3.7c.4-1.3 1.5-2.2 2.9-2.2 1.3 0 2.4.9 2.7 2.2H9.7z" fill="#fff"/></svg> ایتا</button>
-        <button class="inv-btn" onclick="sendViaTelegram()"><svg class="social-svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#26A5E4"/><path d="M17.8 6.8L15.6 17c-.2.8-.6 1-1.3.6l-3.5-2.6-1.7 1.6c-.2.2-.3.3-.7.3l.3-3.6 6.5-5.9c.3-.2-.1-.4-.4-.2l-8 5-3.4-1.1c-.7-.2-.8-.7.2-1.1l13.4-5.2c.6-.2 1.2.2 1 1z" fill="#fff"/></svg> تلگرام</button>
-        <button class="inv-btn" onclick="sendViaRubika('yari')"><svg class="social-svg-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#7e22ce"/><path d="M7 17V7h5.2c2.2 0 3.6 1.2 3.6 3.1 0 1.4-.8 2.4-2.1 2.8L16.5 17h-2.6l-2.4-3.7H9.4V17H7zm2.4-5.6h2.6c.9 0 1.4-.5 1.4-1.3s-.5-1.3-1.4-1.3H9.4v2.6z" fill="#fff"/></svg> روبیکا یاری</button>
-        <button class="inv-btn" onclick="sendViaRubika('hosseini')"><svg class="social-svg-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#7e22ce"/><path d="M7 17V7h5.2c2.2 0 3.6 1.2 3.6 3.1 0 1.4-.8 2.4-2.1 2.8L16.5 17h-2.6l-2.4-3.7H9.4V17H7zm2.4-5.6h2.6c.9 0 1.4-.5 1.4-1.3s-.5-1.3-1.4-1.3H9.4v2.6z" fill="#fff"/></svg> روبیکا حسینی</button>
-        <button class="inv-btn inv-btn-primary full" onclick="downloadInvoiceImage()">📸 دانلود عکس پیش‌فاکتور</button>
-        <button class="inv-btn" onclick="printInvoiceWithCheck()">🖨️ چاپ فاکتور</button>
-        <button class="inv-btn" onclick="copyInvoiceText()">📋 کپی متن</button>
-        <button class="inv-btn inv-btn-danger" onclick="clearCart()">🗑️ خالی کردن سبد</button>
-        <button class="inv-btn" onclick="closeInvoice()">بازگشت</button>
+        <button class="inv-btn inv-btn-accent full" onclick="outputInvoice('sms')">ادامه در پیامک</button>
+        <div class="full" id="smsParts"></div>
+        <button class="inv-btn" onclick="outputInvoice('eitaa')">ایتا <bdi dir="ltr">@island123</bdi></button>
+        <button class="inv-btn" onclick="outputInvoice('telegram')">تلگرام <bdi dir="ltr">@island123</bdi></button>
+        <button class="inv-btn" onclick="outputInvoice('yari')">روبیکا یاری <bdi dir="ltr" id="rubikaYari"></bdi></button>
+        <button class="inv-btn" onclick="outputInvoice('hosseini')">روبیکا حسینی <bdi dir="ltr" id="rubikaHosseini"></bdi></button>
       </div>
+      <p class="guidance">در پیام‌رسان، اگر متن آماده نبود آن را بچسبانید. عکس جداگانه دانلود می‌شود.</p>
+      <a id="shopCall" class="inv-btn" hidden>تماس با فروشگاه</a>
+      <details>
+        <summary>گزینه‌های بیشتر</summary>
+        <div class="inv-actions">
+          <button class="inv-btn" onclick="outputInvoice('image')">دانلود تصویر</button>
+          <button class="inv-btn" onclick="outputInvoice('print')">چاپ</button>
+          <button class="inv-btn" onclick="outputInvoice('copy')">کپی متن</button>
+          <button class="inv-btn inv-btn-danger" onclick="clearCart()">خالی کردن سبد</button>
+        </div>
+      </details>
+      <button class="inv-btn return" onclick="closeInvoice()">بازگشت به لیست قیمت</button>
     </div>
   </div>
 
@@ -957,7 +1053,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'island_price_list_v3';
+
     const CACHED_CATALOG_KEY = 'island_customer_cached_catalog_v1';
     const CART_STORAGE_KEY = 'island_customer_cart_v1';
     const PROFILE_STORAGE_KEY = 'island_customer_profile_v1';
@@ -968,7 +1064,7 @@
     let visibleLimit = PAGE_SIZE;
     let deliveryType = 'shop';
     const cart = new Map();
-    let currentOrderCode = Math.floor(100 + Math.random() * 899);
+
     let deferredCustPrompt = null;
 
     const TG_SVG = `<svg class="social-svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#26A5E4"/><path d="M17.8 6.8L15.6 17c-.2.8-.6 1-1.3.6l-3.5-2.6-1.7 1.6c-.2.2-.3.3-.7.3l.3-3.6 6.5-5.9c.3-.2-.1-.4-.4-.2l-8 5-3.4-1.1c-.7-.2-.8-.7.2-1.1l13.4-5.2c.6-.2 1.2.2 1 1z" fill="#fff"/></svg>`;
@@ -978,15 +1074,6 @@
     function fmtMoney(n) { return toFa(Number(n || 0).toLocaleString('en-US')); }
     function escapeHTML(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-    function getTodayJalali() {
-      try {
-        const now = new Date();
-        const wd = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long' }).format(now);
-        const dt = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
-        return `${wd} ${dt}`;
-      } catch (e) { return new Date().toLocaleDateString('fa-IR'); }
-    }
-
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -995,100 +1082,215 @@
       t._t = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
+    const $ = id => document.getElementById(id);
+    const REVIEW_KEY = CART_STORAGE_KEY + '_review';
+    const API_URL = 'https://api.github.com/repos/mahdiyari15/iland-store/contents/iland-app/catalog.json';
+    let pendingReview = readLocal(REVIEW_KEY, '');
+    let savedRows = readLocal(CART_STORAGE_KEY, []);
+    let checking = null;
+    let priceState = 'loading';
+    let invoice = null;
+    let sending = false;
+    let refreshOnReturn = false;
+    let storageChanged = false;
+
+    function finishQuantityEdit() {
+      const input = document.activeElement;
+      if (input?.classList?.contains('step-qty')) input.blur();
+    }
+
+    function syncSharedCart() {
+      if (!catalogData) return false;
+      const latest = readLocal(CART_STORAGE_KEY, savedRows);
+      if (!Array.isArray(latest) || JSON.stringify(latest) === JSON.stringify(savedRows)) return false;
+      savedRows = latest;
+      restoreCartFromStorage();
+      return true;
+    }
+
+    function refreshSharedState() {
+      if (sending) {
+        storageChanged = true;
+        return;
+      }
+      finishQuantityEdit();
+      const latest = readLocal(CACHED_CATALOG_KEY, null);
+      if (validCatalog(latest) && version(latest) > version(catalogData)) {
+        applyCatalog(latest);
+        updatePriceStatus(priceState);
+      }
+      const changed = syncSharedCart();
+      pendingReview = readLocal(REVIEW_KEY, pendingReview);
+      showReview();
+      if (changed) refreshCartUI();
+    }
+
+    window.addEventListener('storage', event => {
+      if ([CART_STORAGE_KEY, REVIEW_KEY, CACHED_CATALOG_KEY].includes(event.key)) refreshSharedState();
+    });
+
+    function readLocal(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+      catch { return fallback; }
+    }
+
+    function storeLocal(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); }
+      catch { showToast('فضای ذخیره‌سازی گوشی در دسترس نیست.'); }
+    }
+
     function saveCartToStorage() {
-      try {
-        const arr = [];
-        cart.forEach(({ qty }, id) => arr.push([id, qty]));
-        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(arr));
-      } catch (e) {}
+      savedRows = Array.from(cart, ([id, { item, qty }]) => [id, qty, Number(item.price)]);
+      if (JSON.stringify(readLocal(CART_STORAGE_KEY, [])) !== JSON.stringify(savedRows)) {
+        storeLocal(CART_STORAGE_KEY, savedRows);
+      }
     }
 
     function restoreCartFromStorage() {
-      try {
-        const raw = localStorage.getItem(CART_STORAGE_KEY);
-        if (!raw) return;
-        const arr = JSON.parse(raw);
-        if (!Array.isArray(arr)) return;
-        arr.forEach(([id, qty]) => {
-          const item = findItemById(id);
-          if (item && item.available && Number(item.price) > 0 && qty > 0) cart.set(id, { item, qty });
-        });
-      } catch (e) {}
-    }
-
-    function getFallbackData() {
-      return {
-        shop: {
-          name: 'پخش عمده آیلند',
-          address: 'نازی‌آباد، خیابان گودرزی، جنب کوچه لعل رحمتی',
-          phone1: '09903203747',
-          phone2: '09125203747',
-          phone3: '09123834895',
-          telegram: 'island123',
-          telegramChannel: 'Dokhaniat_Island',
-          rubika: 'dokhaniat_island',
-          rubikaAdmin1: 'Island_King',
-          rubikaAdmin2: 'davbhah',
-          instagram: '',
-          mapUrl: 'https://maps.app.goo.gl/7PMs9q1UAqsBW5i96?g_st=ac'
-        },
-        pages: []
-      };
-    }
-
-    async function loadCatalog() {
-      let renderedCached = false;
-      for (const key of [CACHED_CATALOG_KEY, STORAGE_KEY]) {
-        try {
-          const raw = localStorage.getItem(key);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.pages) && parsed.pages.length) {
-              catalogData = parsed;
-              initUI();
-              renderedCached = true;
-              break;
-            }
-          }
-        } catch (e) {}
-      }
-
-      const ghApiUrl = `https://api.github.com/repos/mahdiyari15/iland-store/contents/iland-app/catalog.json?t=${Date.now()}`;
-      try {
-        const res = await fetch(ghApiUrl, {
-          headers: { 'Accept': 'application/vnd.github.raw+json' },
-          cache: 'no-store'
-        });
-        if (res.ok) {
-          const json = await res.json();
-          if (json && Array.isArray(json.pages) && json.pages.length) {
-            catalogData = json;
-            try { localStorage.setItem(CACHED_CATALOG_KEY, JSON.stringify(json)); } catch (e) {}
-            initUI();
-            return;
-          }
+      let changed = 0, removed = 0, unknown = 0;
+      cart.clear();
+      for (const row of Array.isArray(savedRows) ? savedRows : []) {
+        if (!Array.isArray(row)) continue;
+        const [id, qty, price] = row;
+        if (!Number.isSafeInteger(qty) || qty < 1) continue;
+        const item = findItemById(id);
+        if (!item?.available || !(Number(item.price) > 0)) {
+          removed++;
+          continue;
         }
-      } catch (e) {}
-
-      if (location.protocol.startsWith('http')) {
-        try {
-          const res = await fetch(`../catalog.json?t=${Date.now()}`, { cache: 'no-store' });
-          if (res.ok) {
-            const json = await res.json();
-            if (json && Array.isArray(json.pages) && json.pages.length) {
-              catalogData = json;
-              try { localStorage.setItem(CACHED_CATALOG_KEY, JSON.stringify(json)); } catch (e) {}
-              initUI();
-              return;
-            }
-          }
-        } catch (e) {}
+        // Older carts only stored the item ID and quantity.
+        if (price == null) unknown++;
+        else if (price !== Number(item.price)) changed++;
+        cart.set(id, { item, qty });
       }
-
-      if (renderedCached) return;
-      catalogData = getFallbackData();
-      initUI();
+      if (changed || removed || unknown) {
+        pendingReview = 'سبد خرید شما به‌روز شد. ' + [
+          changed && toFa(changed) + ' کالا تغییر قیمت داشت',
+          removed && toFa(removed) + ' کالا ناموجود و حذف شد',
+          unknown && 'قیمت قبلی ' + toFa(unknown) + ' کالا ثبت نشده بود. لطفاً قیمت فعلی را بررسی کنید'
+        ].filter(Boolean).join(' و ') + '.';
+        storeLocal(REVIEW_KEY, pendingReview);
+      }
+      saveCartToStorage();
+      showReview();
     }
+
+    function showReview() {
+      $('reviewText').textContent = pendingReview;
+      $('review').hidden = !pendingReview;
+      const target = $('invoiceModal').classList.contains('open') ? $('invoiceNotice') : $('priceBar');
+      if ($('review').parentElement !== target) target.prepend($('review'));
+    }
+
+    function acknowledgeReview() {
+      pendingReview = '';
+      storeLocal(REVIEW_KEY, '');
+      showReview();
+    }
+
+    function version(data) {
+      return Date.parse(data?._updatedAt) || 0;
+    }
+
+    function publishedAt(data) {
+      return version(data) ? new Date(version(data)).toLocaleString('fa-IR', {
+        timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }) : 'نامشخص';
+    }
+
+    function updatePriceStatus(status) {
+      priceState = status;
+      const failed = status === 'error';
+      $('todayPill').textContent = publishedAt(catalogData);
+      $('priceInfo').textContent = failed
+        ? 'قیمت تازه دریافت نشد. اینترنت را بررسی کنید.' + (catalogData ? ' قیمت‌های قبلی نمایش داده می‌شوند.' : '')
+        : status === 'loading' ? 'در حال بررسی قیمت‌ها…' : '';
+      $('priceInfo').classList.toggle('warning', failed);
+      $('refreshPrices').disabled = status === 'loading';
+      $('refreshPrices').textContent = failed ? 'تلاش دوباره' : 'به‌روزرسانی قیمت‌ها';
+      $('invoiceError').hidden = !failed;
+      if (!catalogData) $('catalogMount').textContent = failed ? '' : 'در حال دریافت لیست قیمت روز…';
+      else if (failed) renderCatalog();
+    }
+
+    function validCatalog(data) {
+      return Array.isArray(data?.pages) && data.pages.length > 0 &&
+        data.pages.every(page => Array.isArray(page?.categories) &&
+          page.categories.every(cat => Array.isArray(cat?.items)));
+    }
+
+    function applyCatalog(data) {
+      // Commit the focused input before replacing rows. Its change event runs synchronously.
+      finishQuantityEdit();
+      savedRows = readLocal(CART_STORAGE_KEY, savedRows);
+      catalogData = data;
+      closeZoom();
+      restoreCartFromStorage();
+      initUI();
+      if (!cart.size) resetInvoice();
+      else if ($('invoiceModal').classList.contains('open')) renderInvoice();
+      if (pendingReview && !cart.size) window.scrollTo(0, 0);
+      $('rubikaYari').textContent = '@' + rubikaId('yari');
+      $('rubikaHosseini').textContent = '@' + rubikaId('hosseini');
+    }
+
+    async function requestCatalog(url, fallback) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), fallback ? 5000 : 8000);
+      try {
+        const response = await fetch(url + '?t=' + Date.now(), {
+          signal: controller.signal, cache: 'no-store',
+          headers: fallback ? { Accept: 'application/vnd.github.raw+json' } : {}
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+        if (!validCatalog(data) || !version(data)) throw new Error('Invalid catalog version');
+        return data;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    async function refreshCatalog() {
+      updatePriceStatus('loading');
+      for (const url of ['../catalog.json', API_URL]) {
+        try {
+          const data = await requestCatalog(url, url === API_URL);
+          const cached = readLocal(CACHED_CATALOG_KEY, null);
+          if (validCatalog(cached) && version(cached) > version(catalogData)) applyCatalog(cached);
+          const knownPublication = Date.parse(readLocal('island_publication_v1', {})?.date) || 0;
+          if (version(data) < Math.max(version(catalogData), knownPublication)) continue;
+          updatePriceStatus('ready');
+          if (!catalogData || version(data) > version(catalogData)) {
+            applyCatalog(data);
+            storeLocal(CACHED_CATALOG_KEY, data);
+            $('todayPill').textContent = publishedAt(data);
+          } else if (!$('catalogMount').childElementCount) {
+            renderCatalog();
+          }
+          return true;
+        } catch (error) {
+          console.warn('Catalog refresh:', error.message);
+        }
+      }
+      updatePriceStatus('error');
+      return false;
+    }
+
+    function loadCatalog() {
+      if (!checking) checking = refreshCatalog().finally(() => { checking = null; });
+      return checking;
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return;
+      if (sending) refreshOnReturn = true;
+      else loadCatalog();
+    });
+    window.addEventListener('online', loadCatalog);
+    window.addEventListener('offline', () => updatePriceStatus('error'));
+    window.addEventListener('pageshow', event => { if (event.persisted) loadCatalog(); });
 
     function getAllCategories() {
       const list = [];
@@ -1100,17 +1302,18 @@
       const shop = catalogData.shop || {};
       document.getElementById('shopTitle').textContent = shop.name || 'پخش عمده آیلند';
       document.getElementById('shopAddress').textContent = shop.address || '';
-      document.getElementById('todayPill').textContent = '📅 ' + (shop.customDate?.trim() || getTodayJalali());
+
       document.getElementById('invShopName').textContent = shop.name || 'پخش عمده آیلند';
       document.getElementById('footerShopName').textContent = shop.name || 'پخش عمده آیلند';
-      document.getElementById('footerAddress').textContent = '📍 ' + (shop.address || '');
+      document.getElementById('footerAddress').textContent = shop.address || '';
 
-      if (shop.customLogo) {
-        document.getElementById('shopLogo').src = shop.customLogo;
-        document.getElementById('invLogo').src = shop.customLogo;
-      }
+      $('shopLogo').src = $('invLogo').src = shop.customLogo || './icon-192.png';
+      if (!getAllCategories().some(cat => cat.title === selectedCat)) selectedCat = 'ALL';
 
       const phoneIcon = ph => /^(\+98|0098|0)?9/.test(String(ph).replace(/[^\d+]/g, '')) ? '📱' : '☎️';
+      const phone = asciiDigits(shop.phone3 || shop.phone1 || shop.phone2 || '').replace(/[^0-9+]/g, '');
+      $('shopCall').hidden = !phone;
+      $('shopCall').href = 'tel:' + phone;
       const links = [];
       [[shop.phone1, 'یاری'], [shop.phone2, 'حسینی'], [shop.phone3, 'مغازه']].forEach(([ph, lbl]) => {
         if (ph?.trim()) {
@@ -1139,8 +1342,6 @@
         if (bw) bw.style.display = 'none';
       }
 
-      restoreCustomerProfile();
-      restoreCartFromStorage();
       updateCartBar();
       renderChips();
       renderHotDeals();
@@ -1163,6 +1364,10 @@
     }
 
     function resetLimitAndRender() {
+      if ($('searchBox').value && selectedCat !== 'ALL') {
+        selectedCat = 'ALL';
+        renderChips();
+      }
       visibleLimit = PAGE_SIZE;
       renderCatalog();
     }
@@ -1182,9 +1387,8 @@
       wrap.style.display = 'block';
       document.getElementById('hotDealsGrid').innerHTML = hots.map(it => {
         const qty = cart.get(it.id)?.qty || 0;
-        const btn = qty === 0
-          ? `<button class="add-btn" style="width:100%;padding:6px;min-height:32px;font-size:12px;" onclick="changeQty('${it.id}', 1)">+ انتخاب</button>`
-          : `<div class="stepper" style="justify-content:space-between;"><button class="step-btn" onclick="changeQty('${it.id}', 1)">+</button><span class="step-qty">${toFa(qty)}</span><button class="step-btn minus" onclick="changeQty('${it.id}', -1)">−</button></div>`;
+        const btn = qty ? stepper(it.id, qty) :
+          `<button class="add-btn" onclick="changeQty('${it.id}', 1)">+ افزودن</button>`;
         return `<div class="hot-card"><div><div class="hot-card-name">${escapeHTML(it.name)}</div><div class="hot-card-price">${fmtMoney(it.price)} تومان</div></div>${btn}</div>`;
       }).join('');
     }
@@ -1229,30 +1433,91 @@
       `;
     }
 
-    function getItemThumbHTML(it, catTitle) {
-      if (it.img) return `<img src="${it.img}" alt="${escapeHTML(it.name)}" />`;
-      return buildSmartPackSVG(it.name, catTitle);
+    // Local 250px product photos from decon.ir. Match variants explicitly, never by brand alone.
+    const productPhotos = new Map();
+    function photoKey(name) {
+      return searchKey(name).replace(/^(سیگار|تنباکو)/, '').replace(/ذغال/g, 'زغال').replace(/[()ـ-]/g, '');
+    }
+    for (const [file, ...names] of [
+      ['bahman-light', 'بهمن لایت'],
+      ['bahman-ultra', 'بهمن الترا', 'بهمن اولترا'],
+      ['bahman-small', 'بهمن کوتاه', 'بهمن کوچک'],
+      ['bahman-red', 'بهمن هارد قرمز', 'بهمن قرمز هارد باکس'],
+      ['camel-black', 'کمل مشکی'],
+      ['camel-blue', 'کمل آبی', 'کمل آبی لبه گرد'],
+      ['camel-silver', 'کمل نقره‌ای', 'کمل نقره‌ای لبه گرد'],
+      ['camel-white', 'کمل سفید'],
+      ['cavallo-black', 'کاوالو مشکی'],
+      ['cavallo-white', 'کاوالو سفید'],
+      ['cavallo-green', 'کاوالو سبز'],
+      ['kent-4', 'کنت ۴ نقره‌ای', 'کنت ۴'],
+      ['kent-8', 'کنت ۸ آبی', 'کنت ۸'],
+      ['kent-nano-1', 'کنت نانو ۱', 'کنت نانو ۱ اسپارک نقره‌ای'],
+      ['kent-nano-4', 'کنت نانو ۴', 'کنت نانو ۴ اسپارک آبی'],
+      ['kent-nano-click', 'کنت نانو کلیک'],
+      ['winston-light', 'وینستون لایت'],
+      ['winston-ultra', 'وینستون الترا', 'وینستون اولترا'],
+      ['alfakher-apple', 'الفاخر دو سیب', 'الفاخر تنباکو دو سیب'],
+      ['alfakher-mint', 'الفاخر نعناع مشکی', 'الفاخر تنباکو نعناع مشکی'],
+      ['charcoal-lemon', 'قالب زغال لیمو ۵۰۰ گ', 'زغال لیمو', 'زغال سکه لیمو', 'زغال سکه لیمو ۱۰ کیلویی']
+    ]) {
+      for (const name of names) productPhotos.set(photoKey(name), file);
     }
 
+    function getItemThumbHTML(it, catTitle) {
+      const fallback = buildSmartPackSVG(it.name, catTitle);
+      const file = productPhotos.get(photoKey(it.name));
+      const src = it.img || (file && '../assets/products/' + file + '.webp');
+      if (!src) return fallback;
+      return `<img class="product-photo" loading="lazy" decoding="async" src="${escapeHTML(src)}"
+        alt="${escapeHTML(it.name)}" onerror="this.remove()" />${fallback}`;
+    }
+
+    // Keep one history entry per open overlay so Android Back stays in the app.
+    function enterOverlay(id) {
+      if (history.state?.islandOverlay !== id) history.pushState({ islandOverlay: id }, '');
+      $(id).classList.add('open');
+    }
+
+    function leaveOverlay(id) {
+      if (!$(id).classList.contains('open')) return;
+      $(id).classList.remove('open');
+      if (history.state?.islandOverlay === id) history.back();
+    }
+
+    window.addEventListener('popstate', event => {
+      const target = event.state?.islandOverlay;
+      if (sending) {
+        history.pushState({ islandOverlay: 'invoiceModal' }, '');
+        return;
+      }
+      if (target !== 'invoiceModal') closeInvoice();
+      if (target !== 'zoomModal') closeZoom();
+      if (target === 'invoiceModal' && cart.size) openInvoice();
+      if (target === 'zoomModal' && currentZoomItemId) openZoom(currentZoomItemId, currentZoomCategory);
+    });
+
     let currentZoomItemId = null;
+    let currentZoomCategory = '';
     function openZoom(itemId, catTitle) {
       const it = findItemById(itemId);
       if (!it) return;
       currentZoomItemId = itemId;
+      currentZoomCategory = catTitle;
       document.getElementById('zoomVisual').innerHTML = getItemThumbHTML(it, catTitle);
       document.getElementById('zoomName').textContent = it.name;
       const isAvail = it.available && Number(it.price) > 0;
       document.getElementById('zoomPrice').textContent = isAvail ? fmtMoney(it.price) + ' تومان' : 'فعلاً ناموجود';
       document.getElementById('zoomAddBtn').style.display = isAvail ? 'inline-flex' : 'none';
-      document.getElementById('zoomModal').classList.add('open');
+      enterOverlay('zoomModal');
     }
-    function closeZoom() { document.getElementById('zoomModal').classList.remove('open'); }
+    function closeZoom() { leaveOverlay('zoomModal'); }
     function zoomAddItem() {
       if (currentZoomItemId) { changeQty(currentZoomItemId, 1); showToast('به سبد خرید اضافه شد ✓'); closeZoom(); }
     }
 
     function renderCatalog() {
-      const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+      const q = searchKey($('searchBox').value);
       const cats = getAllCategories();
       const mount = document.getElementById('catalogMount');
 
@@ -1261,8 +1526,8 @@
       const sectionsHTML = [];
 
       for (const c of cats) {
-        if (!q && selectedCat !== 'ALL' && c.title !== selectedCat) continue;
-        const items = (c.items || []).filter(it => !q || (it.name || '').toLowerCase().includes(q) || (c.title || '').toLowerCase().includes(q));
+        if (selectedCat !== 'ALL' && c.title !== selectedCat) continue;
+        const items = (c.items || []).filter(it => !q || searchKey(it.name).includes(q) || searchKey(c.title).includes(q));
         if (!items.length) continue;
         totalMatched += items.length;
 
@@ -1276,8 +1541,8 @@
           const qty = cart.get(it.id)?.qty || 0;
           let actionHTML = '';
           if (!isAvail) actionHTML = `<span style="font-size:11.5px;color:var(--danger);font-weight:700;">ناموجود</span>`;
-          else if (qty === 0) actionHTML = `<button class="add-btn" onclick="changeQty('${it.id}', 1)">+ انتخاب</button>`;
-          else actionHTML = `<div class="stepper"><button class="step-btn" onclick="changeQty('${it.id}', 1)">+</button><span class="step-qty">${toFa(qty)}</span><button class="step-btn minus" onclick="changeQty('${it.id}', -1)">−</button></div>`;
+          else if (qty === 0) actionHTML = `<button class="add-btn" onclick="changeQty('${it.id}', 1)">+ افزودن</button>`;
+          else actionHTML = stepper(it.id, qty);
 
           return `
             <div class="item-card ${qty > 0 ? 'in-cart' : ''} ${!isAvail ? 'unavail' : ''}">
@@ -1302,8 +1567,9 @@
         `);
       }
 
+      if (!catalogData && priceState === 'loading') return;
       if (!sectionsHTML.length) {
-        mount.innerHTML = `<div style="text-align:center;padding:40px 0;color:var(--muted);">کالایی با این نام پیدا نشد.</div>`;
+        mount.innerHTML = priceState === 'error' ? '' : `<div style="text-align:center;padding:40px 0;color:var(--muted);">کالایی با این نام پیدا نشد.</div>`;
         return;
       }
 
@@ -1321,16 +1587,57 @@
       return null;
     }
 
-    function changeQty(itemId, delta) {
-      const item = findItemById(itemId);
-      if (!item) return;
-      const next = (cart.get(itemId)?.qty || 0) + delta;
-      if (next <= 0) cart.delete(itemId);
-      else cart.set(itemId, { item, qty: next });
+    function asciiDigits(value) {
+      return value.replace(/[۰-۹٠-٩]/g, digit => String(digit.charCodeAt(0) & 15));
+    }
+
+    function searchKey(value) {
+      return asciiDigits(String(value || '')).toLowerCase().replace(/[يى]/g, 'ی')
+        .replace(/ك/g, 'ک').replace(/[\s\u200c\u200d]+/g, '');
+    }
+
+    function stepper(id, qty) {
+      return `<div class="stepper" dir="ltr" data-id="${escapeHTML(id)}">
+        <button class="step-btn minus" aria-label="کاهش تعداد" onclick="changeQty(this.parentNode.dataset.id,-1)">−</button>
+        <input class="step-qty" type="text" inputmode="numeric" aria-label="تعداد" value="${toFa(qty)}"
+          onfocus="this.select()" onclick="this.select()" onkeydown="if(event.key==='Enter') this.blur()" onchange="enterQty(this)" />
+        <button class="step-btn" aria-label="افزایش تعداد" onclick="changeQty(this.parentNode.dataset.id,1)">+</button>
+      </div>`;
+    }
+
+    function enterQty(input) {
+      const id = input.parentNode.dataset.id;
+      const raw = asciiDigits(input.value.trim());
+      if (!/^\d+$/.test(raw) || !Number.isSafeInteger(Number(raw) * Number(findItemById(id)?.price))) {
+        input.value = toFa(cart.get(id)?.qty || 0);
+        showToast('تعداد را به عدد وارد کنید.');
+        return;
+      }
+      setQty(id, Number(raw));
+    }
+
+    function changeQty(id, delta) {
+      syncSharedCart();
+      setQty(id, (cart.get(id)?.qty || 0) + delta);
+    }
+
+    function setQty(id, qty) {
+      const item = findItemById(id);
+      if (!item?.available || !(Number(item.price) > 0) || sending ||
+          !Number.isSafeInteger(qty) || !Number.isSafeInteger(qty * Number(item.price))) return;
+      syncSharedCart();
+      if (qty <= 0) cart.delete(id);
+      else cart.set(id, { item, qty });
       saveCartToStorage();
+      refreshCartUI();
+    }
+
+    function refreshCartUI() {
       updateCartBar();
       renderHotDeals();
       renderCatalog();
+      if (!cart.size) resetInvoice();
+      else if ($('invoiceModal').classList.contains('open')) renderInvoice();
     }
 
     function getCartStats() {
@@ -1347,198 +1654,322 @@
     }
 
     function saveCustomerProfile() {
-      try {
-        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
-          name: document.getElementById('customerName').value || '',
-          deliveryType,
-          driverNote: document.getElementById('driverNote').value || ''
-        }));
-      } catch (e) {}
-      syncCustomerNameOnInvoice();
+      storeLocal(PROFILE_STORAGE_KEY, { name: $('customerName').value });
+      renderInvoice();
     }
 
     function restoreCustomerProfile() {
-      try {
-        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
-        if (!raw) return;
-        const p = JSON.parse(raw);
-        if (p.name) document.getElementById('customerName').value = p.name;
-        if (p.driverNote) document.getElementById('driverNote').value = p.driverNote;
-        if (p.deliveryType) setDeliveryType(p.deliveryType, false);
-      } catch (e) {}
+      const profile = readLocal(PROFILE_STORAGE_KEY, {});
+      $('customerName').value = profile.name || '';
+      $('driverNote').value = '';
+      if (profile.driverNote || profile.deliveryType) storeLocal(PROFILE_STORAGE_KEY, { name: profile.name || '' });
     }
 
-    function setDeliveryType(type, save = true) {
-      deliveryType = type === 'driver' ? 'driver' : 'shop';
-      document.getElementById('delOptShop').classList.toggle('active', deliveryType === 'shop');
-      document.getElementById('delOptDriver').classList.toggle('active', deliveryType === 'driver');
-      document.getElementById('driverNote').style.display = deliveryType === 'driver' ? 'block' : 'none';
-      if (save) saveCustomerProfile();
+    function setDeliveryType(type) {
+      deliveryType = type;
+      for (const [id, choice] of [['delOptShop', 'shop'], ['delOptDriver', 'driver']]) {
+        $(id).classList.toggle('active', choice === type);
+        $(id).setAttribute('aria-pressed', String(choice === type));
+      }
+      $('driverNote').style.display = type === 'driver' ? 'block' : 'none';
+      renderInvoice();
     }
 
-    function syncCustomerNameOnInvoice() {
-      const val = (document.getElementById('customerName').value || '').trim();
-      const drv = deliveryType === 'driver' ? (document.getElementById('driverNote').value || '').trim() : '';
-      const el = document.getElementById('invCustomerLine');
-      const parts = [];
-      if (val) parts.push('مشتری: ' + val);
-      if (deliveryType === 'driver') parts.push('🚚 تحویل به راننده' + (drv ? ` (${drv})` : ''));
-      if (parts.length) { el.textContent = parts.join(' • '); el.style.display = 'block'; }
-      else el.style.display = 'none';
+    function createSnapshot() {
+      const rows = Array.from(cart, ([id, { item, qty }]) =>
+        Object.freeze({ id, name: item.name, price: Number(item.price), qty }));
+      const details = {
+        rows, shop: catalogData.shop?.name || 'فروشگاه آیلند',
+        customer: $('customerName').value.trim(), delivery: deliveryType,
+        note: deliveryType === 'driver' ? $('driverNote').value.trim() : '',
+        publication: catalogData._updatedAt
+      };
+      const key = JSON.stringify(details);
+      if (invoice?.key === key) return invoice;
+      const now = new Date();
+      const suffix = Array.from(crypto.getRandomValues(new Uint8Array(3)),
+        byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+      const code = now.toISOString().replace(/\D/g, '').slice(2, 17) + '-' + suffix;
+      return Object.freeze({
+        ...details, rows: Object.freeze(rows), key, code, shortCode: String(parseInt(suffix, 16) % 1000000).padStart(6, '0'),
+        date: now.toLocaleString('fa-IR', { dateStyle: 'short', timeStyle: 'short' }),
+        published: publishedAt(catalogData),
+        total: rows.reduce((sum, row) => sum + row.price * row.qty, 0)
+      });
+    }
+
+    function deliveryLabel(s) {
+      return s.delivery === 'driver' ? 'تحویل به راننده' + (s.note ? ' • ' + s.note : '') : 'تحویل حضوری';
+    }
+
+    function renderInvoice() {
+      if (!cart.size || !$('invoiceModal').classList.contains('open')) return;
+      const s = createSnapshot();
+      if (s !== invoice) {
+        openedParts.clear();
+        $('smsParts').replaceChildren();
+        $('sendStatus').textContent = '';
+      }
+      const rowsChanged = $('invBody').dataset.revision !== s.code;
+      invoice = s;
+      $('invOrderNum').textContent = s.code;
+      $('shortCode').textContent = 'کد تماس ' + s.shortCode;
+      $('invDateTime').textContent = s.date + ' | انتشار قیمت‌ها ' + s.published;
+      $('invCustomerLine').textContent = [s.customer, deliveryLabel(s)].filter(Boolean).join(' • ');
+      $('invCustomerLine').style.display = 'block';
+      if (!rowsChanged) return;
+      $('invBody').dataset.revision = s.code;
+      $('invBody').innerHTML = s.rows.map(row => `
+        <tr><td>${escapeHTML(row.name)}</td><td class="num-col">${toFa(row.qty)}</td>
+          <td class="num-col">${fmtMoney(row.price)}</td><td class="num-col">${fmtMoney(row.price * row.qty)}</td></tr>
+        <tr class="edit-row" data-html2canvas-ignore><td colspan="4"><div class="row-tools">
+          ${stepper(row.id, row.qty)}
+          <button class="remove" data-id="${escapeHTML(row.id)}" onclick="setQty(this.dataset.id,0)">حذف</button>
+        </div></td></tr>`).join('');
+      $('invGrandTotal').textContent = fmtMoney(s.total) + ' تومان';
     }
 
     function openInvoice() {
-      if (cart.size === 0) return;
-      const { totalPrice } = getCartStats();
-      document.getElementById('invOrderNum').textContent = `پیش‌فاکتور #${toFa(currentOrderCode)}`;
-      document.getElementById('invDateTime').textContent = getTodayJalali() + ' • ساعت ' + new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
-      syncCustomerNameOnInvoice();
-
-      const rows = [];
-      cart.forEach(({ item, qty }) => {
-        rows.push(`<tr><td>${escapeHTML(item.name)}</td><td class="num-col">${toFa(qty)}</td><td class="num-col">${fmtMoney(item.price)}</td><td class="num-col">${fmtMoney(item.price * qty)}</td></tr>`);
-      });
-      document.getElementById('invBody').innerHTML = rows.join('');
-      document.getElementById('invGrandTotal').textContent = fmtMoney(totalPrice) + ' تومان';
-      document.getElementById('invoiceModal').classList.add('open');
+      finishQuantityEdit();
+      if (syncSharedCart()) refreshCartUI();
+      if (!cart.size) return;
+      enterOverlay('invoiceModal');
+      showReview();
+      renderInvoice();
+      document.querySelector('.invoice-sheet').scrollTop = 0;
     }
 
-    function closeInvoice() { document.getElementById('invoiceModal').classList.remove('open'); }
+    function closeInvoice() {
+      if (sending) return;
+      leaveOverlay('invoiceModal');
+      showReview();
+    }
+
+    function resetInvoice() {
+      invoice = null;
+      $('driverNote').value = '';
+      setDeliveryType('shop');
+      closeInvoice();
+    }
 
     function clearCart() {
+      if (sending || !confirm('همه کالاها از سبد خرید حذف شوند؟')) return;
       cart.clear();
+      acknowledgeReview();
       saveCartToStorage();
-      currentOrderCode = Math.floor(100 + Math.random() * 899);
-      closeInvoice();
+      resetInvoice();
       updateCartBar();
       renderHotDeals();
       renderCatalog();
-      showToast('سبد خرید خالی شد');
+      showToast('سبد خرید خالی شد.');
     }
 
-    function ensureCustomerName() {
-      const inp = document.getElementById('customerName');
-      if (!(inp?.value || '').trim()) {
-        inp.classList.add('input-error');
-        inp.focus();
-        inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        showToast('⚠️ لطفاً ابتدا نام و نام خانوادگی خود را وارد کنید');
-        return false;
-      }
-      syncCustomerNameOnInvoice();
-      return true;
-    }
-
-    function printInvoiceWithCheck() {
-      if (!ensureCustomerName()) return;
-      window.print();
-    }
-
-    async function saveInvoiceImageToPhone() {
-      if (typeof html2canvas === 'undefined') return false;
-      const area = document.getElementById('invoiceCaptureArea');
-      await document.fonts.ready;
-      const canvas = await html2canvas(area, { scale: 2.5, useCORS: true, backgroundColor: '#ffffff', logging: false });
-      const a = document.createElement('a');
-      a.download = `پیش-فاکتور-آیلند-${currentOrderCode}.png`;
-      a.href = canvas.toDataURL('image/png', 1.0);
-      a.click();
-      return true;
-    }
-
-    async function downloadInvoiceImage() {
-      if (!ensureCustomerName()) return;
-      showToast('در حال ساخت عکس پیش‌فاکتور...');
-      await saveInvoiceImageToPhone();
-      showToast('عکس پیش‌فاکتور در گالری ذخیره شد ✓');
-    }
-
-    function buildInvoicePlainText() {
-      const shopName = catalogData?.shop?.name || 'فروشگاه آیلند';
-      const cust = (document.getElementById('customerName').value || '').trim();
-      const { totalPrice } = getCartStats();
-      const lines = [`🧾 پیش‌فاکتور — ${shopName}`, `شماره: #${toFa(currentOrderCode)} | ${getTodayJalali()}`, `مشتری: ${cust}`, '------------------------'];
-      let i = 1;
-      cart.forEach(({ item, qty }) => lines.push(`${toFa(i++)}. ${item.name} × ${toFa(qty)} = ${fmtMoney(item.price * qty)} تومان`));
-      lines.push('------------------------', `💰 جمع کل: ${fmtMoney(totalPrice)} تومان`);
-      if (deliveryType === 'driver') {
-        const drv = (document.getElementById('driverNote').value || '').trim();
-        lines.push('🚚 تحویل به راننده' + (drv ? ` (${drv})` : ''));
-      }
+    function buildInvoicePlainText(s) {
+      const lines = ['پیش‌فاکتور ' + s.shop, s.code + ' | کد تماس ' + s.shortCode + ' | ' + s.date, 'انتشار قیمت‌ها ' + s.published,
+        'مشتری ' + s.customer, deliveryLabel(s)];
+      s.rows.forEach(row => lines.push(`${row.name} × ${toFa(row.qty)} = ${fmtMoney(row.price * row.qty)} تومان`));
+      lines.push('جمع کل ' + fmtMoney(s.total) + ' تومان');
       return lines.join('\n');
     }
 
-    async function copyInvoiceText() {
-      if (!ensureCustomerName()) return;
-      const txt = buildInvoicePlainText();
-      try { await navigator.clipboard.writeText(txt); showToast('متن پیش‌فاکتور کپی شد ✓'); }
-      catch (e) { prompt('متن فاکتور را کپی کنید:', txt); }
+    // Never truncate an item or silently send only part of a long list.
+    function smsMessages(s) {
+      const lines = ['کد تماس ' + s.shortCode, s.customer, deliveryLabel(s), ...s.rows.map(row => row.name + '×' + row.qty), 'جمع ' + s.total + ' تومان'];
+      const chunks = [];
+      let part = '';
+      for (const line of lines) {
+        if (part && part.length + line.length >= 230) {
+          chunks.push(part);
+          part = '';
+        }
+        for (const ch of line + '\n') {
+          if (part.length + ch.length > 230) {
+            chunks.push(part);
+            part = '';
+          }
+          part += ch;
+        }
+      }
+      if (part.trim()) chunks.push(part.trim());
+      return chunks.map((text, i) => s.code + (chunks.length > 1 ? ' ' + (i + 1) + '/' + chunks.length : '') + '\n' + text);
     }
 
-    // Direct to Telegram PV (@island123) — NO generic share chooser!
-    async function sendViaTelegram() {
-      if (!ensureCustomerName()) return;
-      showToast('عکس فاکتور ذخیره شد — در حال باز کردن تلگرام...');
-      await saveInvoiceImageToPhone();
-      const tg = (catalogData?.shop?.telegram || 'island123').replace(/^@/, '').trim();
-      const txt = buildInvoicePlainText();
-      try { await navigator.clipboard.writeText(txt); } catch (e) {}
-      setTimeout(() => {
-        window.location.href = `https://t.me/${tg}?text=${encodeURIComponent(txt)}`;
-      }, 450);
+    async function saveInvoiceImageToPhone(s) {
+      const controller = new AbortController();
+      let timer;
+      try {
+        await Promise.race([
+          renderImage(s, controller.signal),
+          new Promise((_, reject) => {
+            timer = setTimeout(() => {
+              controller.abort();
+              reject(new Error('Image timeout'));
+            }, 8000);
+          })
+        ]);
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
-    // Direct to Rubika App (app.rbmain.a) — NO generic share chooser!
-    async function sendViaRubika(target = 'yari') {
-      if (!ensureCustomerName()) return;
+    async function renderImage(s, signal) {
+      const area = $('invoiceCaptureArea');
+      await document.fonts.ready;
+      if (signal.aborted) return;
+      const width = area.scrollWidth, height = area.scrollHeight;
+      const scale = Math.min(2.5, Math.sqrt(2800000 / (width * height)), 7800 / height);
+      const canvas = await html2canvas(area, {
+        scale, useCORS: true, backgroundColor: '#fff', logging: false
+      });
+      try {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (signal.aborted || !blob || invoice !== s) throw new Error('Image unavailable');
+        const a = document.createElement('a');
+        a.download = 'آیلند-' + s.code + '.png';
+        a.href = URL.createObjectURL(blob);
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      } finally {
+        canvas.width = canvas.height = 0;
+      }
+    }
+
+    function rubikaId(target) {
       const shop = catalogData?.shop || {};
-      const rawId = target === 'hosseini' ? (shop.rubikaAdmin2 || 'davbhah') : (shop.rubikaAdmin1 || 'Island_King');
-      const cleanId = rawId.replace(/^@/, '').trim();
-      const label = target === 'hosseini' ? 'حسینی' : 'یاری';
-
-      showToast(`عکس فاکتور ذخیره شد و آیدی @${cleanId} کپی شد — در حال باز کردن روبیکا...`);
-      await saveInvoiceImageToPhone();
-      try { await navigator.clipboard.writeText('@' + cleanId); } catch (e) {}
-
-      const isAndroid = /Android/i.test(navigator.userAgent);
-      setTimeout(() => {
-        if (isAndroid) {
-          window.location.href = `intent://rubika.ir/${cleanId}#Intent;scheme=https;package=app.rbmain.a;S.browser_fallback_url=https%3A%2F%2Frubika.ir%2F${cleanId};end`;
-        } else {
-          window.open(`https://rubika.ir/${cleanId}`, '_blank');
-        }
-      }, 450);
+      return (target === 'yari' ? shop.rubikaAdmin1 || 'Island_King' : shop.rubikaAdmin2 || 'davbhah')
+        .trim().replace(/^@/, '');
     }
 
-    // Direct to Eitaa PV (@island123) + auto-download invoice PNG to gallery
-    async function sendViaEitaa() {
-      if (!ensureCustomerName()) return;
-      showToast('عکس فاکتور ذخیره شد — در حال باز کردن ایتا...');
-      await saveInvoiceImageToPhone();
-      const eitaaId = 'island123';
-      const txt = buildInvoicePlainText();
-      try { await navigator.clipboard.writeText(txt); } catch (e) {}
-      const isAndroid = /Android/i.test(navigator.userAgent);
-      setTimeout(() => {
-        if (isAndroid) {
-          window.location.href = `intent://eitaa.com/${eitaaId}#Intent;scheme=https;package=ir.eitaa.messenger;S.browser_fallback_url=https%3A%2F%2Feitaa.com%2F${eitaaId};end`;
-        } else {
-          window.open(`https://eitaa.com/${eitaaId}`, '_blank');
-        }
-      }, 450);
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); }
+      catch { prompt('متن را کپی کنید و در گفت‌وگو بچسبانید.', text); return false; }
+      return true;
     }
 
-    // Direct SMS to 09913203747 + auto-download invoice PNG to gallery
-    async function sendViaSMS() {
-      if (!ensureCustomerName()) return;
-      showToast('عکس فاکتور ذخیره شد — در حال باز کردن پیامک...');
-      await saveInvoiceImageToPhone();
-      const txt = buildInvoicePlainText();
-      const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent);
-      const sep = isIOS ? '&' : '?';
-      setTimeout(() => {
-        window.location.href = `sms:09913203747${sep}body=${encodeURIComponent(txt)}`;
-      }, 450);
+    function smsLink(message) {
+      const ios = /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      return 'sms:09913203747' + (ios ? '&' : '?') + 'body=' + encodeURIComponent(message);
+    }
+
+    const openedParts = new Set();
+    function markOpened(index) {
+      const button = $('smsParts').children[index];
+      if (button && !button.classList.contains('opened')) {
+        button.classList.add('opened');
+        button.textContent += ' • باز شده';
+      }
+    }
+
+    function prepareSms(s) {
+      const messages = smsMessages(s);
+      if (messages.length === 1) {
+        location.href = smsLink(messages[0]);
+        return;
+      }
+      const panel = $('smsParts');
+      panel.textContent = 'فهرست طولانی است. هر بخش را جداگانه بفرستید و برای بخش بعد به این صفحه برگردید. پیامک چندبخشی هزینه دارد.';
+      messages.forEach((message, i) => {
+        const button = document.createElement('button');
+        button.className = 'inv-btn';
+        button.textContent = 'پیامک ' + toFa(i + 1) + ' از ' + toFa(messages.length);
+        button.onclick = () => outputInvoice('sms', i, s);
+        panel.append(button);
+        if (openedParts.has(i)) markOpened(i);
+      });
+      panel.scrollIntoView({ block: 'center' });
+    }
+
+    async function outputInvoice(action, part, original) {
+      if (sending) return;
+      finishQuantityEdit();
+      if (syncSharedCart()) {
+        refreshCartUI();
+        showToast('سبد در صفحهٔ دیگری تغییر کرده است. دوباره بررسی کنید.');
+        return;
+      }
+      if (!cart.size) return;
+      if (!$('customerName').value.trim()) {
+        $('customerName').classList.add('input-error');
+        $('customerName').focus();
+        showToast('نام و نام خانوادگی را وارد کنید.');
+        return;
+      }
+      if (pendingReview) {
+        document.querySelector('.invoice-sheet').scrollTop = 0;
+        return;
+      }
+      sending = true;
+      const sheet = document.querySelector('.invoice-sheet');
+      sheet.inert = true;
+      try {
+        $('sendStatus').textContent = 'در حال بررسی قیمت‌ها…';
+        const fresh = await loadCatalog();
+        if (storageChanged || !fresh || pendingReview || !cart.size || priceState !== 'ready') {
+          $('sendStatus').textContent = '';
+          sheet.scrollTop = 0;
+          return;
+        }
+        renderInvoice();
+        const s = invoice;
+        if (original && original !== s) {
+          $('sendStatus').textContent = 'پیش‌فاکتور تغییر کرد. دوباره پیامک را انتخاب کنید.';
+          return;
+        }
+        const text = buildInvoicePlainText(s);
+        $('sendStatus').textContent = '';
+        if (action === 'print') return window.print();
+        if (action === 'copy') {
+          if (await copyText(text)) showToast('متن پیش‌فاکتور کپی شد.');
+          return;
+        }
+        if (part != null) {
+          openedParts.add(part);
+          markOpened(part);
+          location.href = smsLink(smsMessages(s)[part]);
+          return;
+        }
+        const messenger = action !== 'image' && action !== 'sms';
+        const copied = messenger && await copyText(text);
+        $('sendStatus').textContent = 'در حال آماده‌سازی تصویر…';
+        try {
+          await saveInvoiceImageToPhone(s);
+          $('sendStatus').textContent = 'درخواست دانلود تصویر به مرورگر فرستاده شد.';
+        } catch {
+          $('sendStatus').textContent = 'تصویر آماده نشد. متن پیش‌فاکتور در دسترس است.';
+        }
+        if (storageChanged || action === 'image' || invoice !== s || priceState !== 'ready') return;
+        if (action === 'sms') return prepareSms(s);
+        const android = /Android/i.test(navigator.userAgent);
+        const id = ['yari','hosseini'].includes(action) ? rubikaId(action) : 'island123';
+        const tip = copied ? 'متن کپی شد. آن را در گفت‌وگو بچسبانید.' : 'متن را در گفت‌وگو وارد کنید.';
+        $('sendStatus').textContent += ' ' + tip;
+        if (action === 'telegram') {
+          const encoded = encodeURIComponent(text);
+          location.href = 'https://t.me/island123' + (encoded.length < 1800 ? '?text=' + encoded : '');
+        } else {
+          const host = action === 'eitaa' ? 'eitaa.com' : 'rubika.ir';
+          const pkg = action === 'eitaa' ? 'ir.eitaa.messenger' : 'app.rbmain.a';
+          const path = host + '/' + encodeURIComponent(id);
+          const url = 'https://' + path;
+          location.href = android ? `intent://${path}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${encodeURIComponent(url)};end` : url;
+        }
+      } finally {
+        sheet.inert = false;
+        sending = false;
+        if (storageChanged) {
+          storageChanged = false;
+          refreshSharedState();
+          showToast('سبد تغییر کرد. پیش‌فاکتور را دوباره بررسی کنید.');
+        }
+        if (refreshOnReturn) {
+          refreshOnReturn = false;
+          loadCatalog();
+        }
+        if (!cart.size) resetInvoice();
+      }
     }
 
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredCustPrompt = e; });
@@ -1564,7 +1995,8 @@
     }
 
     function initColorMode() {
-      const saved = localStorage.getItem('island_ui_mode_v2') || 'dark';
+      let saved = 'dark';
+      try { saved = localStorage.getItem('island_ui_mode_v2') || saved; } catch {}
       const isLight = saved === 'light';
       document.body.classList.toggle('light-mode', isLight);
       const btn = document.getElementById('modeToggleBtn');
@@ -1574,12 +2006,15 @@
     function toggleColorMode() {
       const isLight = !document.body.classList.contains('light-mode');
       document.body.classList.toggle('light-mode', isLight);
-      localStorage.setItem('island_ui_mode_v2', isLight ? 'light' : 'dark');
+      try { localStorage.setItem('island_ui_mode_v2', isLight ? 'light' : 'dark'); } catch {}
       const btn = document.getElementById('modeToggleBtn');
       if (btn) btn.textContent = isLight ? '🌙' : '☀️';
     }
 
     initColorMode();
+    restoreCustomerProfile();
+    const cachedCatalog = readLocal(CACHED_CATALOG_KEY, null);
+    if (validCatalog(cachedCatalog)) applyCatalog(cachedCatalog);
     loadCatalog();
   </script>
 </body>
