@@ -1004,7 +1004,7 @@
   <div class="modal-backdrop" id="invoiceModal" onclick="if(event.target===this) closeInvoice()">
     <div class="invoice-sheet">
       <div id="invoiceNotice">
-        <div id="invoiceError" class="warning" hidden>قیمت تازه دریافت نشد. برای ادامه اینترنت را بررسی کنید.
+        <div id="invoiceError" class="warning" hidden>پیش‌فاکتور با آخرین قیمت ذخیره‌شده آماده است. قیمت نهایی را با فروشگاه بررسی کنید.
           <button class="refresh" onclick="loadCatalog()">تلاش دوباره</button>
         </div>
       </div>
@@ -1047,7 +1047,7 @@
       <input type="text" class="inv-customer-input" id="customerName" placeholder="نام و نام خانوادگی شما (الزامی *)" oninput="this.classList.remove('input-error'); saveCustomerProfile()" />
       <input type="text" autocomplete="off" class="inv-customer-input" id="driverNote" style="display:none;" placeholder="نام راننده / ساعت رسیدن کامیون (اختیاری)" oninput="renderInvoice()" />
 
-      <p class="guidance">در صفحه بعد دکمه ارسال را بزنید و پیش از اعزام راننده، تأیید فروشگاه را بگیرید.</p>
+      <p class="guidance">در صفحه بعد دکمه ارسال را بزنید.<span id="driverGuide" hidden> پیش از اعزام راننده، تأیید فروشگاه را بگیرید.</span></p>
       <div id="sendStatus" role="status"></div>
       <div class="inv-actions">
         <button class="inv-btn inv-btn-accent full" onclick="outputInvoice('sms')">ادامه در پیامک</button>
@@ -1057,7 +1057,8 @@
         <button class="inv-btn" onclick="outputInvoice('yari')">روبیکا یاری <bdi dir="ltr" id="rubikaYari"></bdi></button>
         <button class="inv-btn" onclick="outputInvoice('hosseini')">روبیکا حسینی <bdi dir="ltr" id="rubikaHosseini"></bdi></button>
       </div>
-      <p class="guidance">در پیام‌رسان، اگر متن آماده نبود آن را بچسبانید. عکس جداگانه دانلود می‌شود.</p>
+      <p class="guidance">برای انتقال متن به پیام‌رسان، ابتدا «کپی متن» را بزنید و در گفت‌وگو آن را بچسبانید.</p>
+      <textarea id="copyField" hidden readonly rows="5" style="width:100%;font:inherit;" aria-label="متن پیش‌فاکتور برای کپی"></textarea>
       <a id="shopCall" class="inv-btn" hidden>تماس با فروشگاه</a>
       <div class="inv-actions" aria-label="ابزارهای پیش‌فاکتور">
         <button class="inv-btn" onclick="outputInvoice('image')">دانلود عکس</button>
@@ -1122,10 +1123,6 @@
     let checking = null;
     let priceState = 'loading';
     let invoice = null;
-    let sending = false;
-    let refreshOnReturn = false;
-    let storageChanged = false;
-
     function finishQuantityEdit() {
       const input = document.activeElement;
       if (input?.classList?.contains('step-qty')) input.blur();
@@ -1141,10 +1138,6 @@
     }
 
     function refreshSharedState() {
-      if (sending) {
-        storageChanged = true;
-        return;
-      }
       finishQuantityEdit();
       const latest = readLocal(CACHED_CATALOG_KEY, null);
       if (validCatalog(latest) && version(latest) > version(catalogData)) {
@@ -1404,8 +1397,7 @@
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) return;
-      if (sending) refreshOnReturn = true;
-      else loadCatalog();
+      loadCatalog();
     });
     window.addEventListener('online', loadCatalog);
     window.addEventListener('offline', () => updatePriceStatus('error'));
@@ -1443,8 +1435,7 @@
       const tgCh = (shop.telegramChannel || 'Dokhaniat_Island').replace(/^@/, '').trim();
       if (tgCh) links.push(`<a class="footer-chip" href="https://t.me/${escapeHTML(tgCh)}" target="_blank">${TG_SVG} کانال تلگرام</a>`);
 
-      const rbCh = (shop.rubika || 'dokhaniat_island').replace(/^@/, '').trim();
-      if (rbCh) links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rbCh)}" target="_blank">${RB_SVG} کانال روبیکا</a>`);
+      links.push(`<a class="footer-chip" href="https://rubika.ir/dokhaniat_island" target="_blank" rel="noopener">${RB_SVG} کانال روبیکا <bdi dir="ltr">@dokhaniat_island</bdi></a>`);
 
       if (shop.instagram?.trim()) {
         const ig = shop.instagram.replace(/^@/, '').trim();
@@ -1552,15 +1543,113 @@
       `;
     }
 
-    // Local 250px product photos from decon.ir. Match variants explicitly, never by brand alone.
+    // Local WebP thumbnails, mainly decon.ir. Match variants explicitly, never by brand alone.
+    // Additional sources: sepahantobacco.com, jalinosco.ir, azimzoghal.com, jacocochar.com, colligatum.com.
     const productPhotos = new Map();
     function photoKey(name) {
-      return searchKey(name).replace(/^(سیگار|تنباکو)/, '').replace(/ذغال/g, 'زغال').replace(/[()ـ-]/g, '');
+      return searchKey(name).replace(/آ/g, 'ا').replace(/^(سیگار|تنباکو)/, '').replace(/ذغال/g, 'زغال').replace(/[()ـ-]/g, '');
     }
     for (const [file, ...names] of [
+      ['win-xs-blue', 'وینستون ایکس‌اس نانو لایت'],
+      ['win-xs-silver', 'وینستون ایکس‌اس نانو الترا'],
+      ['win-slim-blue', 'وینستون اسلیم لایت'],
+      ['win-slim-silver', 'وینستون اسلیم الترا'],
+      ['win-style-blue', 'وینستون استایل لایت'],
+      ['win-style-silver', 'وینستون استایل الترا'],
+      ['win-nova-blue', 'وینستون نوا لایت'],
+      ['win-nova-silver', 'وینستون نوا الترا'],
+      ['win-nova-white', 'وینستون نوا سفید'],
+      ['win-eagle-red', 'وینستون قرمز عقابی'],
+      ['win-compact-blue', 'وینستون کامپکت لایت'],
+      ['win-compact-silver', 'وینستون کامپکت الترا'],
+      ['winston-red', 'وینستون رد', 'وینستون قرمز'],
+      ['magna-blue', 'مگنا لایت'],
+      ['magna-silver', 'مگنا اولترا', 'مگنا الترا'],
+      ['g1-white', 'جی وان سفید'],
+      ['g1-black', 'جی وان مشکی'],
+      ['g1-silver', 'جی وان نقره ای'],
+      ['g1-compact-blue', 'جی وان کامپکت ابی'],
+      ['g1-compact-silver', 'جی وان کامپکت نقره ای'],
+      ['g1-king-blue', 'جی وان کینگ آبی'],
+      ['camel-senso-gold', 'کمل سنسو طلایی'],
+      ['camel-senso-silver', 'کمل سنسو نقره‌ای'],
+      ['camel-compact-blue', 'کمل کامپکت آبی'],
+      ['camel-compact-silver', 'کمل کامپکت نقره ای'],
+      ['onyx-gold', 'اونیکس طلایی'],
+      ['onyx-gold-short', 'اونیکس کوتاه طلایی'],
+      ['onyx-gold-compact', 'اونیکس کامپکت طلایی'],
+      ['onyx-silver', 'اونیکس نقره ای'],
+      ['onyx-silver-long', 'اونیکس بلند نقره ای'],
+      ['onyx-silver-compact', 'اونیکس کامپکت نقره ای'],
+      ['kent-red', 'کنت قرمز'],
+      ['kent-crystal4', 'کنت کریستال ۴'],
+      ['kent-crystal6', 'کنت کریستال ۶'],
+      ['kent-aroma', 'کنت پاور میکس آروما'],
+      ['kent-viva4', 'کنت ویوا ۴'],
+      ['kent-viva6', 'کنت ویوا ۶'],
+      ['kent-hd1', 'کنت اچ دی 1'],
+      ['kent-hd4', 'کنت اچ دی 4'],
+      ['kent-hd6', 'کنت اچ دی 6'],
+      ['kent-ss-silver', 'کنت سری اس نقره ای'],
+      ['kent-ss-blue', 'کنت سری اس ابی'],
+      ['kent-ss-click', 'کنت سری اس کلیک'],
+      ['kent-plus4', 'کنت پلاس 4'],
+      ['kent-plus6', 'کنت پلاس 6'],
+      ['kent-plus8', 'کنت پلاس 8'],
+      ['montana-red', 'مونتانا قرمز'],
+      ['montana-demi-gold', 'مونتانا دمی طلایی'],
+      ['montana-demi-silver', 'مونتانا دمی نقره‌ای'],
+      ['montana-demi-blue', 'مونتانا دمی آبی'],
+      ['montana-gold', 'مونتانا طلایی'],
+      ['pall-blue', 'پالمال آبی'],
+      ['pall-red', 'پالمال قرمز'],
+      ['pall-silver', 'پالمال نقره ای'],
+      ['pall-gb-blue', 'پالمال جی بی ابی'],
+      ['pall-gb-silver', 'پالمال جی بی نقره ای'],
+      ['pall-nano-blue', 'پالمال نانو آبی'],
+      ['pall-nano-silver', 'پالمال نانو نقره ای'],
+      ['blick-bpop', 'بلیک بی پاپ'],
+      ['blick-tropi', 'بلیک تراپی پاپ'],
+      ['blick-nano-black', 'بلیک نانو مشکی'],
+      ['blick-nano-white', 'بلیک نانو سفید'],
+      ['blick-demi-blue', 'بلیک دمی آبی'],
+      ['blick-demi-silver', 'بلیک دمی نقره ای'],
+      ['oscar-black', 'اسکار مشکی'],
+      ['oscar-silver', 'اسکار نقره ای'],
+      ['mond-blue', 'موند آبی'],
+      ['mond-slim-black', 'موند اسلیم مشکی'],
+      ['cavallo-blueberry', 'کاوالو بلوبری'],
+      ['cavallo-chili', 'کاوالو چیلی'],
+      ['cavallo-coco', 'کاوالو کوکو'],
+      ['cavallo-poly-blue', 'کاوالو پلی آبی'],
+      ['cavallo-poly-green', 'کاوالو پلی سبز'],
+      ['cavallo-bruno', 'کاوالو برونو'],
+      ['cavallo-choco', 'کاوالو شکلاتی'],
+      ['bahman-long', 'بهمن بلند'],
+      ['bahman-soft', 'بهمن سافت'],
+      ['bahman-nano-black', 'بهمن نانو مشکی'],
+      ['bahman-nano-white', 'بهمن نانو سفید'],
+      ['bahman-slim-blue', 'بهمن اسلیم آبی'],
+      ['homa', 'هما'],
+      ['esse-black', 'اسه مشکی', 'اسی مشکی', 'اسه بلک'],
+      ['marlboro-flavor', 'مارلبرو فلیور', 'ماربرو فلیور'],
+      ['mazaya-apple', 'تنباکو مزایا دوسیب'],
+      ['coal-china', 'زغال چینی ۶ کیلویی'],
+      ['coal-cube', 'زغال حبه نارگیل', 'نارگیل 7 کیلویی درجه یک'],
+      ['coconut-box', 'نارگیل 1 کیلویی'],
+      ['coal-stick', 'زغال قلم لیمو ۱۰ کیلویی', 'زغال قلم 10 کیلویی'],
+      ['coal-natural', 'جنگلی 10 تایی', 'جنگلی 6 تایی'],
+      ['charcoal-bbq', 'زغال کبابی'],
+      ['alcohol', 'الکل'],
+      ['lighter', 'فندک شفاف ۵۰ عددی'],
+      ['gel', 'ژل آتشزا'],
+      ['as-plus', 'تنباکو ۵۰ گرمی آس پلاس', 'تنباکو ۲۵۰ گرمی آس پلاس'],
+      ['blick-slim-blue', 'بلیک اسلیم آبی', 'بلیک سوپر اسلیم آبی'],
+      ['bahman-flat', 'بهمن کتابی قرمز', 'بهمن تخت'],
+      ['auto-coal', 'خودسوز 12 تایی', 'خودسوز 14 تایی'],
       ['bahman-light', 'بهمن لایت'],
       ['bahman-ultra', 'بهمن الترا', 'بهمن اولترا'],
-      ['bahman-small', 'بهمن کوتاه', 'بهمن کوچک'],
+      ['bahman-small', 'بهمن کوتاه', 'بهمن کوچک', 'بهمن کوچک ۲۵ تایی', 'بهمن کوچک ۱۰ تایی'],
       ['bahman-red', 'بهمن هارد قرمز', 'بهمن قرمز هارد باکس'],
       ['camel-black', 'کمل مشکی'],
       ['camel-blue', 'کمل آبی', 'کمل آبی لبه گرد'],
@@ -1578,7 +1667,7 @@
       ['winston-ultra', 'وینستون الترا', 'وینستون اولترا'],
       ['alfakher-apple', 'الفاخر دو سیب', 'الفاخر تنباکو دو سیب'],
       ['alfakher-mint', 'الفاخر نعناع مشکی', 'الفاخر تنباکو نعناع مشکی'],
-      ['charcoal-lemon', 'قالب زغال لیمو ۵۰۰ گ', 'زغال لیمو', 'زغال سکه لیمو', 'زغال سکه لیمو ۱۰ کیلویی']
+      ['charcoal-lemon', 'قالب زغال لیمو ۵۰۰ گ', 'زغال لیمو', 'زغال سکه لیمو', 'زغال سکه لیمو ۱۰ کیلویی', 'زغال سکه ۱۰ کیلویی']
     ]) {
       for (const name of names) productPhotos.set(photoKey(name), file);
     }
@@ -1608,10 +1697,6 @@
 
     window.addEventListener('popstate', event => {
       const target = event.state?.islandOverlay;
-      if (sending) {
-        history.pushState({ islandOverlay: 'invoiceModal' }, '');
-        return;
-      }
       if (target !== 'historyModal') leaveOverlay('historyModal');
       if (target === 'historyModal') openOrderHistory();
       if (target !== 'invoiceModal') closeInvoice();
@@ -1746,7 +1831,7 @@
 
     function setQty(id, qty) {
       const item = findItemById(id);
-      if (!item?.available || !(Number(item.price) > 0) || sending ||
+      if (!item?.available || !(Number(item.price) > 0) ||
           !Number.isSafeInteger(qty) || !Number.isSafeInteger(qty * Number(item.price))) return;
       syncSharedCart();
       if (qty <= 0) cart.delete(id);
@@ -1790,6 +1875,7 @@
 
     function setDeliveryType(type) {
       deliveryType = type;
+      $('driverGuide').hidden = type !== 'driver';
       for (const [id, choice] of [['delOptShop', 'shop'], ['delOptDriver', 'driver']]) {
         $(id).classList.toggle('active', choice === type);
         $(id).setAttribute('aria-pressed', String(choice === type));
@@ -1829,6 +1915,7 @@
       if (!cart.size || !$('invoiceModal').classList.contains('open')) return;
       const s = createSnapshot();
       if (s !== invoice) {
+        $('copyField').hidden = true;
         openedParts.clear();
         $('smsParts').replaceChildren();
         $('sendStatus').textContent = '';
@@ -1863,7 +1950,6 @@
     }
 
     function closeInvoice() {
-      if (sending) return;
       leaveOverlay('invoiceModal');
       showReview();
     }
@@ -1876,7 +1962,7 @@
     }
 
     function clearCart() {
-      if (sending || !confirm('همه کالاها از سبد خرید حذف شوند؟')) return;
+      if (!confirm('همه کالاها از سبد خرید حذف شوند؟')) return;
       cart.clear();
       acknowledgeReview();
       saveCartToStorage();
@@ -1966,10 +2052,20 @@
         .trim().replace(/^@/, '');
     }
 
-    async function copyText(text) {
-      try { await navigator.clipboard.writeText(text); }
-      catch { prompt('متن را کپی کنید و در گفت‌وگو بچسبانید.', text); return false; }
-      return true;
+    function copyText(text) {
+      const field = $('copyField');
+      field.hidden = false;
+      field.value = text;
+      field.focus({ preventScroll: true });
+      field.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch {}
+      field.hidden = copied;
+      if (copied) showToast('متن پیش‌فاکتور کپی شد.');
+      else {
+        field.scrollIntoView({ block: 'center' });
+        showToast('متن را لمس کنید و گزینهٔ کپی را بزنید.');
+      }
     }
 
     function smsLink(message) {
@@ -1987,28 +2083,47 @@
       }
     }
 
-    function prepareSms(s) {
-      const messages = smsMessages(s);
-      if (messages.length === 1) {
-        rememberInvoice(s);
-        location.href = smsLink(messages[0]);
-        return;
-      }
-      const panel = $('smsParts');
-      panel.textContent = 'فهرست طولانی است. هر بخش را جداگانه بفرستید و برای بخش بعد به این صفحه برگردید. پیامک چندبخشی هزینه دارد.';
-      messages.forEach((message, i) => {
-        const button = document.createElement('button');
-        button.className = 'inv-btn';
-        button.textContent = 'پیامک ' + toFa(i + 1) + ' از ' + toFa(messages.length);
-        button.onclick = () => outputInvoice('sms', i, s);
-        panel.append(button);
-        if (openedParts.has(i)) markOpened(i);
-      });
-      panel.scrollIntoView({ block: 'center' });
+    // Keep the handoff synchronous. No fetch, image rendering or permission checks here.
+    function openDestination(url) {
+      window.location.href = url;
     }
 
-    async function outputInvoice(action, part, original) {
-      if (sending) return;
+    function openSms(s, index) {
+      const messages = smsMessages(s);
+      const part = index ?? 0;
+      openDestination(smsLink(messages[part]));
+      if (messages.length < 2) return;
+      const panel = $('smsParts');
+      if (index == null) {
+        panel.textContent = 'هر بخش را جداگانه بفرستید و برای بخش بعد به این صفحه برگردید. پیامک چندبخشی هزینه دارد.';
+        messages.forEach((message, i) => {
+          const button = document.createElement('button');
+          button.className = 'inv-btn';
+          button.textContent = 'پیامک ' + toFa(i + 1) + ' از ' + toFa(messages.length);
+          button.onclick = () => outputInvoice('sms', i, s);
+          panel.append(button);
+          if (openedParts.has(i)) markOpened(i);
+        });
+      }
+      openedParts.add(part);
+      markOpened(part);
+    }
+
+    let imageTask = null;
+    function downloadSnapshot(s) {
+      if (invoice !== s || !$('invoiceModal').classList.contains('open') || imageTask === s) return;
+      imageTask = s;
+      $('sendStatus').textContent = 'در حال آماده‌سازی تصویر…';
+      saveInvoiceImageToPhone(s).then(() => {
+        if (invoice === s) $('sendStatus').textContent = 'درخواست دانلود تصویر به مرورگر فرستاده شد.';
+      }).catch(() => {
+        if (invoice === s) $('sendStatus').textContent = 'برای دریافت تصویر، دکمهٔ «دانلود عکس» را بزنید.';
+      }).finally(() => {
+        if (imageTask === s) imageTask = null;
+      });
+    }
+
+    function outputInvoice(action, part, original) {
       finishQuantityEdit();
       if (syncSharedCart()) {
         refreshCartUI();
@@ -2026,77 +2141,32 @@
         document.querySelector('.invoice-sheet').scrollTop = 0;
         return;
       }
-      sending = true;
-      const sheet = document.querySelector('.invoice-sheet');
-      sheet.inert = true;
-      try {
-        $('sendStatus').textContent = 'در حال بررسی قیمت‌ها…';
-        const fresh = await loadCatalog();
-        if (storageChanged || !fresh || pendingReview || !cart.size || priceState !== 'ready') {
-          $('sendStatus').textContent = '';
-          sheet.scrollTop = 0;
-          return;
-        }
-        renderInvoice();
-        const s = invoice;
-        if (original && original !== s) {
-          $('sendStatus').textContent = 'پیش‌فاکتور تغییر کرد. دوباره پیامک را انتخاب کنید.';
-          return;
-        }
-        const text = buildInvoicePlainText(s);
-        $('sendStatus').textContent = '';
-        if (action === 'print') return window.print();
-        if (action === 'copy') {
-          if (await copyText(text)) showToast('متن پیش‌فاکتور کپی شد.');
-          return;
-        }
-        if (part != null) {
-          openedParts.add(part);
-          markOpened(part);
-          rememberInvoice(s);
-          location.href = smsLink(smsMessages(s)[part]);
-          return;
-        }
-        const messenger = action !== 'image' && action !== 'sms';
-        const copied = messenger && await copyText(text);
-        $('sendStatus').textContent = 'در حال آماده‌سازی تصویر…';
-        try {
-          await saveInvoiceImageToPhone(s);
-          $('sendStatus').textContent = 'درخواست دانلود تصویر به مرورگر فرستاده شد.';
-        } catch {
-          $('sendStatus').textContent = 'تصویر آماده نشد. متن پیش‌فاکتور در دسترس است.';
-        }
-        if (storageChanged || action === 'image' || invoice !== s || priceState !== 'ready') return;
-        if (action === 'sms') return prepareSms(s);
-        rememberInvoice(s);
-        const android = /Android/i.test(navigator.userAgent);
-        const id = ['yari','hosseini'].includes(action) ? rubikaId(action) : 'island123';
-        const tip = copied ? 'متن کپی شد. آن را در گفت‌وگو بچسبانید.' : 'متن را در گفت‌وگو وارد کنید.';
-        $('sendStatus').textContent += ' ' + tip;
-        if (action === 'telegram') {
-          const encoded = encodeURIComponent(text);
-          location.href = 'https://t.me/island123' + (encoded.length < 1800 ? '?text=' + encoded : '');
-        } else {
-          const host = action === 'eitaa' ? 'eitaa.com' : 'rubika.ir';
-          const pkg = action === 'eitaa' ? 'ir.eitaa.messenger' : 'app.rbmain.a';
-          const path = host + '/' + encodeURIComponent(id);
-          const url = 'https://' + path;
-          location.href = android ? `intent://${path}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${encodeURIComponent(url)};end` : url;
-        }
-      } finally {
-        sheet.inert = false;
-        sending = false;
-        if (storageChanged) {
-          storageChanged = false;
-          refreshSharedState();
-          showToast('سبد تغییر کرد. پیش‌فاکتور را دوباره بررسی کنید.');
-        }
-        if (refreshOnReturn) {
-          refreshOnReturn = false;
-          loadCatalog();
-        }
-        if (!cart.size) resetInvoice();
+
+      renderInvoice();
+      const s = invoice;
+      if (original && original !== s) {
+        $('sendStatus').textContent = 'پیش‌فاکتور تغییر کرد. دوباره پیامک را انتخاب کنید.';
+        return;
       }
+      if (action === 'print') return window.print();
+      if (action === 'copy') return copyText(buildInvoicePlainText(s));
+      if (action === 'image') return downloadSnapshot(s);
+
+      if (action === 'sms') {
+        openSms(s, part);
+      } else if (action === 'telegram') {
+        const encoded = encodeURIComponent(buildInvoicePlainText(s));
+        openDestination('https://t.me/island123' + (encoded.length < 1800 ? '?text=' + encoded : ''));
+      } else if (action === 'eitaa') {
+        openDestination('https://eitaa.com/island123');
+      } else if (action === 'yari' || action === 'hosseini') {
+        openDestination('https://rubika.ir/' + encodeURIComponent(rubikaId(action)));
+      } else {
+        return;
+      }
+      rememberInvoice(s);
+      // The browser may suspend us after launching another app. Manual download stays available.
+      if (part == null) setTimeout(() => downloadSnapshot(s), 0);
     }
 
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredCustPrompt = e; });

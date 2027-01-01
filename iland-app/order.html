@@ -1012,10 +1012,7 @@
         const tgClean = shop.telegram.replace(/^@/, '').trim();
         links.push(`<a class="footer-chip" href="https://t.me/${escapeHTML(tgClean)}" target="_blank">✈️ تلگرام</a>`);
       }
-      if (shop.rubika?.trim()) {
-        const rbClean = shop.rubika.replace(/^@/, '').trim();
-        links.push(`<a class="footer-chip" href="https://rubika.ir/${escapeHTML(rbClean)}" target="_blank">🟣 روبیکا</a>`);
-      }
+      links.push('<a class="footer-chip" href="https://rubika.ir/dokhaniat_island" target="_blank" rel="noopener">کانال روبیکا <bdi dir="ltr">@dokhaniat_island</bdi></a>');
       const mapQuery = encodeURIComponent(shop.address || 'نازی آباد خیابان گودرزی');
       links.push(`<a class="footer-chip" href="${shop.mapUrl?.trim() || 'https://maps.google.com/?q=' + mapQuery}" target="_blank">🗺️ مسیریابی</a>`);
       document.getElementById('footerLinks').innerHTML = links.join('');
@@ -1339,16 +1336,8 @@
       return lines.join('\n');
     }
 
-    async function sendViaRubika() {
-      const txt = buildInvoicePlainText();
-      try { await navigator.clipboard.writeText(txt); } catch (e) {}
-      const rb = (catalogData?.shop?.rubika || '').replace(/^@/, '').trim();
-      showToast('متن پیش‌فاکتور کپی شد — در روبیکا Paste و ارسال کنید ✓');
-      if (rb) {
-        window.open(`https://rubika.ir/${rb}`, '_blank');
-      } else {
-        window.open('https://rubika.ir', '_blank');
-      }
+    function sendViaRubika() {
+      window.location.href = 'https://rubika.ir/dokhaniat_island';
     }
 
     window.addEventListener('beforeinstallprompt', e => {
@@ -1376,22 +1365,23 @@
       });
     }
 
-    async function copyInvoiceText() {
-      const txt = buildInvoicePlainText();
-      try {
-        await navigator.clipboard.writeText(txt);
-        showToast('متن پیش‌فاکتور کپی شد ✓');
-      } catch (e) {
-        prompt('متن فاکتور را کپی کنید:', txt);
-      }
+    function copyInvoiceText() {
+      const field = document.createElement('textarea');
+      field.value = buildInvoicePlainText();
+      field.readOnly = true;
+      document.body.append(field);
+      field.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch {}
+      field.remove();
+      if (copied) showToast('متن پیش‌فاکتور کپی شد.');
+      else prompt('متن فاکتور را کپی کنید.', field.value);
     }
 
-    async function sendViaTelegram() {
+    function sendViaTelegram() {
       const txt = buildInvoicePlainText();
-      try { await navigator.clipboard.writeText(txt); } catch (e) {}
       const tg = (catalogData?.shop?.telegram || '').replace(/^@/, '').trim();
       if (tg) {
-        showToast('متن کپی شد — در تلگرام ارسال کنید ✓');
         window.open(`https://t.me/${tg}?text=${encodeURIComponent(txt)}`, '_blank');
       } else {
         window.open(`https://t.me/share/url?url=&text=${encodeURIComponent(txt)}`, '_blank');
