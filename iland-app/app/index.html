@@ -942,6 +942,13 @@
     </div>
     <div id="priceInfo" role="status"></div>
     <div id="offlineStatus" style="font-size:13px;line-height:1.6" role="status"></div>
+    <div id="priceTransfer">
+      <button class="refresh" onclick="$('priceFile').click()">باز کردن فایل قیمت فروشگاه</button>
+      <input id="priceFile" type="file" hidden onchange="importPrices(this)" />
+      <div id="fileNotice" hidden>قیمت‌ها از فایل انتخابی شماست. مبلغ را با فروشگاه بررسی کنید.
+        <button class="refresh" onclick="restoreOnlinePrices()">بازگشت به فهرست اینترنتی ذخیره‌شده</button>
+      </div>
+    </div>
     <button class="refresh" id="historyButton" onclick="openOrderHistory()">سفارش‌های قبلی من</button>
   </section>
   <!-- CATEGORY CHIPS -->
@@ -1154,6 +1161,13 @@
     }
 
     window.addEventListener('storage', event => {
+      if (event.key === PRICE_FILE_KEY) {
+        const base = readLocal(CACHED_CATALOG_KEY, null);
+        if (validCatalog(base)) {
+          applyCatalog(withFilePrices(base, readLocal(PRICE_FILE_KEY, null)) || base);
+          updatePriceStatus('error');
+        }
+      }
       if ([CART_STORAGE_KEY, REVIEW_KEY, CACHED_CATALOG_KEY].includes(event.key)) refreshSharedState();
     });
 
@@ -1321,6 +1335,7 @@
       $('priceInfo').textContent = failed
         ? 'قیمت تازه دریافت نشد. اینترنت را بررسی کنید.' + (catalogData ? ' قیمت‌های قبلی نمایش داده می‌شوند.' : '')
         : status === 'loading' ? 'در حال بررسی قیمت‌ها…' : '';
+      if (catalogData?.fromPriceFile) $('priceInfo').textContent = 'تاریخ بالا زمان ساخت فایل است.';
       $('priceInfo').classList.toggle('warning', failed);
       $('refreshPrices').disabled = status === 'loading';
       $('refreshPrices').textContent = failed ? 'تلاش دوباره' : 'به‌روزرسانی قیمت‌ها';
@@ -1340,7 +1355,64 @@
           page.categories.every(cat => Array.isArray(cat?.items)));
     }
 
+    const PRICE_FILE_KEY = 'island_price_file_v1';
+    if (bundled) $('priceTransfer').hidden = true;
+
+    // Files can only change price and availability for exactly matching local items.
+    function withFilePrices(base, file) {
+      if (file?.format !== 'island-prices-1' || !Array.isArray(file.rows) ||
+          version(file) <= version(base) || version(file) > Date.now() + 300000) return null;
+      const copy = JSON.parse(JSON.stringify(base));
+      const items = copy.pages.flatMap(p => p.categories.flatMap(c => c.items));
+      const byId = new Map(items.map(item => [item.id, item]));
+      if (items.length !== file.rows.length || !items.length) return null;
+      for (const row of file.rows) {
+        if (!Array.isArray(row) || row.length !== 4) return null;
+        const [id, name, price, available] = row;
+        const item = byId.get(id);
+        if (!item || name !== item.name || !Number.isSafeInteger(price) || price < 0 ||
+            price > 100000000000 || typeof available !== 'boolean') return null;
+        item.price = price;
+        item.available = available;
+        byId.delete(id);
+      }
+      copy._updatedAt = new Date(version(file)).toISOString();
+      copy.fromPriceFile = true;
+      return copy;
+    }
+
+    async function importPrices(input) {
+      const selected = input.files[0];
+      input.value = '';
+      if (!selected) return;
+      try {
+        if (selected.size > 512000) throw new Error();
+        const file = JSON.parse(await selected.text());
+        const base = readLocal(CACHED_CATALOG_KEY, null);
+        if (!validCatalog(base)) return alert('اول یک بار فهرست فروشگاه را از اینترنت دریافت کنید.');
+        if (version(file) <= version(catalogData)) return alert('این فایل از فهرست فعلی جدیدتر نیست.');
+        const next = withFilePrices(base, file);
+        if (!next) throw new Error();
+        if (!confirm('تاریخ فایل ' + publishedAt(next) + '\nفقط اگر فایل را مستقیم از فروشگاه گرفته‌اید تأیید کنید. قیمت و موجودی سبد هم تغییر می‌کند.')) return;
+        localStorage.setItem(PRICE_FILE_KEY, JSON.stringify(file));
+        applyCatalog(next);
+        updatePriceStatus('error');
+      } catch {
+        alert('فایل قابل استفاده نیست. فایل قیمت متناسب با فهرست همین اپ را از فروشگاه بگیرید.');
+      }
+    }
+
+    function restoreOnlinePrices() {
+      const base = readLocal(CACHED_CATALOG_KEY, null);
+      if (!validCatalog(base) || !confirm('فهرست ذخیره‌شده با تاریخ ' + publishedAt(base) + ' جایگزین شود؟')) return;
+      localStorage.removeItem(PRICE_FILE_KEY);
+      applyCatalog(base);
+      updatePriceStatus('error');
+      loadCatalog();
+    }
+
     function applyCatalog(data) {
+      $('fileNotice').hidden = !data.fromPriceFile;
       // Commit the focused input before replacing rows. Its change event runs synchronously.
       finishQuantityEdit();
       savedRows = readLocal(CART_STORAGE_KEY, savedRows);
@@ -1382,11 +1454,12 @@
           const knownPublication = Date.parse(readLocal('island_publication_v1', {})?.date) || 0;
           if (version(data) < Math.max(version(catalogData), knownPublication)) continue;
           updatePriceStatus('ready');
-          if (!catalogData || version(data) > version(catalogData)) {
+          if (!catalogData || catalogData.fromPriceFile || version(data) > version(catalogData)) {
             applyCatalog(data);
             storeLocal(CACHED_CATALOG_KEY, data);
+            try { localStorage.removeItem(PRICE_FILE_KEY); } catch {}
             window.dispatchEvent(new Event('catalog-saved'));
-            $('todayPill').textContent = publishedAt(data);
+            updatePriceStatus('ready');
           } else if (!$('catalogMount').childElementCount) {
             renderCatalog();
           }
@@ -2242,7 +2315,9 @@
     initColorMode();
     restoreCustomerProfile();
     const cachedCatalog = readLocal(CACHED_CATALOG_KEY, null);
-    if (!bundled && validCatalog(cachedCatalog)) applyCatalog(cachedCatalog);
+    if (!bundled && validCatalog(cachedCatalog)) {
+      applyCatalog(withFilePrices(cachedCatalog, readLocal(PRICE_FILE_KEY, null)) || cachedCatalog);
+    }
     loadCatalog();
   </script>
 </body>

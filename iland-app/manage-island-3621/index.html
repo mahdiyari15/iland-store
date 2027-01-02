@@ -1505,6 +1505,7 @@
     </div>
 
     <div class="topbar-actions">
+      <button class="btn btn-outline btn-sm" onclick="exportPrices()">فایل قیمت برای مشتری</button>
       <button class="btn btn-success btn-sm" id="btnCloudPublishTop" disabled onclick="publishToCloud()">انتشار قیمت‌ها</button>
       <button class="btn btn-outline btn-sm" onclick="pullFromCloud()" title="همگام‌سازی و دریافت آخرین لیست از سرور">دریافت لیست</button>
       <button class="btn btn-outline btn-sm" id="undoButton" disabled onclick="undoEdit()" aria-keyshortcuts="Control+Z Meta+Z">↩️ بازگشت (Undo)</button>
@@ -3405,6 +3406,27 @@
       verifiedSha = null;
       showPublicationStatus();
       alert('فهرست در دستگاه دیگری تغییر کرده است. انتشار متوقف شد. از تغییرات محلی نسخه پشتیبان بگیرید و آخرین لیست را دریافت کنید.');
+    }
+
+    function exportPrices() {
+      if (!baseSha || (verifiedSha && verifiedSha !== baseSha) || !Date.parse(publication.date)) {
+        alert('ابتدا فهرست اصلی فروشگاه را دریافت کنید.');
+        return;
+      }
+      const rows = state.pages.flatMap(page => page.categories.flatMap(cat =>
+        cat.items.map(it => [it.id, it.name, Number(it.price), !!it.available])));
+      if (!rows.length || rows.some(row => !Number.isSafeInteger(row[2]) || row[2] < 0)) {
+        alert('قیمت کالاها را بررسی کنید.');
+        return;
+      }
+      if (!confirm('قیمت و موجودی فعلی این دستگاه را برای مشتری ذخیره می‌کنید؟ این فایل را در ایتا یا روبیکا بفرستید. انتشار اینترنتی انجام نمی‌شود.')) return;
+      const file = { format: 'island-prices-1', _updatedAt: new Date().toISOString(), rows };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(file)], { type: 'application/json' }));
+      a.download = 'Island-prices-' + Date.now() + '.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      showToast('فایل قیمت را از پوشه دانلودها برای مشتری بفرستید.');
     }
 
     async function publishToCloud() {
