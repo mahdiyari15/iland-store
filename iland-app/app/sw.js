@@ -6,7 +6,12 @@ const shell = ['./index.html', './manifest.json', './icon-192.png', './icon-512.
 
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
-  await cache.addAll(shell.map(url => new Request(new URL(url, self.location), { cache: 'reload' })));
+  // A missing icon or font must not prevent the page itself from being installed.
+  const store = url => cache.add(new Request(new URL(url, self.location), {
+    cache: 'reload', redirect: 'error'
+  }));
+  await store('./index.html');
+  await Promise.all(shell.slice(1).map(url => store(url).catch(() => {})));
   await self.skipWaiting();
 })()));
 
@@ -23,22 +28,38 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
   const page = req.mode === 'navigate' && [self.registration.scope, new URL('./index.html', self.location).href].includes(url.origin + url.pathname);
   if (!page && !/\.(png|webp|jpg|woff2|js|css)$/.test(url.pathname) && !url.pathname.endsWith('/manifest.json')) return;
-  event.respondWith((async () => {
-    const cache = await caches.open(cacheName);
-    const key = page ? './index.html' : req;
-    const saved = await cache.match(key);
-    if (!page && saved) return saved;
+  const key = page ? './index.html' : req;
+  const cached = caches.open(cacheName).then(cache => cache.match(key)).catch(() => null);
+  const refresh = async () => {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), page && saved ? 1800 : 6000);
+    const timer = setTimeout(() => controller.abort(), 8000);
     try {
       const response = await fetch(req, { signal: controller.signal });
-      if (!response.ok) return saved || response;
-      await cache.put(key, response.clone()).catch(() => {});
+      if (response.ok && !response.redirected && (!page || response.headers.get('content-type')?.includes('text/html'))) {
+        const copy = response.clone();
+        await caches.open(cacheName).then(cache => cache.put(key, copy)).catch(() => {});
+      }
       return response;
-    } catch {
-      return saved || Response.error();
     } finally {
       clearTimeout(timer);
     }
-  })());
+  };
+
+  // Launch from the saved page immediately, even when the network is hanging.
+  // Explicit version links can request a new page without waiting for a second visit.
+  if (page && !url.searchParams.has('v')) {
+    const update = refresh();
+    event.waitUntil(update.then(() => {}, () => {}));
+    event.respondWith(cached.then(saved => saved || update));
+  } else {
+    event.respondWith(cached.then(async saved => {
+      if (saved && !page) return saved;
+      try {
+        const response = await refresh();
+        return response.ok ? response : saved || response;
+      } catch {
+        return saved || Response.error();
+      }
+    }));
+  }
 });

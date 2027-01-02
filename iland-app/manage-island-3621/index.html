@@ -3791,7 +3791,7 @@
     }
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', () => {
+      document.addEventListener('DOMContentLoaded', () => {
         const status = document.getElementById('offlineStatus');
         status.textContent = 'در حال آماده‌سازی برای استفاده بدون اینترنت…';
         navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
