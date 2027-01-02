@@ -1498,6 +1498,7 @@
           <span id="publicationState" role="status"></span>
           <span id="publicationTime"></span>
           <span id="customerVersion" role="status"></span>
+    <div id="offlineStatus" style="font-size:13px;line-height:1.6" role="status"></div>
         </div>
       </div>
       <button class="btn btn-icon btn-outline" id="adminModeBtn" onclick="toggleAdminColorMode()" title="تغییر حالت تیره و روشن">🌙</button>
@@ -1680,7 +1681,7 @@
           <div class="section-box">
             <h3>انتشار قیمت‌ها و کد QR فروشگاه</h3>
             <p style="font-size:12px; color:var(--ui-muted); margin:0 0 10px;">
-              تغییرات ابتدا روی این دستگاه ذخیره می‌شوند. پس از انتشار در گیت‌هاب، نمایش قیمت‌ها برای مشتری ممکن است چند دقیقه زمان ببرد.
+              تغییرات ابتدا روی این دستگاه ذخیره می‌شوند. پس از انتشار روی سرور فروشگاه، نمایش قیمت‌ها برای مشتری ممکن است چند دقیقه زمان ببرد.
             </p>
             <div class="form-group">
               <label>کلید انتشار گیت‌هاب (فقط یک بار روی دستگاه شما ذخیره می‌شود)</label>
@@ -1951,6 +1952,22 @@
 
   <script>
     const STORAGE_KEY = 'island_price_list_v3';
+    const localServer = !!document.querySelector('meta[name="island-server"]');
+    if (localServer) {
+      const field = document.getElementById('ghTokenInput');
+      const group = field.closest('.form-group');
+      field.removeAttribute('oninput');
+      field.placeholder = 'کلید انتشار سرور';
+      field.autocomplete = 'off';
+      group.querySelector('label').textContent = 'کلید انتشار سرور (در مرورگر ذخیره نمی‌شود)';
+      const link = document.createElement('a');
+      link.href = '/offline.html';
+      link.textContent = 'دانلود فایل آفلاین مشتری با آخرین قیمت منتشرشده';
+      link.style.color = 'var(--ui-text)';
+      group.append(link);
+      field.closest('.section-box').querySelector('p').textContent =
+        'ذخیره روی دستگاه جدا از انتشار است. برای انتشار روی سرور فروشگاه کلید انتشار لازم است.';
+    }
     const ADMIN_AUTH_KEY = 'island_admin_auth_v1';
     const ADMIN_LAST_ACTIVE_KEY = 'island_admin_last_active_v1';
     const ADMIN_LOCK_TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes grace period
@@ -2334,6 +2351,7 @@
       }
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, _draftBase: baseSha }));
+        window.dispatchEvent(new Event('catalog-saved'));
         localStorage.setItem(PUBLICATION_KEY, JSON.stringify(publication));
         el.textContent = 'ذخیره روی دستگاه • ' + new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
       } catch {
@@ -2728,7 +2746,7 @@
       const mapEl = document.getElementById('shopMapUrl');
       if (mapEl) mapEl.value = state.shop.mapUrl || '';
       const ghEl = document.getElementById('ghTokenInput');
-      if (ghEl) ghEl.value = getGhToken();
+      if (ghEl && !localServer) ghEl.value = getGhToken();
 
       document.getElementById('templateList').innerHTML = CATEGORY_TEMPLATES.map((tpl, i) => `
         <button class="template-btn" onclick="applyTemplate(${i})">
@@ -3341,6 +3359,7 @@
     }
 
     function getGhToken() {
+      if (localServer) return '';
       return (localStorage.getItem(GH_TOKEN_KEY) || '').trim();
     }
 
@@ -3394,6 +3413,15 @@
         return;
       }
       let token = getGhToken();
+      if (localServer) {
+        const field = document.getElementById('ghTokenInput');
+        token = field.value.trim();
+        if (!token) {
+          alert('در تنظیمات، کلید انتشار سرور فروشگاه را وارد کنید و سپس انتشار را بزنید.');
+          return;
+        }
+        field.value = '';
+      }
       if (!token) {
         token = (prompt('لطفاً کلید انتشار گیت‌هاب (Token) را یک بار وارد کنید:') || '').trim();
         if (!token) return;
@@ -3407,7 +3435,7 @@
       publishing = true;
       updateUndoButton();
       showPublicationStatus();
-      showToast('در حال انتشار قیمت‌ها در گیت‌هاب…');
+      showToast('در حال انتشار قیمت‌ها روی سرور فروشگاه…');
       const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}`;
       try {
         const latest = await readPublishedCatalog(token);
@@ -3422,7 +3450,11 @@
         if (payload.shop) delete payload.shop.adminPin;
         payload._updatedAt = new Date(Math.max(Date.now(), Date.parse(latest.data._updatedAt) + 1)).toISOString();
 
-        const putRes = await fetch(apiUrl, {
+        const putRes = localServer ? await fetch('/api/publish', {
+          method: 'PUT',
+          headers: { 'X-Admin-Key': token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ catalog: payload, revision: startingSha })
+        }) : await fetch(apiUrl, {
           method: 'PUT',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -3438,20 +3470,22 @@
 
         if (putRes.status === 409 || putRes.status === 422) return reportConflict();
         if (putRes.status === 401 || putRes.status === 403) {
+          if (localServer) return alert('کلید انتشار سرور فروشگاه معتبر نیست.');
           alert('کلید انتشار گیت‌هاب (Token) نامعتبر است یا دسترسی Contents: Read and write ندارد. در بخش تنظیمات اصلاح کنید.');
           return;
         }
         if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
         const result = await putRes.json();
-        if (!result.content?.sha) return reportConflict();
-        verifiedSha = result.content.sha;
+        if (localServer) payload._updatedAt = result.updatedAt;
+        verifiedSha = localServer ? result.updatedAt : result.content?.sha;
+        if (!verifiedSha) return reportConflict();
         if (baseSha === startingSha) baseSha = verifiedSha;
         recordPublication(payload);
         saveState(false);
         checkCustomerVersion(payload, true);
-        showToast('قیمت‌ها در گیت‌هاب منتشر شدند. نمایش در لیست مشتری ممکن است کمی زمان ببرد.');
+        showToast('قیمت‌ها روی سرور فروشگاه منتشر شدند. نمایش در لیست مشتری ممکن است کمی زمان ببرد.');
       } catch (e) {
-        alert('خطا در اتصال به گیت‌هاب. اینترنت را بررسی کنید و دوباره تلاش کنید.');
+        alert('خطا در اتصال به سرور فروشگاه. اینترنت را بررسی کنید و دوباره تلاش کنید.');
       } finally {
         publishing = false;
         updateUndoButton();
@@ -3463,6 +3497,16 @@
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 10000);
       try {
+        if (localServer) {
+          const res = await fetch('../catalog.json', { signal: controller.signal, cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!Array.isArray(data?.pages) || !data.pages.length || !data.shop || !data.options ||
+              !Date.parse(data._updatedAt) || Date.parse(data._updatedAt) < Date.parse(publication.date)) {
+            throw new Error('Invalid or outdated publication');
+          }
+          return { data, sha: data._updatedAt };
+        }
         const headers = { Accept: 'application/vnd.github+json' };
         if (token) headers.Authorization = 'Bearer ' + token;
         const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}?ref=main&t=${Date.now()}`, {
@@ -3509,14 +3553,14 @@
     }
 
     async function pullFromCloud() {
-      showToast('در حال دریافت آخرین لیست از گیت‌هاب…');
+      showToast('در حال دریافت آخرین لیست از سرور فروشگاه…');
       try {
         const { data, sha } = await readPublishedCatalog(getGhToken());
         if (publishing) return;
         if (publicContent(state) !== publicContent(data) &&
             !confirm('فهرست این دستگاه با آخرین نسخه منتشرشده جایگزین شود؟ تغییرات محلی از دست می‌روند.')) return;
         usePublishedCatalog(data, sha);
-        showToast('آخرین لیست از گیت‌هاب دریافت شد.');
+        showToast('آخرین لیست از سرور فروشگاه دریافت شد.');
       } catch (e) {
         showToast('خطا در دریافت لیست از سرور');
       }
@@ -3624,6 +3668,7 @@
     }
 
     function lockAdminNow() {
+      if (localServer) document.getElementById('ghTokenInput').value = '';
       sessionStorage.removeItem(ADMIN_AUTH_KEY);
       localStorage.removeItem(ADMIN_AUTH_KEY);
       localStorage.removeItem(ADMIN_LAST_ACTIVE_KEY);
@@ -3648,7 +3693,11 @@
         touchAdminActivity();
       } else {
         initPinLock();
+        if (!verifiedSha) autoSyncFromServerIfNewer();
       }
+    });
+    window.addEventListener('online', () => {
+      if (!verifiedSha) autoSyncFromServerIfNewer();
     });
 
     window.addEventListener('pagehide', () => {
@@ -3656,7 +3705,10 @@
     });
 
     // Auto-sync from GitHub if server catalog is newer than local device state
+    let syncing = false;
     async function autoSyncFromServerIfNewer() {
+      if (syncing || publishing || location.protocol === 'file:') return;
+      syncing = true;
       try {
         const { data: remote, sha } = await readPublishedCatalog();
         if (publishing || Date.parse(remote._updatedAt) < Date.parse(publication.date)) return;
@@ -3670,7 +3722,9 @@
           checkCustomerVersion(remote, true);
         }
       } catch {
-        document.getElementById('publicationTime').textContent += ' • بررسی آنلاین انجام نشد';
+        document.getElementById('customerVersion').textContent = 'سرور در دسترس نیست. تغییرات روی این دستگاه می‌مانند. پس از اتصال، انتشار را بزنید.';
+      } finally {
+        syncing = false;
       }
     }
 
@@ -3716,7 +3770,24 @@
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        const status = document.getElementById('offlineStatus');
+        status.textContent = 'در حال آماده‌سازی برای استفاده بدون اینترنت…';
+        navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+          .then(() => navigator.serviceWorker.ready)
+          .then(async registration => {
+            const cache = await caches.open('island-shell-' + registration.scope + '-v2');
+            if (!await cache.match(new URL('index.html', registration.scope))) {
+              status.textContent = 'برای تکمیل به‌روزرسانی، اپ را دوباره باز کنید.';
+              return;
+            }
+            const refresh = () => {
+              status.textContent = !!localStorage.getItem(STORAGE_KEY)
+                ? 'آمادهٔ کار بدون اینترنت با آخرین فهرست ذخیره‌شده'
+                : 'هنوز فهرستی برای استفاده بدون اینترنت ذخیره نشده است.';
+            };
+            refresh();
+            window.addEventListener('catalog-saved', refresh);
+          }).catch(() => { status.textContent = 'آماده‌سازی برای کار بدون اینترنت انجام نشد.'; });
       });
     }
 

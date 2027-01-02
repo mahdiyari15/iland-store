@@ -941,6 +941,7 @@
       <button id="refreshPrices" class="refresh" onclick="loadCatalog()">به‌روزرسانی قیمت‌ها</button>
     </div>
     <div id="priceInfo" role="status"></div>
+    <div id="offlineStatus" style="font-size:13px;line-height:1.6" role="status"></div>
     <button class="refresh" id="historyButton" onclick="openOrderHistory()">سفارش‌های قبلی من</button>
   </section>
   <!-- CATEGORY CHIPS -->
@@ -1117,6 +1118,8 @@
 
     const $ = id => document.getElementById(id);
     const REVIEW_KEY = CART_STORAGE_KEY + '_review';
+    const bundled = document.getElementById('offlineCatalog');
+    const localServer = !!document.querySelector('meta[name="island-server"]');
     const API_URL = 'https://api.github.com/repos/mahdiyari15/iland-store/contents/iland-app/catalog.json';
     let pendingReview = readLocal(REVIEW_KEY, '');
     let savedRows = readLocal(CART_STORAGE_KEY, []);
@@ -1322,6 +1325,11 @@
       $('refreshPrices').disabled = status === 'loading';
       $('refreshPrices').textContent = failed ? 'تلاش دوباره' : 'به‌روزرسانی قیمت‌ها';
       $('invoiceError').hidden = !failed;
+      if (bundled) {
+        $('priceInfo').textContent = 'نسخه آفلاین • قیمت‌ها ثابت‌اند. مبلغ نهایی را با فروشگاه بررسی کنید.';
+        $('refreshPrices').hidden = true;
+        $('invoiceError').textContent = 'نسخه آفلاین • قیمت نهایی را از فروشگاه بپرسید.';
+      }
       if (!catalogData) $('catalogMount').textContent = failed ? '' : 'در حال دریافت لیست قیمت روز…';
       else if (failed) renderCatalog();
     }
@@ -1366,7 +1374,7 @@
 
     async function refreshCatalog() {
       updatePriceStatus('loading');
-      for (const url of ['../catalog.json', API_URL]) {
+      for (const url of localServer ? ['../catalog.json'] : ['../catalog.json', API_URL]) {
         try {
           const data = await requestCatalog(url, url === API_URL);
           const cached = readLocal(CACHED_CATALOG_KEY, null);
@@ -1377,6 +1385,7 @@
           if (!catalogData || version(data) > version(catalogData)) {
             applyCatalog(data);
             storeLocal(CACHED_CATALOG_KEY, data);
+            window.dispatchEvent(new Event('catalog-saved'));
             $('todayPill').textContent = publishedAt(data);
           } else if (!$('catalogMount').childElementCount) {
             renderCatalog();
@@ -1391,6 +1400,11 @@
     }
 
     function loadCatalog() {
+      if (bundled) {
+        if (!catalogData) applyCatalog(JSON.parse(bundled.textContent));
+        updatePriceStatus('error');
+        return Promise.resolve(true);
+      }
       if (!checking) checking = refreshCatalog().finally(() => { checking = null; });
       return checking;
     }
@@ -2185,9 +2199,26 @@
       }
     }
 
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    if (!bundled && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        const status = document.getElementById('offlineStatus');
+        status.textContent = 'در حال آماده‌سازی برای استفاده بدون اینترنت…';
+        navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+          .then(() => navigator.serviceWorker.ready)
+          .then(async registration => {
+            const cache = await caches.open('island-shell-' + registration.scope + '-v2');
+            if (!await cache.match(new URL('index.html', registration.scope))) {
+              status.textContent = 'برای تکمیل به‌روزرسانی، اپ را دوباره باز کنید.';
+              return;
+            }
+            const refresh = () => {
+              status.textContent = validCatalog(readLocal(CACHED_CATALOG_KEY, null))
+                ? 'آمادهٔ کار بدون اینترنت با آخرین فهرست ذخیره‌شده'
+                : 'هنوز فهرستی برای استفاده بدون اینترنت ذخیره نشده است.';
+            };
+            refresh();
+            window.addEventListener('catalog-saved', refresh);
+          }).catch(() => { status.textContent = 'آماده‌سازی برای کار بدون اینترنت انجام نشد.'; });
       });
     }
 
@@ -2211,7 +2242,7 @@
     initColorMode();
     restoreCustomerProfile();
     const cachedCatalog = readLocal(CACHED_CATALOG_KEY, null);
-    if (validCatalog(cachedCatalog)) applyCatalog(cachedCatalog);
+    if (!bundled && validCatalog(cachedCatalog)) applyCatalog(cachedCatalog);
     loadCatalog();
   </script>
 </body>
